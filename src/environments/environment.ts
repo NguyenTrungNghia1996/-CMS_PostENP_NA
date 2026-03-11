@@ -5,9 +5,9 @@
 export const environment = {
   production: false,
   GOOGLE_MAPS_API_KEY: 'AIzaSyDpgQMpcfx1QU-8SM-ljcgjG4xrYtIYby4',
-   //apiUrl: 'https://admin.postenp.intlabs.vn/api',
-   //apiUrl: "https://adpostenp.phaha.vn",
-  apiUrl: 'http://localhost:5000/api',
+  //apiUrl: 'https://admin.postenp.intlabs.vn/api',
+  //apiUrl: "https://adpostenp.phaha.vn",
+  apiUrl: 'https://apipostenp.nguyenanh-est.com/api',
   firebase: {
     apiKey: "",
     authDomain: "",

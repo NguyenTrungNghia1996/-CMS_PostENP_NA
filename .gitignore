@@ -43,10 +43,10 @@ testem.log
 .DS_Store
 Thumbs.db
 *.angulardoc.json
-# package-lock.json
+package-lock.json
 .vscode/launch.json
-# src/Moha_News_Client/
-# src/environments/environment.ts
+src/Moha_News_Client/
+src/environments/environment.ts
 yarn.lock
-# Dockerfile
+Dockerfile
 .vs/
