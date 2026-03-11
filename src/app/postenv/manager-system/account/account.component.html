@@ -1,0 +1,530 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Quản lý tài khoản"></app-page-title>
+    <div class="page-manager-account">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="box-search">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                [(ngModel)]="listUser.keyWord" (keyup.enter)="onGetListUser()">
+                            <button class="btn input-group-text" type="button" (click)="onGetListUser()">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="box-action">
+                        <button (click)="onGetFormAddAccount(accountModal)" type="button"
+                            class="btn btn-primary width-md" rippleEffect>
+                            <i data-feather="plus" appFeatherIcon></i>Thêm mới
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped mb-0 table-bordered mt-2">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px;" class="text-center">STT</th>
+                                <th style="width: 150px">Tên đăng nhập</th>
+                                <th style="width: 150px">Họ và tên</th>
+                                <th>Email</th>
+                                <th>Vai trò</th>
+                                <th>Tòa soạn</th>
+                                <th style="width: 150px">Trạng thái</th>
+                                <th style="width: 60px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let user of listUser.result; let i =index">
+                                <td class="text-center">{{i + listUser.firstItemOnPage}}</td>
+                                <td>{{user.username}}</td>
+                                <td>{{user.fullName}}</td>
+                                <td>{{user.email}}</td>
+                                <td>{{user.roleDescriptions.join(', ')}}</td>
+                                <td>{{user.editorialOfficeName}}</td>
+                                <td>
+                                    <span [class]="user.enable? 'bg-success' : 'bg-danger'"
+                                        class="badge custom-font-badge">
+                                        {{ user.enable ? 'Đang hoạt động' :
+                                        'Ngừng hoạt động'}}
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                                aria-expanded="false">
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                    (click)="onGetFormUpdateAccount(accountUpdate, user)">
+                                                    <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                                </a>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                    (click)="onGetFormResetPasword(accountModalRsPassword, user)">
+                                                    <i class="uil uil-user-check me-2"></i>Đặt lại mật khẩu
+                                                </a>
+                                                <a href="javascript:void(0);" ngbDropdownItem *ngIf="user.enable"
+                                                    (click)="onBlockAndOpenUser(user)">
+                                                    <i class="uil uil-padlock me-2"></i>Khóa tài khoản
+                                                </a>
+                                                <a href="javascript:void(0);" ngbDropdownItem *ngIf="!user.enable"
+                                                    (click)="onBlockAndOpenUser(user)">
+                                                    <i class="uil  uil-unlock-alt me-2"></i>Mở khóa tài khoản
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                        <div>
+                            {{listUser.totalItemCount}} bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded" [collectionSize]="listUser.totalItemCount"
+                            [(page)]="listUser.pageNumber" [maxSize]="3" [rotate]="true" [pageSize]="listUser.pageSize"
+                            (pageChange)="onPageChange($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+
+<ng-template #accountModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">Thêm mới tài khoản </h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')">
+        </button>
+    </div>
+    <form [formGroup]="formModel" (ngSubmit)="onSubmitAddAccount()">
+        <div class="modal-body" id="account-modal">
+            <div class="field-item">
+                <div class="row">
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group mt-2">
+                            <label for="username-account">Tên đăng nhập <span class="text-danger">(*)</span></label>
+                            <input id="username-account"
+                                [ngClass]="{ 'is-valid': validateFormAccount && f.username.valid , 'is-invalid': validateFormAccount && f.username.invalid }"
+                                formControlName="username" class="form-control" placeholder="Nhập tên đăng nhập" />
+                            <div *ngIf="validateFormAccount && f.username.errors" class="invalid-feedback"
+                                [ngClass]="{ 'd-block': validateFormAccount && f.username.errors }">
+                                <div *ngIf="f.username.errors.required || f.username.errors.minlength"
+                                    class="error-notification">
+                                    Tên đăng nhập không được để trống!
+                                </div>
+                                <div *ngIf="f.username.errors.pattern">
+                                    Tên đăng nhập chỉ chứa các kí tự cho phép gồm: chữ in hoa, chữ in thường, chữ số
+                                    (a-z, A-Z, 0-9), dấu gạch dưới và không có dấu cách!
+                                </div>
+                                <div *ngIf="f.username.errors.maxlength">
+                                    Họ và tên chỉ được phép nhập tối đa 100 ký tự!
+                                </div>
+                                <div *ngIf="f.username.errors.minlength">
+                                    Tối thiểu 2 ký tự!
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mt-2">
+                            <label for="fullname-account">Họ và tên <span class="text-danger">(*)</span></label>
+                            <input id="fullname-account"
+                                [ngClass]="{ 'is-valid': validateFormAccount && f.fullName.valid , 'is-invalid': validateFormAccount && f.fullName.invalid }"
+                                formControlName="fullName" class="form-control" placeholder="Nhập họ và tên" />
+                            <div *ngIf="validateFormAccount && f.fullName.errors" class="invalid-feedback"
+                                [ngClass]="{ 'd-block': validateFormAccount && f.fullName.errors }">
+                                <div *ngIf="f.fullName.errors.required || f.fullName.errors.minlength"
+                                    class="form-text text-danger">
+                                    Họ và tên không được để trống!
+                                </div>
+                                <div *ngIf="f.fullName.errors.maxlength" class="form-text text-danger">
+                                    Họ và tên chỉ được phép nhập tối đa 200 ký tự!
+                                </div>
+                                <div *ngIf="f.fullName.errors.minlength" class="form-text text-danger">
+                                    Họ và tên phải nhập tối thiểu 2 kí tự!
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mt-2">
+                            <label for="email-account">Email</label>
+                            <input id="email-account" formControlName="email" class="form-control"
+                                placeholder="Nhập email"
+                                [ngClass]="{ 'is-valid': validateFormAccount && f.email.valid , 'is-invalid': validateFormAccount && f.email.invalid }" />
+                            <div *ngIf="validateFormAccount && f.email.errors" class="invalid-feedback"
+                                [ngClass]="{ 'd-block': validateFormAccount && f.email.errors }">
+                                <div *ngIf="f.email.errors.pattern" class="form-text text-danger">
+                                    Email không đúng định dạng!
+                                </div>
+                                <div *ngIf="f.email.errors.maxlength">
+                                    Email chỉ được phép nhập tối đa 200 ký tự!
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mt-2">
+                            <label for="phone-account">Số điện thoại</label>
+                            <input id="phone-account"
+                                [ngClass]="{ 'is-valid': validateFormAccount && f.phone.valid , 'is-invalid': validateFormAccount && f.phone.invalid }"
+                                formControlName="phone" class="form-control" placeholder="Nhập số điện thoại" />
+                        </div>
+                        <div class="form-group mt-2">
+                            <label for="editorialOfficeNameId">Tòa soạn <span class="text-danger">(*)</span></label>
+                            <ng-select (change)="onGetListRoleByEditorialOffice($event)"
+                                formControlName="editorialOfficeId" [multiple]="false" bindLabel="text"
+                                id="editorialOfficeNameId" bindValue="value" placeholder="Chọn tòa soạn"
+                                [items]="listEditorOffice">
+                            </ng-select>
+                        </div>
+                        <div *ngIf="validateFormAccount && f.editorialOfficeId.errors" class="invalid-feedback"
+                            [ngClass]="{ 'd-block': validateFormAccount && f.editorialOfficeId.errors }">
+                            <div *ngIf="f.editorialOfficeId.errors.required || f.editorialOfficeId.errors.minlength"
+                                class="form-text text-danger"> Toạn soạn không được để trống!
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group mt-2">
+                            <div class="position-relative" id="datepicker1">
+                                <label for="birthDay-account">Ngày sinh</label>
+                                <input readonly id="birthDay-account" [maxDate]="ojbDateMax" [minDate]="minDate"
+                                    [ngClass]="{ 'is-valid': validateFormAccount && f.birthDay.valid , 'is-invalid': validateFormAccount && f.birthDay.invalid }"
+                                    placeholder="Chọn ngày tháng năm sinh" formControlName="birthDay" type="text"
+                                    class="form-control" name="datepicker1" ngbDatepicker #datepicker1="ngbDatepicker"
+                                    [footerTemplate]="footerTemplate" (click)="datepicker1.toggle()"
+                                    [autoClose]="'inside'">
+                                <a class="input-button" title="Chọn ngày" (click)="datepicker1.toggle()">
+                                    <img src="/assets/images/calendarIcon.png" />
+                                </a>
+                            </div>
+                            <ng-template #footerTemplate>
+                                <hr class="my-0">
+                                <div class="ngb-footer-button d-flex justify-content-end">
+                                    <button class="btn btn-primary btn-sm me-1" (click)="datepicker1.close()">Chấp nhận
+                                    </button>
+                                    <button class="btn btn-danger btn-sm " (click)="datepicker1.close()">Hủy bỏ
+                                    </button>
+                                </div>
+                            </ng-template>
+                        </div>
+                        <div class="form-group mt-2">
+                            <label for="passowrd-account">Mật khẩu <span class="text-danger">(*)</span></label>
+                            <div class="input-group">
+                                <input id="passowrd-account"
+                                    [ngClass]="{ 'is-valid': validateFormAccount && f.password.valid , 'is-invalid': validateFormAccount && f.password.invalid }"
+                                    formControlName="password" [type]="passwordTextType ? 'text' : 'password'"
+                                    class="form-control" placeholder="Nhập mật khẩu" required>
+                                <span *ngIf="passwordTextType" (click)="passwordTextType =! passwordTextType"
+                                    class="input-group-text background-icon-input">
+                                    <i [ngClass]="{
+                                        'icon-eye-off': passwordTextType,
+                                        'icon-eye': !passwordTextType
+                                        }" class="icon-dual" data-feather="eye-off" appFeatherIcon></i>
+                                </span>
+                                <span *ngIf="!passwordTextType" (click)="passwordTextType =! passwordTextType"
+                                    class="input-group-text background-icon-input">
+                                    <i [ngClass]="{
+                                    'icon-eye-off': passwordTextType,
+                                    'icon-eye': !passwordTextType
+                                    }" class="icon-dual" data-feather="eye" appFeatherIcon></i>
+                                </span>
+                            </div>
+                            <div *ngIf="validateFormAccount && f.password.errors" class="invalid-feedback"
+                                [ngClass]="{ 'd-block': validateFormAccount && f.password.errors }">
+                                <div *ngIf="f.password.errors.pattern" class="error-notification">
+                                    Mật khẩu tối thiểu phải có 8 ký tự, 1 ký tự thường, 1 ký tự in hoa, 1 ký tự đặc
+                                    biệt, 1 chữ số! </div>
+                                <div *ngIf="f.password.errors.required" class="error-notification">
+                                    Mật khẩu không được để trống!
+                                </div>
+                                <div *ngIf="f.password.errors.maxlength" class="error-notification">
+                                    Mật khẩu không được nhập quá 200 ký tự
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mt-2">
+                            <label for="confirmPasswordAddAcountId">Xác nhận lại mật khẩu <span
+                                    class="text-danger">(*)</span></label>
+                            <div class="input-group">
+                                <input id="confirmPasswordAddAcountId"
+                                    [ngClass]="{ 'is-valid': validateFormAccount && f.confirmPassword.valid , 'is-invalid': validateFormAccount && f.confirmPassword.invalid }"
+                                    formControlName="confirmPassword"
+                                    [type]="passwordTextTypeConfirm ? 'text' : 'password'" class="form-control"
+                                    placeholder="Nhập lại mật khẩu" required>
+                                <span *ngIf="!passwordTextTypeConfirm"
+                                    (click)="passwordTextTypeConfirm = !passwordTextTypeConfirm"
+                                    class="input-group-text background-icon-input">
+                                    <i [ngClass]="{
+                                        'icon-eye-off': passwordTextTypeConfirm,
+                                        'icon-eye': !passwordTextTypeConfirm
+                                        }" class="icon-dual" data-feather="eye" appFeatherIcon></i>
+                                </span>
+                                <span *ngIf="passwordTextTypeConfirm"
+                                    (click)="passwordTextTypeConfirm = !passwordTextTypeConfirm"
+                                    class="input-group-text background-icon-input">
+                                    <i [ngClass]="{
+                                        'icon-eye-off': passwordTextTypeConfirm,
+                                        'icon-eye': !passwordTextTypeConfirm
+                                        }" class="icon-dual" data-feather="eye-off" appFeatherIcon></i>
+                                </span>
+                            </div>
+                            <div *ngIf="validateFormAccount && f.confirmPassword.errors" class="invalid-feedback"
+                                [ngClass]="{ 'd-block': validateFormAccount && f.confirmPassword.errors }">
+                                <div *ngIf="f.confirmPassword.errors.required" class="error-notification">
+                                    Xác nhận lại mật khẩu không được để trống!
+                                </div>
+                                <div *ngIf="f.confirmPassword.errors.confirmedValidator">
+                                    Mật khẩu nhập lại không đúng!
+                                </div>
+                            </div>
+                            <div *ngIf="validateFormAccount && f.confirmPassword.valid" class="valid-feedback">
+                                Dữ liệu hợp lệ
+                            </div>
+                        </div>
+                        <div class="form-group mt-2">
+                            <label id="roleId">Vai trò <span class="text-danger">(*)</span></label>
+                            <ng-select labelForId="roleId" formControlName="roles" [multiple]="true"
+                                bindLabel="description" bindValue="id" placeholder="Chọn vai trò" [items]="listRoles">
+                            </ng-select>
+                            <div *ngIf="validateFormAccount && f.roles.errors" class="invalid-feedback"
+                                [ngClass]="{ 'd-block': validateFormAccount && f.roles.errors }">
+                                <div *ngIf="f.roles.errors.required" class="error-notification">
+                                    Vai trò không được để trống!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-success width-md"><i data-feather="check" appFeatherIcon></i>Thêm mới
+            </button>
+            <button type="button" class="btn btn-danger width-md" (click)="modal.close('Close click')"><i
+                    data-feather="x-circle" appFeatherIcon></i>Hủy bỏ
+            </button>
+        </div>
+    </form>
+</ng-template>
+<ng-template #accountModalRsPassword let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">
+            Đặt lại mật khẩu</h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')">
+        </button>
+    </div>
+    <form [formGroup]="modelFormResetPassword" (ngSubmit)="onSubmitRSPassowrd()">
+        <div class="modal-body">
+            <div class="form-group mt-2">
+                <label for="passowrd-reset"> Mật khẩu <span class="text-danger">(*)</span></label>
+                <div class="input-group">
+                    <input id="passowrd-reset" [(ngModel)]="modelRS.password"
+                        [ngClass]="{ 'is-valid': validateFormResetPassword && cf.passwordNew.valid , 'is-invalid': validateFormResetPassword && cf.passwordNew.invalid }"
+                        formControlName="passwordNew" [type]="passwordTextType ? 'text' : 'password'"
+                        class="form-control" placeholder="Nhập mật khẩu" required>
+                    <span *ngIf="passwordTextType" (click)="passwordTextType = !passwordTextType"
+                        class="input-group-text background-icon-input">
+                        <i [ngClass]="{
+                            'icon-eye-off': passwordTextType,
+                            'icon-eye': !passwordTextType
+                            }" class="icon-dual" data-feather="eye-off" appFeatherIcon></i>
+                    </span>
+                    <span *ngIf="!passwordTextType" (click)="passwordTextType = !passwordTextType"
+                        class="input-group-text background-icon-input">
+                        <i [ngClass]="{
+                        'icon-eye-off': passwordTextType,
+                        'icon-eye': !passwordTextType
+                        }" class="icon-dual" data-feather="eye" appFeatherIcon></i>
+                    </span>
+                </div>
+                <div *ngIf="validateFormResetPassword && cf.passwordNew.errors" class="invalid-feedback"
+                    [ngClass]="{ 'd-block': validateFormResetPassword && cf.passwordNew.errors }">
+                    <div *ngIf="cf.passwordNew.errors.pattern" class="error-notification">
+                        Mật khẩu tối thiểu phải có 8 ký tự, 1 ký tự thường, 1 ký tự in hoa, 1 ký tự đặc biệt, 1 chữ số!
+                    </div>
+                    <div *ngIf="cf.passwordNew.errors.required" class="error-notification">
+                        Mật khẩu không được để trống!
+                    </div>
+                    <div *ngIf="cf.passwordNew.errors.maxlength" class="error-notification">
+                        Mật khẩu chỉ được phép nhập tối đa 200 ký tự!
+                    </div>
+                </div>
+            </div>
+            <div class="form-group mt-2">
+                <label for="confirmpassword2">Xác nhận lại mật khẩu <span class="text-danger">(*)</span></label>
+                <div class="input-group">
+                    <input id="confirmpassword2" [(ngModel)]="modelRS.cfPassword"
+                        [ngClass]="{ 'is-valid': validateFormResetPassword && cf.passwordConfirm.valid , 'is-invalid': validateFormResetPassword && cf.passwordConfirm.invalid }"
+                        formControlName="passwordConfirm" [type]="passwordTextTypeConfirm ? 'text' : 'password'"
+                        class="form-control" placeholder="Nhập lại mật khẩu" required>
+                    <span *ngIf="!passwordTextTypeConfirm" (click)="passwordTextTypeConfirm =! passwordTextTypeConfirm"
+                        class="input-group-text background-icon-input">
+                        <i [ngClass]="{
+                            'icon-eye-off': passwordTextTypeConfirm,
+                            'icon-eye': !passwordTextTypeConfirm
+                            }" class="icon-dual" data-feather="eye" appFeatherIcon></i>
+                    </span>
+                    <span *ngIf="passwordTextTypeConfirm" (click)="passwordTextTypeConfirm =! passwordTextTypeConfirm"
+                        class="input-group-text background-icon-input">
+                        <i [ngClass]="{
+                            'icon-eye-off': passwordTextTypeConfirm,
+                            'icon-eye': !passwordTextTypeConfirm
+                            }" class="icon-dual" data-feather="eye-off" appFeatherIcon></i>
+                    </span>
+                </div>
+                <div *ngIf="validateFormResetPassword && cf.passwordConfirm.errors" class="invalid-feedback"
+                    [ngClass]="{ 'd-block': validateFormResetPassword && f.password.errors }">
+                    <div *ngIf="cf.passwordConfirm.errors.required" class="error-notification">
+                        Xác nhận lại mật khẩu không được để trống!
+                    </div>
+                    <div *ngIf="cf.passwordConfirm.errors.confirmedValidator">
+                        Mật khẩu nhập lại không đúng!
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-success width-md"><i data-feather="check" appFeatherIcon></i>
+                Đặt lại
+            </button>
+            <button type="button" class="btn btn-danger width-md" (click)="modal.close('Close click')"><i
+                    data-feather="x-circle" appFeatherIcon></i> Hủy bỏ
+            </button>
+        </div>
+    </form>
+</ng-template>
+<ng-template #accountUpdate let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">Cập nhật tài khoản </h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')">
+        </button>
+    </div>
+    <form [formGroup]="formUpdateAccount" (ngSubmit)="onSubmitUpdateAccount()">
+        <div class="modal-body">
+            <div class="item">
+                <div class="col-md-12 col-xs-12">
+                    <div class="form-group mt-2">
+                        <label for="username-account">Tài khoản
+                            {{modelUser.username}}
+                            thuộc tòa soạn
+                            {{ modelUser.editorialOfficeName }} </label>
+                    </div>
+                </div>
+            </div>
+            <div class="item-fields">
+                <div class="row">
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group mt-2">
+                            <label for="fullname-account">Họ và tên <span class="text-danger">(*)</span></label>
+                            <input id="fullname-account"
+                                [ngClass]="{ 'is-valid': validateFormUpdateAccount && ua.fullName.valid , 'is-invalid': validateFormUpdateAccount && ua.fullName.invalid }"
+                                formControlName="fullName" class="form-control" placeholder="Nhập họ và tên" />
+                            <div *ngIf="validateFormUpdateAccount && ua.fullName.errors" class="invalid-feedback"
+                                [ngClass]="{ 'd-block': validateFormUpdateAccount && f.fullName.errors }">
+                                <div *ngIf="ua.fullName.errors.required || ua.fullName.errors.minlength"
+                                    class="form-text text-danger"> Họ và tên không được để trống!
+                                </div>
+                                <div *ngIf="ua.fullName.errors.maxlength" class="form-text text-danger">
+                                    Họ và tên chỉ được phép nhập 200 ký tự!
+                                </div>
+                                <div *ngIf="ua.fullName.errors.minlength">
+                                    Họ và tên phải nhập tối thiểu 2 ký tự!
+                                </div>
+                            </div>
+                            <div *ngIf="validateFormUpdateAccount && ua.fullName.valid" class="valid-feedback">
+                                Dữ liệu hợp lệ
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group mt-2">
+                            <div class="position-relative" id="datepicker1">
+                                <label for="birthDay-account">Ngày tháng năm sinh
+                                    <span class="text-danger">(*)</span></label>
+                                <input id="birthDay-account" [maxDate]="ojbDateMax" [minDate]="minDate"
+                                    [ngClass]="{ 'is-valid': validateFormUpdateAccount && ua.birthDay.valid , 'is-invalid': validateFormUpdateAccount && ua.birthDay.invalid }"
+                                    placeholder="Chọn ngày tháng năm sinh" formControlName="birthDay" type="text"
+                                    class="form-control" name="datepicker1" ngbDatepicker #datepicker1="ngbDatepicker"
+                                    [footerTemplate]="footerTemplate" (click)="datepicker1.toggle()"
+                                    [autoClose]="'inside'">
+                                <div *ngIf="validateFormUpdateAccount && ua.birthDay.errors" class="invalid-feedback"
+                                    [ngClass]="{ 'd-block': validateFormUpdateAccount && ua.birthDay.errors }">
+                                    <div *ngIf="ua.birthDay.errors.required" class="form-text text-danger">
+                                        Ngày tháng năm sinh không được để trống!
+                                    </div>
+                                </div>
+                            </div>
+                            <ng-template #footerTemplate>
+                                <hr class="my-0">
+                                <div class="ngb-footer-button d-flex justify-content-end">
+                                    <button class="btn btn-primary btn-sm me-1" (click)="datepicker1.close()">Chấp nhận
+                                    </button>
+                                    <button class="btn btn-danger btn-sm " (click)="datepicker1.close()">Hủy bỏ</button>
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group mt-2">
+                            <label for="email-account">Email <span class="text-danger">(*)</span></label>
+                            <input id="email-account" formControlName="email" class="form-control"
+                                placeholder="Nhập email"
+                                [ngClass]="{ 'is-valid': validateFormUpdateAccount && ua.email.valid , 'is-invalid': validateFormUpdateAccount && ua.email.invalid }" />
+                            <div *ngIf="validateFormUpdateAccount && ua.email.errors" class="invalid-feedback"
+                                [ngClass]="{ 'd-block': validateFormUpdateAccount && f.email.errors }">
+                                <div *ngIf="ua.email.errors.required || ua.email.errors.minlength"
+                                    class="form-text text-danger"> Email không được để trống!
+                                </div>
+                                <div *ngIf="ua.email.errors.pattern" class="form-text text-danger">
+                                    Email không đúng định dạng!
+                                </div>
+                            </div>
+                            <div *ngIf="validateFormUpdateAccount && ua.email.valid" class="valid-feedback">
+                                Dữ liệu hợp lệ
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group mt-2">
+                            <label for="phone-account">Số điện thoại <span class="text-danger">(*)</span></label>
+                            <input id="phone-account"
+                                [ngClass]="{ 'is-valid': validateFormUpdateAccount && ua.phone.valid , 'is-invalid': validateFormUpdateAccount && ua.phone.invalid }"
+                                formControlName="phone" class="form-control" placeholder="Nhập số điện thoại" />
+                            <div *ngIf="validateFormUpdateAccount && ua.phone.errors" class="invalid-feedback"
+                                [ngClass]="{ 'd-block': validateFormUpdateAccount && ua.phone.errors }">
+                                <div *ngIf="ua.phone.errors.required || ua.phone.errors.minlength"
+                                    class="form-text text-danger">Số điện thoại không được để trống!
+                                </div>
+                                <div *ngIf="ua.phone.errors.pattern" class="form-text text-danger">
+                                    Số điện thoại không đúng định dạng!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group mt-2">
+                            <label for="vaiTroId">Vai trò <span class="text-danger">(*)</span></label>
+                            <ng-select labelForId="vaiTroId" formControlName="roles" [multiple]="true"
+                                bindLabel="description" bindValue="id" placeholder="Chọn vai trò" [items]="listRoles">
+                            </ng-select>
+                            <div *ngIf="validateFormUpdateAccount && ua.roles.errors" class="invalid-feedback"
+                                [ngClass]="{ 'd-block': validateFormUpdateAccount && ua.roles.errors }">
+                                <div *ngIf="ua.roles.errors.required" class="error-notification">
+                                    Vai trò không được để trống!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-success width-md"><i data-feather="check" appFeatherIcon></i>Cập nhật
+            </button>
+            <button type="button" class="btn btn-danger width-md" (click)="modal.close('Close click')"><i
+                    data-feather="x-circle" appFeatherIcon></i>Hủy bỏ
+            </button>
+        </div>
+    </form>
+</ng-template>

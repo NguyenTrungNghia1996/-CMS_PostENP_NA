@@ -1,0 +1,100 @@
+<app-default-layout>
+    <!-- <div class="image-translate-login d-flex justify-content-end">
+        <ng-container *ngFor="let item of listFlagLanguage">
+            <div (click)="onClickTranslate(item.value)" [ngClass]="flagValue === item.value ? 'flag-active' : ''"
+                class="flag-viet-nam">
+                <img width="20" height="20" src="{{item.image}}" />
+                {{item.flag}}
+            </div>
+        </ng-container>
+    </div> -->
+    <div class="auth-logo mx-auto">
+        <a class="logo logo-dark text-center py-3">
+            <span class="logo-lg">
+                <img src="assets/images/logo.png" alt="" height="100">
+            </span>
+        </a>
+
+        <a [routerLink]="['../../dashboard/ecommerce']" class="logo logo-light text-center">
+            <span class="logo-lg">
+                <img src="assets/images/logo-light.png" alt="" height="24">
+            </span>
+        </a>
+    </div>
+    <p class="text-muted my-3" i18n>
+        Nhập tên người dùng và mật khẩu của bạn để đăng nhập vào hệ thống.
+    <form name="login-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="authentication-form">
+
+        <app-ui-preloader [display]="loading"></app-ui-preloader>
+        <ngb-alert type="danger" *ngIf="error" [dismissible]="false">{{ error }}</ngb-alert>
+
+        <div class="mb-3">
+            <label class="form-label" i18n> Tài khoản
+            </label>
+            <div class="input-group">
+                <span class="input-group-text background-icon-input">
+                    <i class="icon-dual" data-feather="user" appFeatherIcon></i>
+                </span>
+                <input type="name" class="form-control" id="name" placeholder="Nhập tên tài khoản"
+                    formControlName="name" [ngClass]="{'is-invalid': formSubmitted && formValues.name.invalid}"
+                    required>
+
+                <div *ngIf="formSubmitted && formValues.name.invalid" class="invalid-feedback">
+
+                    <div *ngIf="formValues.name.errors?.required" i18n>
+                        <span class="text-danger">*</span>Mật khẩu
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3 password-account color-a-hover">
+            <label class="form-label" i18n>Mật khẩu</label>
+            <div class="input-group">
+                <span class="input-group-text background-icon-input">
+                    <i class="icon-dual" data-feather="lock"></i>
+                </span>
+                <input type="password" class="form-control bp-0" id="password" i18n-placeholder
+                    placeholder="Nhập mật khẩu" formControlName="password" [type]="passwordInput ? 'text' : 'password'"
+                    [ngClass]="{'is-invalid': formSubmitted && formValues.password.invalid}">
+                <span *ngIf="!passwordInput" (click)="passwordInput = ! passwordInput"
+                    class="input-group-text background-icon-input custom-span">
+                    <i class="icon-dual" data-feather="eye" appFeatherIcon></i>
+                </span>
+                <span *ngIf="passwordInput" (click)="passwordInput = ! passwordInput"
+                    class="input-group-text background-icon-input custom-span">
+                    <i class="icon-dual" data-feather="eye-off" appFeatherIcon></i>
+                </span>
+                <div *ngIf="formSubmitted && formValues.password.invalid" class="invalid-feedback">
+
+                    <div *ngIf="formValues.password.errors?.required" i18n>
+                        <span class="text-danger">*</span> Mật khẩu không được để trống!
+                    </div>
+                    <!-- <div *ngIf="formValues.password.errors?.minlength" i18n>
+                        <span class="text-danger">*</span> Mật khẩu phải nhiều hơn 3 ký tự.
+                    </div> -->
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3 d-flex justify-content-between">
+            <div class="form-check">
+                <input (change)="onChangeRememberMe($event)" [checked]="rememberMe" type="checkbox"
+                    class="form-check-input" id="checkbox-signin" checked>
+                <label class="form-check-label" for="checkbox-signin" i18n>Ghi nhớ mật khẩu</label>
+            </div>
+            <div>
+                <a [routerLink]="['../recover-password']"
+                    class="float-end text-muted text-unline-dashed ms-1">Quên mật khẩu?</a>
+            </div>
+        </div>
+
+        <div class="mb-3 text-center d-grid">
+            <button class="btn btn-primary" type="submit" i18n>Đăng nhập</button>
+        </div>
+    </form>
+    <p class="text-muted" footerLink i18n>Bạn chưa có tài khoản? <a [routerLink]="['../register']"
+            class="text-primary fw-bold ms-1">Đăng ký ngay</a>
+    </p>
+
+</app-default-layout>

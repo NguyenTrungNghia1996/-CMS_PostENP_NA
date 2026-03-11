@@ -1,0 +1,59 @@
+<block-ui>
+    <form [formGroup]="formData" (ngSubmit)="onAddOrEdit()">
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="name">Tên chủ đề <span class="text-danger">(*)</span></label>
+                <input formControlName="name" id="name"
+                       [ngClass]="{ 'is-valid': isValidate && f.name.valid , 'is-invalid': isValidate && f.name.invalid }"
+                       class="form-control" placeholder="Nhập tên chủ đề">
+                <div *ngIf="isValidate && f.name.errors" class="invalid-feedback"
+                     [ngClass]="{ 'd-block': isValidate && f.name.errors }">
+                    <div *ngIf="f.name.errors.required" class="form-text text-danger">
+                        Tên chủ đề không được để trống!
+                    </div>
+                    <div *ngIf="f.name.errors.minlength" class="form-text text-danger">
+                        Tên chủ đề nhập tối thiểu 2 ký tự!
+                    </div>
+                    <div *ngIf="f.name.errors.maxlength" class="form-text text-danger">
+                        Tên chủ đề nhập tối đa 250 ký tự
+                    </div>
+                </div>
+                <div *ngIf="isValidate && f.name.valid" class="valid-feedback">
+                    Dữ liệu hợp lệ!
+                </div>
+            </div>
+            <div class="form-group mt-2">
+                <label class="form-label" for="ParentKey">Cấp cha</label>
+                <select class="form-select mb-2" id="ParentKey" formControlName="parentId"
+                        placeholder="Chọn cấp cha">
+                    <option [value]="null">=== Chọn cấp cha ===</option>
+                    <option *ngFor="let item of listParentCategory" value="{{item.id}}">{{item.name}}</option>
+                </select>
+            </div>
+            <div class="form-group mt-2">
+                <label for="description">Mô tả</label>
+                <textarea formControlName="description" id="description" class="form-control custom-height"
+                          placeholder="Nhập mô tả"></textarea>
+                <div *ngIf="isValidate && f.description.errors" class="invalid-feedback"
+                     [ngClass]="{ 'd-block': isValidate && f.description.errors }">
+                    <div *ngIf="f.description.errors.maxlength" class="form-text text-danger">
+                        Mô tả nhập tối đa 1054 ký tự!
+                    </div>
+                </div>
+                <div *ngIf="isValidate && f.description.valid && formData.value.description" class="valid-feedback">
+                    Dữ liệu hợp lệ!
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-success width-md">
+                <i data-feather="check" appFeatherIcon></i>
+                {{isUpdate ? 'Cập nhật' : 'Thêm mới' }}
+            </button>
+            <button (click)="onCloseModal()" type="button" class="btn btn-danger width-md">
+                <i data-feather="x-circle" appFeatherIcon></i>
+                Hủy bỏ
+            </button>
+        </div>
+    </form>
+</block-ui>

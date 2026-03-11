@@ -1,0 +1,155 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="{{(id? 'Cập nhật tòa soạn' : 'Thêm mới tòa soạn')}}">
+    </app-page-title>
+    <div class="card">
+        <div class="card-body">
+            <form [formGroup]="formData" (ngSubmit)="onAddOrTidingsEditorial()">
+                <div class="info-editor-office">
+                    <div class="row">
+                        <div class="col-md-4 col-xs-12 col-sm-4">
+                            <div class="image-editor-office text-center">
+                                <ngx-dropzone (change)="onSelect($event, 1)" [multiple]="false"
+                                    accept="image/jpeg,image/jpg,image/png,image/gif" class="dropzone">
+                                    <ngx-dropzone-label>
+                                        <i class="h1 text-muted dripicons-cloud-upload"></i>
+                                        <h3>Logo tòa soạn</h3>
+                                        <span class="text-muted font-13">
+                                            (Kéo và thả ảnh hoặc bấm vào đây để chọn ảnh)
+                                        </span>
+                                    </ngx-dropzone-label>
+                                    <ngx-dropzone-preview [removable]="true"
+                                        (removed)="onRemove(f.fileData.value || f.image.value, 1)"
+                                        (click)="onClick($event, 1)" [style.background-image]="getPreviewUrl(1)"
+                                        [style.background-size]="'cover'" *ngIf="f.fileData.value || f.image.value">
+                                    </ngx-dropzone-preview>
+                                </ngx-dropzone>
+                            </div>
+                        </div>
+                        <div class="col-md-8 col-xs-12 col-sm-8">
+                            <div class="image-editor-office text-center">
+                                <ngx-dropzone (change)="onSelectBanner($event,1)" [multiple]="false"
+                                    accept="image/jpeg,image/jpg,image/png,image/gif" class="dropzone">
+                                    <ngx-dropzone-label>
+                                        <h3>Ảnh banner tòa soạn</h3>
+                                        <span class="text-muted font-13">
+                                            (Kéo và thả ảnh hoặc bấm vào đây để chọn ảnh)
+                                        </span>
+                                    </ngx-dropzone-label>
+                                    <ngx-dropzone-preview [removable]="true"
+                                        (removed)="onRemoveBanner(f.fileDataBanner.value || f.imageBanner.value, 1)"
+                                        (click)="onClickBanner($event,1)"
+                                        [style.background-image]="getPreviewUrlBanner(1)"
+                                        [style.background-size]="'cover'"
+                                        *ngIf="f.fileDataBanner.value || f.imageBanner.value">
+                                    </ngx-dropzone-preview>
+                                </ngx-dropzone>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 col-xs-12">
+                            <div class="form-group mt-2">
+                                <label for="nameEditorOffice"> Tên tòa soạn <span class="text-danger">(*)</span></label>
+                                <input
+                                    [ngClass]="{ 'is-valid': isShowValidate && f.name.valid , 'is-invalid': isShowValidate && f.name.invalid }"
+                                    formControlName="name" type="text" id="nameEditorOffice" class="form-control"
+                                    placeholder="Nhập tên tòa soạn">
+                                <div *ngIf="isShowValidate && f.name.errors" class="invalid-feedback"
+                                    [ngClass]="{ 'd-block': isShowValidate && f.name.errors }">
+                                    <div *ngIf="f.name.errors.required || f.name.errors.minlength"
+                                        class="error-notification">
+                                        Tên tòa soạn không được để trống!
+                                    </div>
+                                    <div *ngIf="f.name.errors.minlength" class="error-notification">
+                                        Tên tòa soạn phải nhập tối thiểu 2 ký tự!
+                                    </div>
+                                    <div *ngIf="f.name.errors.maxlength">
+                                        Tên tòa soạn chỉ được phép nhập tối đa 200 ký tự!
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group mt-2">
+                                <label for="agencyReleaseId">Cơ quan phát hành</label>
+                                <input
+                                    [ngClass]="{ 'is-valid': isShowValidate && f.agencyRelease.valid && formData.value.agencyRelease , 'is-invalid': isShowValidate && f.agencyRelease.invalid }"
+                                    formControlName="agencyRelease" type="text" id="agencyReleaseId"
+                                    class="form-control" placeholder="Nhập cơ quan phát hành">
+                                <div *ngIf="isShowValidate && f.agencyRelease.errors" class="invalid-feedback"
+                                    [ngClass]="{ 'd-block': isShowValidate && f.agencyRelease.errors }">
+                                    <div *ngIf="f.agencyRelease.errors.maxlength" class="error-notification">
+                                        cơ quan phát hành chỉ được phép nhập tối đa 200 ký tự!
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group mt-2">
+                                <label for="domain"> Website </label>
+                                <input
+                                    [ngClass]="{ 'is-valid': isShowValidate && f.domain.valid && formData.value.domain, 'is-invalid': isShowValidate && f.domain.invalid }"
+                                    formControlName="domain" type="text" id="domain" class="form-control"
+                                    placeholder="Nhập Website">
+                                <div *ngIf="isShowValidate && f.domain.errors" class="invalid-feedback"
+                                    [ngClass]="{ 'd-block': isShowValidate && f.domain.errors }">
+                                    <div *ngIf="f.domain.errors.pattern">
+                                        Website không được để trống!
+                                    </div>
+                                    <div *ngIf="f.domain.errors.maxlength" class="error-notification">
+                                        Website chỉ được phép nhập tối đa 200 ký tự!
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group mt-2">
+                                <label>Thể loại</label>
+                                <ng-select formControlName="itemId" placeholder="Chọn thể loại" [items]="lstCategory"
+                                    bindLabel="text" bindValue="value">
+                                </ng-select>
+                            </div>
+                            <div class="form-group mt-2">
+                                <label>Số thứ tự</label>
+                                <input
+                                    [ngClass]="{ 'is-valid': isShowValidate && f.order.valid && formData.value.order, 'is-invalid': isShowValidate && f.order.invalid }"
+                                    type="number" min="0" formControlName="order" class="form-control"
+                                    placeholder="Nhập số thứ tự" />
+                                <div *ngIf="isShowValidate && f.order.errors" class="invalid-feedback"
+                                    [ngClass]="{ 'd-block': isShowValidate && f.order.errors }">
+                                    <div *ngIf="f.order.errors.min">
+                                        Số thử tự phải là số dương!
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group mt-2">
+                                <label>Thông tin chung</label>
+                                <quill-editor placeholder="Nhập thông tin chung" formControlName="generalIntroduce"
+                                    [styles]="{height:'180px'}">
+                                </quill-editor>
+                            </div>
+                        </div>
+                        <div class="col-md-8 col-xs-12">
+                            <div class="form-group mt-2">
+                                <label> Lời giới thiệu</label>
+                                <quill-editor placeholder="Nhập lời giới thiệu" formControlName="introduce"
+                                    [styles]="{height:'180px'}">
+                                </quill-editor>
+                            </div>
+                            <div class="form-group mt-2">
+                                <label>Thông tin khác</label>
+                                <quill-editor [styles]="{height:'275px'}" placeholder="Nhập Thông tin khác" #quillEditor
+                                    formControlName="otherIntroduce">
+                                </quill-editor>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="acction-page float-end mt-2 mb-2">
+                    <button type="submit" class="btn btn-success width-md custom-button" rippleEffect>
+                        <i data-feather="check" appFeatherIcon></i>{{(id ?
+                        'Cập nhật' :
+                        'Thêm mới')}}</button>
+                    <button routerLink="/news-newsroom-journalists/newsroom-profile" type="button"
+                        class="btn btn-danger width-md" rippleEffect>
+                        <i data-feather="x-circle" appFeatherIcon></i>Hủy bỏ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</block-ui>

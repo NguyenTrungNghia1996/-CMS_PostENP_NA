@@ -1,0 +1,74 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Quản lý nhóm quyền">
+    </app-page-title>
+    <div class="page-group-role">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="box-search">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                [(ngModel)]="listDataRole.keyWord" (keyup.enter)="onGetListRole()">
+                            <button class="btn input-group-text" type="button" (click)="onGetListRole()">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="box-action">
+                        <button routerLink="add" type="button" class="btn btn-primary width-md" rippleEffect>
+                            <i data-feather="plus" appFeatherIcon></i>Thêm mới</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped mb-0 table-bordered mt-2">
+                        <thead>
+                            <tr>
+                                <th class="text-center" style="width: 60px;">
+                                    STT</th>
+                                <th style="width: 300px">Tên vai trò</th>
+                                <th>Mô tả</th>
+                                <th style="width: 100px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let user of listDataRole.result; let i =index">
+                                <th class="text-center">{{i + listDataRole.firstItemOnPage}}</th>
+                                <td>{{user.name}}</td>
+                                <td>{{user.description}}</td>
+                                <td class="btn-action-table">
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                                aria-expanded="false">
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                    (click)="onUpdateRole(user)">
+                                                    <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                                </a>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                    (click)="onDeleteRoleConfirm(user)">
+                                                    <i class="uil uil-trash me-2"></i>Xóa
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                        <div>
+                            {{listDataRole.totalItemCount}} Bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded" [collectionSize]="listDataRole.totalItemCount"
+                            [(page)]="listDataRole.pageNumber" [maxSize]="3" [rotate]="true"
+                            [pageSize]="listDataRole.pageSize" (pageChange)="onPageChange($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>

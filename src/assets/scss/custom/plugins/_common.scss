@@ -1,0 +1,30 @@
+// Bỏ padding của input
+.input-group-text {
+  padding: 0 1rem;
+}
+
+.btn-action-table {
+  a,
+  button {
+    cursor: pointer;
+    margin: 0 5px;
+  }
+
+  text-align: center;
+}
+
+.box-action,
+.box-search {
+  svg {
+    color: white;
+  }
+}
+
+// NgbPagination
+.pagination {
+  .page-item.active {
+    .sr-only {
+      display: none;
+    }
+  }
+}

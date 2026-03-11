@@ -1,0 +1,174 @@
+<block-ui>
+    <app-page-title *ngIf="!isProfile" [breadcrumbItems]="pageTitle"
+        title="{{(isUpdate? 'Cập nhật nhà xuất bản' : 'Thêm mới nhà xuất bản')}}">
+    </app-page-title>
+    <div [class]="isProfile ? '' : 'card'">
+        <div [class]="isProfile ? '' : 'card-body'">
+            <form [formGroup]="formData" (ngSubmit)="onAddOrEditPublisher()">
+                <ul ngbNav #nav="ngbNav" [(activeId)]="tabActive" class="nav-tabs">
+                    <li [ngbNavItem]="1">
+                        <a ngbNavLink>Tiếng việt</a>
+                        <ng-template ngbNavContent>
+                            <div class="info-editor-office">
+                                <div class="row m-auto">
+                                    <div class="col-md-4 col-xs-12">
+                                        <div class="form-group image-editor-office text-center">
+                                            <ngx-dropzone (change)="onSelect($event)" [multiple]="false"
+                                                accept="image/jpeg,image/jpg,image/png,image/gif" class="dropzone">
+                                                <ngx-dropzone-label>
+                                                    <i class="h1 text-muted dripicons-cloud-upload"></i>
+                                                    <h3>Ảnh nhà xuất bản</h3>
+                                                    <span class="text-muted font-13">
+                                                        (Kéo và thả ảnh hoặc bấm vào đây để chọn ảnh)
+                                                    </span>
+                                                </ngx-dropzone-label>
+                                                <ngx-dropzone-preview [removable]="true"
+                                                    (removed)="onRemove(modelPublisher.fileData)"
+                                                    (click)="onClick($event)" [style.background-image]="getPreviewUrl()"
+                                                    [style.background-size]="'cover'" *ngIf="modelPublisher.fileData">
+                                                </ngx-dropzone-preview>
+                                            </ngx-dropzone>
+                                        </div>
+                                        <div class="form-group mt-2">
+                                            <label for="nameEditorOffice">
+                                                Tên nhà xuất bản
+                                                <span class="text-danger">(*)</span>
+                                            </label>
+                                            <input
+                                                [ngClass]="{ 'is-valid': isShowValidate && f.name.valid , 'is-invalid': isShowValidate && f.name.invalid }"
+                                                formControlName="name" type="text" id="nameEditorOffice"
+                                                class="form-control" placeholder="Nhập tên nhà xuất bản">
+                                            <div *ngIf="isShowValidate && f.name.errors" class="invalid-feedback"
+                                                [ngClass]="{ 'd-block': isShowValidate && f.name.errors }">
+                                                <div *ngIf="f.name.errors.required || f.name.errors.minlength"
+                                                    class="error-notification">
+                                                    Tên nhà xuất bản không được để trống!
+                                                </div>
+                                                <div *ngIf="f.name.errors.pattern">
+                                                    Tên nhà xuất bản chỉ chứa các kí tự cho phép gồm: chữ in hoa, chữ in
+                                                    thường, chữ số
+                                                    (a-z, A-Z, 0-9), dấu gạch dưới và không có dấu cách!
+                                                </div>
+                                                <div *ngIf="f.name.errors.minlength" class="error-notification">
+                                                    Tên nhà xuất bản phải nhập tối thiểu 2 ký tự!
+                                                </div>
+                                                <div *ngIf="f.name.errors.maxlength">
+                                                    Tên nhà xuất bản chỉ được phép nhập tối đa 200 ký tự!
+                                                </div>
+                                            </div>
+                                            <div *ngIf="isShowValidate && f.name.valid" class="valid-feedback">
+                                                Dữ liệu hợp lệ!
+                                            </div>
+                                        </div>
+                                        <div class="form-group mt-2">
+                                            <label for="addressEditorOffice">
+                                                Địa chỉ
+                                                <span class="text-danger">(*)</span>
+                                            </label>
+                                            <input
+                                                [ngClass]="{ 'is-valid': isShowValidate && f.address.valid , 'is-invalid': isShowValidate && f.address.invalid }"
+                                                formControlName="address" type="text" id="addressEditorOffice"
+                                                class="form-control" placeholder="Nhập địa chỉ">
+                                            <div *ngIf="isShowValidate && f.address.errors" class="invalid-feedback"
+                                                [ngClass]="{ 'd-block': isShowValidate && f.address.errors }">
+                                                <div *ngIf="f.address.errors.required || f.address.errors.minlength"
+                                                    class="error-notification">
+                                                    Địa chỉ không được để trống!
+                                                </div>
+                                                <div *ngIf="f.address.errors.pattern">
+                                                    Tên nhà xuất bản chỉ chứa các kí tự cho phép gồm: chữ in hoa, chữ in
+                                                    thường, chữ số
+                                                    (a-z, A-Z, 0-9), dấu gạch dưới và không có dấu cách!
+                                                </div>
+                                                <div *ngIf="f.address.errors.minlength">
+                                                    Địa chỉ phải nhập tối thiếu 2 ký tự!
+                                                </div>
+                                                <div *ngIf="f.address.errors.maxlength">
+                                                    Địa chỉ không được phép nhập quá 400 ký tự!
+                                                </div>
+                                            </div>
+                                            <div *ngIf="isShowValidate && f.address.valid" class="valid-feedback">
+                                                Dữ liệu hợp lệ!
+                                            </div>
+                                        </div>
+                                        <div class="form-group mt-2">
+                                            <label for="phoneEditorOffice">Số điện thoại <span
+                                                    class="text-danger">(*)</span></label>
+                                            <input
+                                                [ngClass]="{ 'is-valid': isShowValidate && f.phone.valid , 'is-invalid': isShowValidate && f.phone.invalid }"
+                                                formControlName="phone" type="text" id="phoneEditorOffice"
+                                                class="form-control" placeholder="Nhập số điện thoại">
+                                            <div *ngIf="isShowValidate && f.phone.errors" class="invalid-feedback"
+                                                [ngClass]="{ 'd-block': isShowValidate && f.phone.errors }">
+                                                <div *ngIf="f.phone.errors.required">
+                                                    Số điện thoại không được để trống! </div>
+                                                <div *ngIf="f.phone.errors.maxlength">
+                                                    Số điện thoại chỉ được phép nhập tối đa 10 số! </div>
+                                                <div *ngIf="f.phone.errors.minlength">
+                                                    Số điện thoại phải nhập tối thiểu 10 sô! </div>
+                                                <div *ngIf="f.phone.errors.pattern">
+                                                    Số điện thoại nhập không đúng định dạng! </div>
+                                            </div>
+                                            <div *ngIf="isShowValidate && f.phone.valid" class="valid-feedback">
+                                                Dữ liệu hợp lệ
+                                            </div>
+                                        </div>
+                                        <div class="form-group mt-2">
+                                            <label for="emailEditorOffice">
+                                                Email
+                                                <span class="text-danger">(*)</span>
+                                            </label>
+                                            <input
+                                                [ngClass]="{ 'is-valid': isShowValidate && f.email.valid && formData.value.email , 'is-invalid': isShowValidate && f.email.invalid }"
+                                                formControlName="email" type="text" id="emailEditorOffice"
+                                                class="form-control" placeholder="Nhập email">
+                                            <div *ngIf="isShowValidate && f.email.errors" class="invalid-feedback"
+                                                [ngClass]="{ 'd-block': isShowValidate && f.email.errors }">
+
+                                                <div *ngIf="f.email.errors.required || f.email.errors.minlength"
+                                                    class="form-text text-danger">
+                                                    Email không được để trống
+                                                </div>
+                                                <div *ngIf="f.email.errors.pattern" class="form-text text-danger">
+                                                    Email không đúng định dạng!
+                                                </div>
+                                                <div *ngIf="f.email.errors.maxlength">
+                                                    Email chỉ được phép nhập tối đa 200 ký tự!
+                                                </div>
+                                            </div>
+                                            <div *ngIf="isShowValidate && f.email.valid && formData.value.email"
+                                                class="valid-feedback">
+                                                Dữ liệu hợp lệ!
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8 col-xs-12">
+                                        <div class="form-group" style="height: 100%;">
+                                            <label>Giới thiệu</label>
+                                            <quill-editor placeholder="Nhập giới thiệu" #quillEditor
+                                                formControlName="introduce" [styles]="{height:'80%'}"
+                                                [modules]="quillConfig">
+                                            </quill-editor>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </li>
+                </ul>
+                <div [ngbNavOutlet]="nav" class="ms-4"></div>
+                <div class="acction-page float-end mt-2 mb-2">
+                    <button type="submit" class="btn btn-success width-md custom-button" rippleEffect>
+                        <i data-feather="check" appFeatherIcon></i>
+                        {{(isUpdate ? 'Cập nhật' : 'Thêm mới')}}
+                    </button>
+                    <button (click)="isProfile? onReset() :  onBack()" type="button" class="btn btn-danger width-md"
+                        rippleEffect>
+                        <i data-feather="x-circle" appFeatherIcon></i>
+                        Hủy bỏ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</block-ui>

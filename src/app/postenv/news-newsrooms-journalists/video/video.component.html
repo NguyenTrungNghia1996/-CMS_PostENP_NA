@@ -1,0 +1,97 @@
+<block-ui>
+    <div class="page-video">
+        <app-page-title [breadcrumbItems]="pageTitle" title="Quản lý video"></app-page-title>
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="col-md-8 col-xs-12">
+                        <div class="form-search row">
+                            <div class="col-md-6">
+                                <div class="search-button">
+                                    <div class="input-group">
+                                        <input type="search" class="form-control" placeholder="Tìm kiếm...">
+                                        <button class="btn input-group-text" type="button"> <i
+                                                class="uil uil-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-xs-12">
+                        <div class="box-action float-end">
+                            <button (click)="onAddOrEdit(null)" type="button" class="btn btn-primary width-md">
+                                <i data-feather="plus" class="icon-dual" appFeatherIcon></i>
+                                Thêm mới
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="data-table">
+                    <table class="table table-bordered table-striped mt-3">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px" class="text-center">STT</th>
+                                <th style="width: 60px">Ảnh</th>
+                                <th>Tiêu đề</th>
+                                <th>Video</th>
+                                <th class="text-center">Nổi bật</th>
+                                <th style="width: 100px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of lstVideo.result; let i = index">
+                                <td>{{i + lstVideo.firstItemOnPage}}</td>
+                                <td style="width: 100px">
+                                    <img style="width: 100%;" (error)="errorHandler($event)"
+                                        src="{{baseApi + item.thumbnail}}" />
+                                </td>
+                                <td style="width: 500px">{{item.title}}</td>
+                                <td style="width: 100px">
+                                    <video [src]="baseApi + item.path" id="my-video{{item.id}}"
+                                        class="video-js vjs-theme-city" controls controlsList="nodownload"
+                                        preload="auto" width="100%" height="100" poster="{{ srcImageDefaultVideo }}"
+                                        data-setup="{}">
+                                    </video>
+                                </td>
+                                <td style="width: 100px" class="text-center">
+                                    <div class="text-center">
+                                        <input [checked]="item.isHot" [(ngModel)]="item.isHot" type="checkbox" class="form-check-input"
+                                            name="task-complete-checkbox" id="task{{item.id}}"
+                                            (change)="onChangeStatusIsHot(item.id, item.isHot)">
+                                        <label class="form-check-label" for="task{{item.id}}">
+                                        </label>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                                aria-expanded="false">
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a (click)="onAddOrEdit(1,item.id)" href="javascript:void(0);"
+                                                    ngbDropdownItem>
+                                                    <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                                </a>
+                                                <a (click)="onDeleteVideo(item)" href="javascript:void(0);"
+                                                    ngbDropdownItem>
+                                                    <i class="uil uil-trash me-2"></i>Xóa
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <ngb-pagination class="pagination-rounded" [collectionSize]="lstVideo.totalItemCount"
+                        [(page)]="lstVideo.pageNumber" [maxSize]="3" [rotate]="true" [pageSize]="lstVideo.pageSize"
+                        (pageChange)="onPageChange($event)">
+                    </ngb-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>

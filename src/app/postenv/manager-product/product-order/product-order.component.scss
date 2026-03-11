@@ -1,0 +1,102 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+app-product-order {
+  .input-group {
+    max-width: 500px !important;
+  }
+
+  .cus-calendar {
+    position: relative;
+    width: 250px;
+
+    .btn-calendar {
+      position: absolute;
+      top: 6px;
+      right: 10px;
+      border: none;
+      background: none;
+    }
+
+    .btn-calendar-clear {
+      position: absolute;
+      top: 6px;
+      right: 30px;
+      border: none;
+      background: none;
+    }
+
+    .cus-date-range {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    button:focus {
+      outline: none;
+    }
+  }
+
+  .btn-calendar :hover {
+    cursor: pointer;
+  }
+
+  .btn-calendar-clear :hover {
+    cursor: pointer;
+  }
+}
+
+#get_item_cart {
+  width: 100%;
+
+  li.cart-top {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+  }
+
+  .cart-top-image {
+
+    img {
+      border: none;
+      height: auto;
+      max-width: 60px;
+    }
+  }
+
+  .cart-top-info p,
+  .cart-top-info span {
+    font-size: 14px;
+    color: #333e48;
+    font-weight: 700;
+    text-decoration: none;
+    line-height: 1.2;
+  }
+
+  .cart-top-info span {
+    float: none;
+    line-height: unset;
+  }
+
+  .cart-top-price {
+    color: #fdbd3c;
+  }
+
+  span.cart-top-price {
+    float: right;
+  }
+
+  .cart-top-info {
+    width: 250px;
+  }
+
+  .cart-top-total {
+    margin: 0;
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  .border-top {
+    border-top: 1px solid #ccc;
+  }
+}

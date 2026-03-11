@@ -1,0 +1,147 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Quản lý tin tức"></app-page-title>
+    <div class="page-news">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="col-md-8 col-xs-12">
+                        <div class="form-search row">
+                            <div class="col-md-6">
+                                <div class="search-button">
+                                    <div class="input-group">
+                                        <input (keyup.enter)="onGetListNews()" [(ngModel)]="listNews.keyWord"
+                                            type="search" class="form-control" placeholder="Tìm kiếm...">
+                                        <button (click)="onGetListNews()" class="btn input-group-text" type="button"> <i
+                                                class="uil uil-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-xs-12" *ngIf="roles.includes('phong_vien')">
+                        <div class="box-action float-end">
+                            <button (click)="onAddOrEdit(1, -1)" type="button" class="btn btn-primary width-md">
+                                <i data-feather="plus" class="icon-dual" appFeatherIcon></i>
+                                Thêm mới
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-data table-responsive">
+                    <table id="advancd-table" class="table table-bordered table-striped mt-3">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px" class="text-center">STT
+                                </th>
+                                <th>Ảnh</th>
+                                <th>Tiêu đề</th>
+                                <th>Loại chủ đề</th>
+                                <th style="width: 150px">Ngày tạo</th>
+                                <th>Lượt xem</th>
+                                <th class="text-center">Kích hoạt</th>
+                                <th class="text-center">Trang chủ</th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let news of listNews.result; let i = index">
+                                <td>{{i + listNews.firstItemOnPage}}</td>
+                                <td class="image-table">
+                                    <img (error)="errorHandler($event)" src="{{baseApi + news.image}}" width="40" />
+                                </td>
+                                <td>{{news.title}}</td>
+                                <td>{{news.categoriesNames.join(', ')}}</td>
+                                <td>{{news.dateCreate | date: 'dd/MM/yyyy HH:mm'}}</td>
+                                <td>{{news.view}}</td>
+                                <td class="text-center">
+                                    <input type="checkbox" class="form-check-input"
+                                        (change)="onSetActiveNews(news.id, $event)" [checked]="news.isActive" />
+                                </td>
+                                <td class="text-center">
+                                    <input type="checkbox" class="form-check-input"
+                                        (change)="onSetIsHot(news.id, $event)" [checked]="news.isHot" />
+                                </td>
+                                <td class="text-center">
+                                    <span *ngIf="news.sentStatus == SENT_STATUS.PV_CHUA_GUI" class="badge bg-secondary me-1 rounded-pill">Chưa gửi</span>
+
+                                    <span *ngIf="news.sentStatus == SENT_STATUS.PV_DA_GUI" class="badge bg-primary me-1 rounded-pill">Đã gửi biên tập</span>
+                                    <span *ngIf="news.sentStatus == SENT_STATUS.BTV_DA_GUI" class="badge bg-primary me-1 rounded-pill">Đã gửi thư ký</span>
+                                    <span *ngIf="news.sentStatus == SENT_STATUS.THU_KY_DA_GUI" class="badge bg-primary me-1 rounded-pill">Đã gửi tổng biên tập</span>
+                                    
+                                    <span *ngIf="news.sentStatus == SENT_STATUS.BTV_DA_DUYET" class="badge bg-success me-1 rounded-pill">Biên tập đã duyệt</span>
+                                    <span *ngIf="news.sentStatus == SENT_STATUS.THU_KY_DA_DUYET" class="badge bg-success me-1 rounded-pill">Thư ký đã duyệt</span>
+
+                                    <span *ngIf="news.sentStatus == SENT_STATUS.BTV_TRA_LAI" class="badge bg-danger me-1 rounded-pill">Biên tập viên từ chối</span>
+                                    <span *ngIf="news.sentStatus == SENT_STATUS.THU_KY_TRA_LAI" class="badge bg-danger me-1 rounded-pill">Thư ký từ chối</span>
+                                    
+                                    <span *ngIf="news.sentStatus == SENT_STATUS.DA_XUAT_BAN" class="badge bg-success me-1 rounded-pill">Đã xuất bản</span>
+                                    <span *ngIf="news.sentStatus == SENT_STATUS.NGUNG_XUAT_BAN" class="badge bg-warning me-1 rounded-pill">Ngừng xuất bản</span>
+                                </td>
+                                <td class="text-center">
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                                aria-expanded="false">
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a *ngIf="[0, 4, 7].includes(news.sentStatus) && roles.includes('phong_vien')" (click)="funcConfirm(SENT_STATUS.PV_CHUA_GUI, news.id);" href="javascript:void(0);" ngbDropdownItem>
+                                                    <i class="uil uil-arrow-circle-right me-2"></i>Gửi biên tập
+                                                </a>
+                                                <a *ngIf="news.sentStatus == SENT_STATUS.BTV_DA_DUYET && roles.includes('bien_tap_vien')" (click)="funcConfirm(news.sentStatus, news.id);" href="javascript:void(0);" ngbDropdownItem>
+                                                    <i class="uil uil-file-check-alt me-2"></i>Gửi thư ký
+                                                </a>
+                                                <a *ngIf="news.sentStatus == SENT_STATUS.THU_KY_DA_DUYET && roles.includes('thu_ky')" (click)="funcConfirm(news.sentStatus, news.id);" href="javascript:void(0);" ngbDropdownItem>
+                                                    <i class="uil uil-file-check-alt me-2"></i>Gửi tổng biên tập
+                                                </a>
+
+                                                <a *ngIf="news.sentStatus == SENT_STATUS.PV_DA_GUI && roles.includes('bien_tap_vien')" (click)="funcConfirm(news.sentStatus, news.id)" href="javascript:void(0);" ngbDropdownItem>
+                                                    <i class="uil uil-file-check-alt me-2"></i>Duyệt
+                                                </a>
+                                                <a *ngIf="news.sentStatus == SENT_STATUS.BTV_DA_GUI && roles.includes('thu_ky')" (click)="funcConfirm(news.sentStatus, news.id)" href="javascript:void(0);" ngbDropdownItem>
+                                                    <i class="uil uil-file-check-alt me-2"></i>Duyệt
+                                                </a>
+                                                <a *ngIf="[SENT_STATUS.THU_KY_DA_GUI, SENT_STATUS.NGUNG_XUAT_BAN].includes(news.sentStatus) && roles.includes('tong_bien_tap')" (click)="funcConfirm(news.sentStatus, news.id)" href="javascript:void(0);" ngbDropdownItem>
+                                                    <i class="uil uil-file-check-alt me-2"></i>Xuất bản
+                                                </a>
+
+                                                <a *ngIf="news.sentStatus == SENT_STATUS.PV_DA_GUI && roles.includes('bien_tap_vien')" (click)="funcRefuse(news.sentStatus, news.id)" href="javascript:void(0);" ngbDropdownItem>
+                                                    <i class="uil uil-file-times me-2"></i>Từ chối
+                                                </a>
+                                                <a *ngIf="news.sentStatus == SENT_STATUS.BTV_DA_GUI && roles.includes('thu_ky')" (click)="funcRefuse(news.sentStatus, news.id)" href="javascript:void(0);" ngbDropdownItem>
+                                                    <i class="uil uil-file-times me-2"></i>Từ chối
+                                                </a>
+                                                <a *ngIf="news.sentStatus == SENT_STATUS.DA_XUAT_BAN && roles.includes('tong_bien_tap')" (click)="funcConfirm(news.sentStatus, news.id)" href="javascript:void(0);" ngbDropdownItem>
+                                                    <i class="uil uil-file-check-alt me-2"></i>Ngừng xuất bản
+                                                </a>
+
+                                                <a (click)="onAddOrEdit(2, news.id)" href="javascript:void(0);" ngbDropdownItem>
+                                                    <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                                </a>
+                                                <a *ngIf="news.sentStatus == SENT_STATUS.PV_CHUA_GUI" (click)="onDeleteNews(news)" href="javascript:void(0);" ngbDropdownItem>
+                                                    <i class="uil uil-trash me-2"></i>Xóa
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                        <div>
+                            {{listNews.totalItemCount}} Bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded" [collectionSize]="listNews.totalItemCount"
+                            [(page)]="listNews.page" [maxSize]="3" [rotate]="true" [pageSize]="listNews.pageSize"
+                            (pageChange)="onPageChange($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>

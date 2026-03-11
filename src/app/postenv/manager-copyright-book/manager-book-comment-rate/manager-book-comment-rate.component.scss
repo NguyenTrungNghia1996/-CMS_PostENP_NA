@@ -1,0 +1,44 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+$width-action: 200px;
+.body-header {
+    display: flex;
+    justify-content: space-between;
+
+    .box-action {
+        width: $width-action;
+        text-align: right;
+    }
+
+    .input-group {
+        max-width: 500px !important;
+    }
+}
+
+table {
+    width: 100%;
+}
+
+table thead {
+    background: #eee;
+}
+
+.cus-image-slider {
+    .ng-image-fullscreen-view {
+      z-index: 9999;
+    }
+}
+
+.image-item {
+    display: flex;
+    gap: 6px;
+
+    img {
+        cursor: pointer;
+        object-fit: cover;
+        
+        &:hover {
+            border: 1px solid #edb867;
+        }
+    }
+}

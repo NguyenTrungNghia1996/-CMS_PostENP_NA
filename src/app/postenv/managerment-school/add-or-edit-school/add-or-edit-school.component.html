@@ -1,0 +1,80 @@
+<div class="modal-header">
+    <h4 class="modal-title">{{this.valForm.id? 'Cập nhật trường học' :'Thêm mới trường học'}}</h4>
+    <button type="button" class="btn-close" (click)="onCloseModal()">
+    </button>
+</div>
+<form [formGroup]="formData" (ngSubmit)="onSubmit()">
+    <div class="modal-body">
+        <div class="form-group mb-2">
+            <label class="col-form-label m-auto">Tỉnh/Thành phố(<span class="text-danger">*</span>)
+            </label>
+            <ng-select formControlName="provinceId" (change)="onGetDataDistrict($event)"
+                placeholder="Chọn tỉnh/thành phố" bindValue="value" bindLabel="text" [items]="lstProvince"></ng-select>
+            <div *ngIf="isValidate && controlForm.provinceId.errors" class="invalid-feedback"
+                [ngClass]="{ 'd-block': isValidate && controlForm.provinceId.errors }">
+                <div *ngIf="controlForm.provinceId.errors.required || controlForm.provinceId.errors.minlength"
+                    class="error-notification">
+                    Tỉnh/Thành phố không dược để trống!
+                </div>
+            </div>
+        </div>
+        <div class="form-group mb-2">
+            <label class="col-form-label m-auto">Quận/Huyện(<span class="text-danger">*</span>)</label>
+            <ng-select formControlName="districtId" (change)="onGetDataWard($event)" placeholder="Chọn quận/huyện"
+                bindValue="value" bindLabel="text" [items]="lstDistrict"></ng-select>
+            <div *ngIf="isValidate && controlForm.districtId.errors" class="invalid-feedback"
+                [ngClass]="{ 'd-block': isValidate && controlForm.districtId.errors }">
+                <div *ngIf="controlForm.districtId.errors.required || controlForm.districtId.errors.minlength"
+                    class="error-notification">
+                    Quận/Huyên không được để trống!
+                </div>
+            </div>
+        </div>
+        <div class="form-group mb-2">
+            <label class="col-form-label m-auto">Xã/Phường(<span class="text-danger">*</span>)</label>
+            <ng-select formControlName="wardId" placeholder="Chọn xã phường" bindValue="value" bindLabel="text"
+                [items]="lstWard"></ng-select>
+            <div *ngIf="isValidate && controlForm.wardId.errors" class="invalid-feedback"
+                [ngClass]="{ 'd-block': isValidate && controlForm.wardId.errors }">
+                <div *ngIf="controlForm.wardId.errors.required || controlForm.wardId.errors.minlength"
+                    class="error-notification">
+                    Xã/Phường không được để trống!
+                </div>
+            </div>
+        </div>
+        <div class="form-group mb-2">
+            <label class="col-form-label m-auto">Tên trường(<span class="text-danger">*</span>)</label>
+            <input formControlName="name" class="form-control" placeholder="Nhập tên trường">
+            <div *ngIf="isValidate && controlForm.name.errors" class="invalid-feedback"
+                [ngClass]="{ 'd-block': isValidate && controlForm.name.errors }">
+                <div *ngIf="controlForm.name.errors.required || controlForm.name.errors.minlength"
+                    class="error-notification">
+                    Tên trường không được để trống!
+                </div>
+                <div *ngIf="controlForm.name.errors.maxLength">
+                    Tên trường chỉ được phép nhập tối đa 250 ký tự!
+                </div>
+            </div>
+        </div>
+        <div class="form-group mb-2">
+            <label class="col-form-label m-auto">Cấp trường(<span class="text-danger">*</span>)</label>
+            <ng-select formControlName="level" placeholder="Chọn cấp trường" bindValue="id" bindLabel="name"
+                [items]="lstLevelSchool"></ng-select>
+            <div *ngIf="isValidate && controlForm.level.errors" class="invalid-feedback"
+                [ngClass]="{ 'd-block': isValidate && controlForm.level.errors }">
+                <div *ngIf="controlForm.level.errors.required || controlForm.level.errors.minlength"
+                    class="error-notification">
+                    Cấp trường không được để trống!
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button *ngIf="!isView" type="submit" class="btn btn-success width-md">
+            <i data-feather="x-circle" appFeatherIcon></i> {{valForm.id? 'Cập nhật' : 'Thêm mới'}}
+        </button>
+        <button type="button" class="btn btn-danger width-md" (click)="onCloseModal()">
+            <i data-feather="x-circle" appFeatherIcon></i> Đóng
+        </button>
+    </div>
+</form>

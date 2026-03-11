@@ -1,0 +1,93 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Quảng cáo"></app-page-title>
+    <div class="page-manager-account">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="box-search">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                [(ngModel)]="listAds.keyWord" (keyup.enter)="onGetListAds()">
+                            <button class="btn input-group-text" type="button" (click)="onGetListAds()">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="box-action">
+                        <button type="button" (click)="onRedirectPageAddOrEdit(0)" class="btn btn-primary width-md"
+                            rippleEffect>
+                            <i data-feather="plus" appFeatherIcon></i>Thêm mới
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped mb-0 table-bordered mt-3">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;" class="text-center">STT</th>
+                                <th style="width: 150px">Ảnh</th>
+                                <th>Tiêu đề</th>
+                                <th>Dài</th>
+                                <th>Rộng</th>
+                                <th>Trạng thái</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of listAds.result; let i = index">
+                                <td class="text-center">{{i + listAds.firstItemOnPage}}</td>
+                                <td class="image-table">
+                                    <img (error)="errorHandler($event)" [src]="baseUrl + item.image" />
+                                </td>
+                                <td>
+                                    <span class="title-notification">{{item.title}}</span>
+                                </td>
+                                <td>
+                                    <span>{{item.width}}</span>
+                                </td>
+                                <td>
+                                    <span>{{item.height}}</span>
+                                </td>
+                                <td style="width: 200px">
+                                    <span [class]="item.active? 'bg-success' : 'bg-warning'"
+                                        class="badge custom-font-badge">
+                                        {{(item.active ? 'Kích hoạt' : 'Chưa kích hoạt')}}
+                                    </span>
+                                </td>
+                                <td class="text-center" style="width: 100px">
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                                aria-expanded="false">
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                    (click)="onRedirectPageAddOrEdit(item.id)">
+                                                    <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                                </a>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                    (click)="onConfirmDeleteById(item)">
+                                                    <i class="uil uil-trash me-2"></i>Xóa
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                        <div>
+                            {{listAds.totalRecords}} bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded" [collectionSize]="listAds.totalRecords"
+                            [(page)]="listAds.page" [maxSize]="3" [rotate]="true" [pageSize]="listAds.pageSize"
+                            (pageChange)="onPageChange($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>

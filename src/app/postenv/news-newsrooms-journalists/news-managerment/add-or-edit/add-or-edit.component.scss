@@ -1,0 +1,39 @@
+@import '~quill/dist/quill.core.css';
+@import '~quill/dist/quill.bubble.css';
+@import '~quill/dist/quill.snow.css';
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+app-add-or-edit-news {
+    .box-icon-user {
+        max-width: 200px;
+        margin: auto;
+        overflow: none;
+
+        a {
+            img {
+                width: 100%;
+            }
+        }
+    }
+
+    .cus-preview {
+        top: 8px;
+        left: 50%;
+        transform: translate(-50%, 0%);
+        position: absolute;
+        z-index: 10;
+        max-width: 60%;
+        max-height: 80%;
+        border-radius: 6px;
+    }
+
+    .hieght-textarea {
+        height: 100px;
+    }
+
+    .acction-page {
+        .btn-success {
+            margin-right: 20px;
+        }
+    }
+}

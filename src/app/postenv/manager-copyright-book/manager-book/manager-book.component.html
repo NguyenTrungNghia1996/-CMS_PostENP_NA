@@ -1,0 +1,200 @@
+<app-page-title [breadcrumbItems]="pageTitle" title="Quản lý sách"></app-page-title>
+<block-ui>
+    <div class="row">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="col-lg-10 col-md-12">
+                        <div class="row">
+                            <div class="col-lg-3 col-md-6 col-sm-12">
+                                <div class="search-input">
+                                    <div class="input-group">
+                                        <input type="search" class="form-control" placeholder="Nhập tên sách"
+                                            [(ngModel)]="bookList.keyWord" (keyup.enter)="getListBook()">
+                                        <button class="btn input-group-text" type="button" (click)="getListBook()">
+                                            <i class="uil uil-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 col-sm-12">
+                                <div class="subject-filter">
+                                    <ng-select [multiple]="false" bindLabel="text" [(ngModel)]="bookList.categoryId"
+                                        bindValue="value" placeholder="Chọn thể loại" [items]="listSubject"
+                                        (change)="getListBook()">
+                                    </ng-select>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 col-sm-12">
+                                <div class="office-filter">
+                                    <ng-select [multiple]="false" bindLabel="text" [(ngModel)]="bookList.publisherId"
+                                        bindValue="value" placeholder="Chọn nhà xuất bản" [items]="listPublisher"
+                                        (change)="getListBook()">
+                                    </ng-select>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 col-sm-12">
+                                <div class="author-filter">
+                                    <ng-select [multiple]="false" bindLabel="text" [(ngModel)]="bookList.authorId"
+                                        bindValue="value" placeholder="Chọn tác giả" [items]="listAuthor"
+                                        (change)="getListBook()">
+                                    </ng-select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-12">
+                        <div class="box-action float-end">
+                            <button type="button" class="btn btn-primary width-md"
+                                (click)="onRedirectAddOrEditBook(null)">
+                                <i data-feather="plus" class="icon-dual" appFeatherIcon></i>
+                                Thêm mới
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table id="advancd-table" class="table table-bordered table-stripd mt-3">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px" class="text-center">STT</th>
+                                <th style="width: 50px">Ảnh</th>
+                                <th>Tên sách</th>
+                                <th>Thể loại</th>
+                                <th style="width: 97px">Mệnh giá</th>
+                                <th>Nhà xuất bản</th>
+                                <th>Tác giả</th>
+                                <th style="width: 104px">Đánh giá</th>
+                                <th>Hot</th>
+                                <th>Mới</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of bookList.result; let i = index">
+                                <td class="text-center">
+                                    <span>{{item.order}}</span>
+                                </td>
+                                <td class="image-table">
+                                    <img width="40" *ngIf="item.image" [src]="baseUrl + item.image" />
+                                </td>
+                                <td> {{item.name}} </td>
+                                <td> {{item.categoryName.join(', ')}} </td>
+                                <td> {{item.price | number}} </td>
+                                <td> {{item.publisherName}} </td>
+                                <td> {{item.authorName.join(', ')}} </td>
+                                <td>
+                                    <i *ngFor="let star of [1,2,3,4,5]; let i = index;" class="bi bi-star-fill" [ngStyle]="{'color':i < item.rateStar ? '#edb867':'' }" style="margin: 2px;"></i>
+                                </td>
+                                <td>
+                                    <input type="checkbox" class="form-check-input" [(ngModel)]="item.isHot"
+                                        (click)="onSetHot($event, item.id);">
+                                </td>
+                                <td>
+                                    <input type="checkbox" class="form-check-input" [(ngModel)]="item.isNew"
+                                        (click)="onSetNew($event, item.id);">
+                                </td>
+                                <td class="btn-action-table">
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                                aria-expanded="false">
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                   (click)="onGetBookReviewById(ReviewModal, item.id)"
+                                                   *ngIf="item.rateStar > 0"
+                                                >
+                                                    <i class="uil uil-analytics me-2"></i>
+                                                    Đánh giá
+                                                </a>
+                                                <a routerLink="/copyright-book/manager-book/update/{{item.id}}"
+                                                    ngbDropdownItem>
+                                                    <i class="uil uil-edit-alt me-2"></i>
+                                                    Cập nhật
+                                                </a>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                    (click)="onDeleteBookConfirm(item)">
+                                                    <i class="uil uil-trash me-2"></i>
+                                                    Xóa
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="d-flex flex-wrap justify-content-center align-items-center justify-content-md-between">
+                        <div>
+                            {{bookList.totalItemCount}} bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded custom-pagination"
+                            [collectionSize]="bookList.totalItemCount" [(page)]="bookList.pageNumber" [maxSize]="3"
+                            [rotate]="true" [pageSize]="bookList.pageSize" (pageChange)="paginate($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+<div style="height: 0px; overflow: hidden;">
+<ng-image-slider class="cus-image-slider" [images]="imageObject" #nav></ng-image-slider>
+</div>
+
+<ng-template #ReviewModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">Danh sách đánh giá</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+        <div class="review-data">
+            <div>
+                <ng-container *ngFor="let review of reviewBookList.result">
+                    <div class="d-flex cus-flex">
+                        <div class="review-item-member">
+                            <div class="review-item-member-image">
+                                <img [src]="baseUrl + review.userImage" (error)="errorHandlerAvatar($event)">
+                                <p><b>{{review.fullName}}</b></p>
+                            </div>
+                        </div>
+                        <div class="review-item-content">
+                            <h4>{{review.title}}</h4>
+                            <div>
+                                <i *ngFor="let star of [1,2,3,4,5]; let i = index;" 
+                                class="bi bi-star-fill" 
+                                [ngStyle]="{'color':i < review.rating ? '#edb867':'' }" 
+                                style="margin: 2px;"></i>
+                            </div>
+                            <p style="margin-bottom: 0;">{{review.comment}}</p>
+                            <div class="review-images">
+                                <div class="image-item" *ngFor="let item of review.images; let i = index;">
+                                    <img [src]="baseUrl + item" (click)="onShowPopup(review.images, i);" (error)="errorHandlerImg($event)">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-item-action">
+                            <a (click)="onDeleteBookReview(review)" title="Xóa bình luận">
+                                <i class="uil uil-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+            <div class="d-flex flex-wrap justify-content-center align-items-center justify-content-md-between cus-page">
+                <div>
+                    {{reviewBookList.totalItemCount}} bản ghi
+                </div>
+                <ngb-pagination class="pagination-rounded custom-pagination"
+                    [collectionSize]="reviewBookList.totalItemCount" 
+                    [(page)]="reviewBookList.pageNumber" [maxSize]="3" 
+                    [rotate]="true" [pageSize]="reviewBookList.pageSize" (pageChange)="onPageChange($event)"
+                >
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</ng-template>
+

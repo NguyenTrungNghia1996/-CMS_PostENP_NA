@@ -1,0 +1,15 @@
+app-adv {
+    table {
+        width: 100%;
+    }
+
+    table thead {
+        background: #eee;
+    }
+    .image-table {
+        width: 80px;
+        img {
+            max-width: 100%;
+        }
+    }
+}

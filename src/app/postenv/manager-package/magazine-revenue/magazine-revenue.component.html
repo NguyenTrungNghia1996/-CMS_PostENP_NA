@@ -1,0 +1,74 @@
+<app-page-title [breadcrumbItems]="pageTitle" title="Quản lý doanh thu tạp chí"></app-page-title>
+<div class="page-manage-revenue">
+    <div class="card">
+        <div class="card-body">
+            <div class="body-header">
+                <div class="box-search">
+                    <div class="input-group" *ngIf="isAdmin">
+                        <ng-select [multiple]="false" bindLabel="text" [(ngModel)]="pagingModel.editorialOfficeId"
+                            id="editorialOfficeNameId" bindValue="value" placeholder="Chọn tòa soạn"
+                            [items]="listEditorOffice" (change)="onGetListRevenueManazine()">
+                        </ng-select>
+                    </div>
+                    <div class="cus-calendar">
+                        <input placeholder="Chọn ngày" readonly type="text" class="form-control" [(ngModel)]="date" />
+                        <div *ngIf="date.length > 0" class="btn-calendar-clear" type="button" (click)="onGetAll()">
+                            <i class="uil uil-times"></i>
+                        </div>
+                        <div class="btn-calendar" (click)="DateRange.click()">
+                            <i class="uil uil-calendar-alt"></i>
+                        </div>
+                        <input #DateRange class="form-control cus-date-range" type="text" daterangepicker
+                            [options]="options" (selected)="selectedDate($event)" />
+                    </div>
+                </div>
+                <div class="box-action">
+                    <button (click)="onGetExportFile()" type="button" class="btn btn-primary width-md" rippleEffect>
+                        <i data-feather="download-cloud" appFeatherIcon></i>Export file
+                    </button>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table id="advancd-table" class="table table-bordered table-striped mt-3">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;" class="text-center">STT</th>
+                            <th>Tên tạp chí</th>
+                            <th>Thời gian mua</th>
+                            <th>Tòa soạn / Cơ quan báo chí</th>
+                            <th style="width: 140px;">Giá tạp chí</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of pagingModel.result; let i = index">
+                            <td class="text-center">{{i + pagingModel.firstItemOnPage}}</td>
+                            <td>{{item.title}}</td>
+                            <td>{{item.dateCreate}}</td>
+                            <td>{{item.editorialName}}</td>
+                            <td class="text-right">{{item.price | number}}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" class="text-right">
+                                <b>Tổng số tiền</b>
+                            </td>
+                            <td class="text-right">
+                                <span>
+                                    <b>{{totalMoney | number}}</b>
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="d-flex flex-wrap justify-content-center align-items-center justify-content-md-between">
+                    <div>
+                        {{pagingModel.totalRecords}} bản ghi
+                    </div>
+                    <ngb-pagination class="pagination-rounded custom-pagination"
+                        [collectionSize]="pagingModel.totalRecords" [(page)]="pagingModel.page" [maxSize]="3"
+                        [rotate]="true" [pageSize]="pagingModel.pageSize" (pageChange)="paginate($event)">
+                    </ngb-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,41 @@
+<app-page-title [breadcrumbItems]="pageTitle" title="Quản lý tin ảnh"></app-page-title>
+<block-ui>
+    <div class="card">
+        <div class="card-body">
+            <div class="body-header">
+                <div class="box-search">
+                    <div class="input-group">
+                        <input type="search" class="form-control" placeholder="Nhập tiêu đề tin ảnh"
+                            [(ngModel)]="listImageTidings.keyWord" (keyup.enter)="onGetListImageTidings()">
+                        <button class="btn input-group-text" type="button" (click)="onGetListImageTidings()">
+                            <i class="uil uil-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="box-action">
+                    <button type="button" class="btn btn-primary width-md"
+                        (click)="onGetFormAddOrEditImageTidings(CreateEditImageTidingsModal, 0)">
+                        <i data-feather="plus" class="icon-dual" appFeatherIcon></i>
+                        Thêm mới
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+
+<!-- 
+    Create and Edit image tidings Modal
+    (Tạo mới và Sửa tin bài)
+-->
+<ng-template #CreateEditImageTidingsModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">
+            {{(isUpdate ? "Cập nhật" : "Thêm mới")}} tin bài
+        </h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+        
+    </div>
+</ng-template>

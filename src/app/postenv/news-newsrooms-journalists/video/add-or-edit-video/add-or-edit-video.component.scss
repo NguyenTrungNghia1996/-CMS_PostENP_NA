@@ -1,0 +1,30 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+app-add-or-edit-video {
+    #fileInput {
+        display: none !important;
+    }
+
+    .form-group {
+        img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        button {
+            text-align: center;
+        }
+        video {
+            width: 100%;
+        }
+    }
+
+    .action-form {
+        float: right;
+
+        .button-save {
+            margin-right: 10px;
+        }
+    }
+}

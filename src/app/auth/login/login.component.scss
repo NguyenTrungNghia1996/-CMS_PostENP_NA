@@ -1,0 +1,42 @@
+// .background-icon-input {
+//     background-color: #FCAF17;
+//     border-color: #FCAF17;
+//     svg {
+//         color: #ffff;
+//     }
+// }
+.color-a-hover {
+    a:hover {
+        color: #FCAF17 !important;
+        border-bottom: #FCAF17 1px dashed !important;
+    }
+}
+
+.custom-span {
+    background-color: #ffff !important;
+    border-left: 0px !important;
+}
+
+.image-translate-login {
+    img {
+        object-fit: cover;
+        border-radius: 50% !important;
+    }
+
+    .flag-english {
+        cursor: pointer;
+    }
+
+    .flag-active {
+        border: 2px solid #ffa900;
+        // border-radius: 50%;
+        border-radius: 10px;
+        font-weight: 700;
+    }
+
+    .flag-viet-nam {
+        margin-right: 10px;
+        cursor: pointer;
+        padding: 4px !important;
+    }
+}

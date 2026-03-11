@@ -1,0 +1,40 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Trợ giúp"></app-page-title>
+    <div class="card">
+        <div class="card-body">
+            <div class="acction-page float-end">
+                <button (click)="onOpenDialogSupport(modalSupport)" type="button" class="btn btn-primary width-md"
+                    rippleEffect>
+                    <i data-feather="check" appFeatherIcon></i>Cập nhật</button>
+            </div>
+        </div>
+    </div>
+</block-ui>
+<ng-template #modalSupport let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">Thông tin trợ giúp </h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')">
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="form-group  mt-4">
+            <label>Nội dung</label>
+            <quill-editor placeholder="Nhập nội dung"></quill-editor>
+        </div>
+        <div class="form-group mt-3">
+            <label>File đính kèm</label>
+            <div>
+                <div class="input-group box-file">
+                    <input (click)="onFileProgress($event)" placeholder="Chọn file" type="file" class="form-control"
+                        id="example-fileinput">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-success width-md" rippleEffect>
+            <i data-feather="check" appFeatherIcon></i>Lưu</button>
+        <button (click)="onCloseModal()" type="button" class="btn btn-danger width-md" rippleEffect>
+            <i data-feather="x-circle" appFeatherIcon></i>Hủy bỏ</button>
+    </div>
+</ng-template>

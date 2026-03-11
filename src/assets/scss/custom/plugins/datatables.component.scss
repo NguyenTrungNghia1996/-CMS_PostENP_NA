@@ -1,0 +1,182 @@
+@import '~@swimlane/ngx-datatable/index.css';
+@import '~@swimlane/ngx-datatable/themes/bootstrap.css';
+@import '~@swimlane/ngx-datatable/assets/icons.css';
+// variable declaration
+$datatables-bg-header-color: #f3f2f7;
+$datatables-text-color: #CED4DAFF;
+$datatables-border-color: #DEE2E6FF;
+$datatables-footer-text-color: #6C757DFF;
+
+.ngx-datatable {
+  &.bootstrap {
+    &.core-bootstrap {
+      &.height-70-vh {
+        height: 70vh !important;
+      }
+
+      .datatable-header {
+        background-color: $datatables-bg-header-color;
+        text-transform: uppercase;
+        height: 40px !important;
+        border-top: 1px solid $datatables-border-color;
+
+        .datatable-header-cell {
+          border-bottom: 0;
+          padding: 0.75rem 1rem;
+          font-weight: bold;
+          font-size: 0.8rem;
+        }
+
+        // sort-icon positioning
+        .datatable-header-cell-template-wrap {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          letter-spacing: 1px;
+        }
+
+        .sort-btn {
+          &:before {
+            font-size: 1.3rem;
+          }
+        }
+      }
+
+      .datatable-body-row {
+        border-color: $datatables-border-color;
+
+        &.datatable-row-even {
+          background-color: initial;
+        }
+
+        &.active {
+          background-color: #F6F6F6FF;
+          color: #212529FF;
+        }
+
+        .datatable-body-cell-label {
+          .cell-line-height {
+            line-height: 1.25;
+          }
+        }
+
+        .datatable-body-cell {
+          padding: 0.75rem 1rem;
+          display: flex;
+          align-items: center;
+        }
+      }
+
+      .datatable-footer {
+        background-color: #FFFFFFFF;
+        color: $datatables-text-color;
+        overflow: hidden;
+        margin-bottom: 1rem;
+
+        .datatable-pager {
+          a {
+            color: $datatables-text-color;
+            line-height: 20px;
+          }
+
+          ul {
+            li:not(.disabled) {
+              &.active,
+              &.active:hover {
+                vertical-align: sub;
+
+                a {
+                  background-color: #ffa900 !important;
+                  color: #ffffff !important;
+                  border-radius: 50%;
+                  width: 32px;
+                  height: 32px;
+                  padding: 5px;
+                }
+              }
+
+              &:hover {
+                a {
+                  background-color: transparent !important;
+                  color: #ffa900 !important;
+                }
+              }
+            }
+
+            li {
+              margin: 2px 0px 11px 0px !important;
+
+              &:not(.disabled):hover {
+                a {
+                  background-color: #ffffff;
+                  color: $datatables-text-color;
+                }
+              }
+
+              &.disabled {
+                a {
+                  color: #6C757DFF;
+                }
+              }
+            }
+          }
+
+          .pager {
+            background-color: #ffffff;
+            border-top-left-radius: 28px;
+            border-bottom-left-radius: 28px;
+            border-top-right-radius: 28px;
+            border-bottom-right-radius: 28px;
+            height: 36px;
+          }
+        }
+
+        .page-count {
+          color: $datatables-footer-text-color;
+        }
+      }
+
+      &.header-height-50 {
+        .datatable-header {
+          height: 50px !important;
+        }
+      }
+
+      .datatable-body-cell {
+        overflow: visible !important;
+      }
+    }
+  }
+}
+
+// media query for Small & Medium devices
+@media (max-width: 768px) {
+  .page-count {
+    display: none;
+  }
+
+  .datatable-pager {
+    text-align: center !important;
+    margin: 0 !important;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .desktop-hidden {
+    display: initial;
+  }
+
+  .mobile-hidden {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 800px) {
+  .desktop-hidden {
+    display: none;
+  }
+
+  .mobile-hidden {
+    display: initial;
+  }
+}

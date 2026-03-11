@@ -1,0 +1,61 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+app-account {
+    .invalid-feedback {
+        display: block;
+    }
+
+    .valid-feedback {
+        display: block;
+    }
+
+    .search-page {
+        .search-input {
+            .input-condition {
+                max-width: 500px;
+            }
+        }
+
+        .action-search {
+            margin-left: 20px;
+        }
+    }
+
+    .position-relative {
+        input {
+            width: 200px !important;
+        }
+    }
+
+    table {
+        width: 100%;
+    }
+
+    table thead {
+        background: #eee;
+    }
+
+    .cursor-pointer {
+        cursor: pointer;
+    }
+}
+
+#account-modal {
+    .input-button {
+        position: absolute;
+        right: 10px;
+        top: 28px;
+        cursor: pointer;
+    }
+
+    .input-button img {
+        width: 16px;
+        cursor: pointer !important;
+    }
+
+    .ng-select {
+        .ng-select-container {
+            border: 1px solid #ced4da !important;
+        }
+    }
+}

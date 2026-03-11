@@ -1,0 +1,264 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+ngx-dropzone {
+  padding: 5px !important;
+  height: auto !important;
+
+  ngx-dropzone-preview {
+    height: 200px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+.cus-preview {
+  top: 8px;
+  left: 50%;
+  transform: translate(-50%, 0%);
+  position: absolute;
+  z-index: 10;
+  max-width: 60%;
+  max-height: 80%;
+  border-radius: 6px;
+}
+
+.valid-feedback {
+  display: block !important;
+}
+
+.invalid-feedback {
+  display: block !important;
+}
+
+.custom-heigth {
+  height: 100px;
+}
+
+.cursor-pointer {
+  cursor: pointer !important;
+  color: gray;
+}
+
+.action-page {
+  button {
+    svg {
+      color: #fff;
+    }
+  }
+}
+
+.custom-radio:checked,
+[type="radio"]:not(:checked) {
+  position: absolute;
+  left: -9999px;
+}
+
+.custom-radio:checked+label,
+.custom-radio:not(:checked)+label {
+  position: relative;
+  padding-left: 28px;
+  cursor: pointer;
+  line-height: 20px;
+  display: inline-block;
+  color: #666;
+  margin: 0 15px;
+  margin-left: 0;
+}
+
+.custom-radio:checked+label:before,
+.custom-radio:not(:checked)+label:before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #ddd;
+  border-radius: 100%;
+  background: #fff;
+}
+
+.custom-radio:checked+label:after,
+.custom-radio:not(:checked)+label:after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: #ffa900;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  border-radius: 100%;
+  -webkit-transition: all 0.2s ease;
+  transition: all 0.2s ease;
+}
+
+.custom-radio:not(:checked)+label:after {
+  opacity: 0;
+  -webkit-transform: scale(0);
+  transform: scale(0);
+}
+
+.custom-radio:checked+label:after {
+  opacity: 1;
+  -webkit-transform: scale(1);
+  transform: scale(1);
+}
+
+.checkbox-custom {
+  opacity: 0;
+  position: absolute;
+}
+
+.checkbox-custom,
+.checkbox-custom-label {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.checkbox-custom+.checkbox-custom-label:before {
+  content: "";
+  background: #fff;
+  border-radius: 5px;
+  border: 2px solid #ddd;
+  display: inline-block;
+  vertical-align: middle;
+  width: 10px;
+  height: 10px;
+  padding: 2px;
+  margin-right: 10px;
+  text-align: center;
+}
+
+.checkbox-custom:checked+.checkbox-custom-label:before {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 5px;
+  border: solid #ffa900;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+  -webkit-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  border-radius: 0px;
+  margin: 0px 15px 5px 5px;
+}
+
+.input-stt {
+  input.form-control {
+    padding: 3px 10px;
+  }
+}
+
+.file-name {
+  line-height: 26px;
+}
+
+.cus-lst-file {
+  background: #efefef;
+  padding: 5px;
+  border-radius: 5px;
+  margin-top: -12px;
+  margin-bottom: 15px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.cus-remove-audio {
+  width: 100%;
+
+  td {
+    padding: 2px 5px;
+  }
+
+  .cursor-pointer {
+    margin-right: 20px;
+
+    svg {
+      color: #ff0000;
+    }
+  }
+}
+
+.btn-upImage {
+  margin-top: 20px;
+  border-radius: 6px;
+  background-color: #ffa900;
+  border-color: #ffa900;
+  color: #fff;
+}
+
+.box-icon-user {
+  max-width: 200px;
+  overflow: hidden;
+  margin: auto;
+
+  img {
+    width: 100%;
+  }
+}
+
+.ngx-photo-editor-icons-container svg:nth-child(1),
+.ngx-photo-editor-icons-container svg:nth-child(5),
+.ngx-photo-editor-icons-container svg:nth-child(6),
+.ngx-photo-editor-icons-container svg:nth-child(7),
+.ngx-photo-editor-icons-container svg:nth-child(8) {
+  display: none;
+}
+
+.ngx-photo-editor-icons-container {
+  background-color: white !important;
+  border-bottom: 1px solid #dae1ea !important;
+}
+
+.ngx-photo-editor-custom-modal-footer {
+  background-color: white !important;
+
+  .btn {
+    padding: .786rem 1.5rem !important;
+  }
+}
+
+.ngx-photo-editor-custom-modal-footer button:nth-child(1),
+.ngx-photo-editor-custom-modal-footer button:nth-child(2) {
+  text-indent: -9999px;
+  line-height: 0
+}
+
+.ngx-photo-editor-custom-modal-footer button:nth-child(1):after {
+  display: block !important;
+  content: 'Áp dụng';
+  text-indent: 0;
+  line-height: 1;
+}
+
+.ngx-photo-editor-custom-modal-footer button:nth-child(2):after {
+  display: block !important;
+  content: 'Huỷ bỏ';
+  text-indent: 0;
+  line-height: 1;
+}
+
+.ngx-photo-editor-icons-container>svg {
+  cursor: pointer;
+  margin-right: 15px;
+  transition: fill .5s;
+  width: 20px;
+  height: 20px;
+  fill: #82868b !important;
+}
+
+.remove-pdf-desktop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  button {
+    cursor: pointer;
+    width: 40px;
+    line-height: 24px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+}

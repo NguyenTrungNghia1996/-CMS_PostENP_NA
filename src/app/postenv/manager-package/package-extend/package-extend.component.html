@@ -1,0 +1,84 @@
+<block-ui></block-ui>
+<app-page-title [breadcrumbItems]="pageTitle" title="Quản lý gia hạn"></app-page-title>
+<div class="card">
+    <div class="card-header">
+        <input type="text" class="form-control" placeholder="Nhập từ khóa" [(ngModel)]="pageModel.keyWord">
+        <button type="button" (click)="GetPageList()" class="btn btn-primary">Tìm kiếm</button>
+        <button type="button" (click)="openModal(packageExtendModal)" class="btn btn-primary">Thêm mới</button>
+    </div>
+    <div class="card-body">
+        <div>Có {{pageModel.totalItemCount}} bản ghi</div>
+
+        <table class="table table-border">
+            <thead>
+                <tr>
+                    <th style="width: 50px;">STT</th>
+                    <th>Gói được gia hạn</th>
+                    <th>Gói gia hạn (thời gian gói gia hạn)</th>
+                    <th>+ thêm (tháng)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of pageModel.result; let i = index;">
+                    <td>{{pageModel.firstItemOnPage + i}}</td>
+                    <td>{{item.package}}</td>
+                    <td>{{item.packageExtend}}</td>
+                    <td>{{item.number}} tháng</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<ng-template #packageExtendModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" idF="modalLabel">{{(f_value.id ? 'Cập nhật' : 'Thêm mới')}} cấu hình khuyến mại</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+        <form [formGroup]="formModel" (ngSubmit)="AddOrEdit()" class="form-horizontal needs-validation">
+            <div class="modal-body">
+                <div class="mb-3 row">
+                    <label class="col-sm-3 col-form-label" for="packageId">Gói được gia hạn <span
+                            class="text-danger">(*)</span></label>
+                    <div class="col-sm-9">
+                        <ng-select placeholder="Chọn gói được gia hạn" formControlName="packageId"
+                            [items]="packageItems" bindLabel="text" bindValue="value" (change)="GetPageList();"
+                            [ngClass]="{ 'is-valid': submitted && f.packageId.valid , 'is-invalid': submitted && f.packageId.invalid }"></ng-select>
+                        <div *ngIf="submitted && f.packageId.invalid" class="invalid-feedback">
+                            Dữ liệu không được bỏ trống!
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-3 col-form-label" for="packageExtendId">Gói sẽ được thêm <span class="text-danger">(*)</span></label>
+                    <div class="col-sm-9">
+                        <ng-select placeholder="Chọn gói được gia hạn" formControlName="packageExtendId"
+                            [items]="packageItems" bindLabel="text" bindValue="value" (change)="GetPageList();"
+                            [ngClass]="{ 'is-valid': submitted && f.packageExtendId.valid , 'is-invalid': submitted && f.packageExtendId.invalid }"></ng-select>
+                        <div *ngIf="submitted && f.packageExtendId.invalid" class="invalid-feedback">
+                            Dữ liệu không được bỏ trống!
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label for="number" class="col-sm-3 col-form-label">Số tháng khuyến mại <span class="text-danger">(*)</span></label>
+                    <div class="col-sm-9">
+                      <input type="number" formControlName="number" class="form-control">
+                    </div>
+                  </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-success width-md" rippleEffect>
+                    <i data-feather='check' appFeatherIcon></i>
+                    {{(f_value.id ? "Cập nhật" : "Thêm mới")}}
+                </button>
+                <button type="button " class="btn btn-danger width-md" (click)="modal.dismiss('Cross click')">
+                    <i data-feather='x-circle' appFeatherIcon></i>
+                    Hủy bỏ
+                </button>
+            </div>
+        </form>
+    </div>
+</ng-template>

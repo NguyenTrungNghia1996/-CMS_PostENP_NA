@@ -1,0 +1,93 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Profile nhà báo"></app-page-title>
+    <div class="card">
+        <div class="card-body">
+            <div class="body-header-custom">
+                <div class="row">
+                    <div class="col-md-8 col-xs-12">
+                        <div class="form-search row">
+                            <div class="col-md-6">
+                                <div class="search-button">
+                                    <div class="input-group">
+                                        <input (keyup.enter)="onGetListJournalist()"
+                                            [(ngModel)]="listJournalist.keyWord" type="search" class="form-control"
+                                            placeholder="Tìm kiếm...">
+                                        <button (click)="onGetListJournalist()" class="btn input-group-text"
+                                            type="button"> <i class="uil uil-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-xs-12">
+                        <div class="box-action float-end">
+                            <button (click)="onRedirectAddOrEdit(-1)" type="button" class="btn btn-primary width-md">
+                                <i data-feather="plus" class="icon-dual" appFeatherIcon></i>
+                                Thêm mới
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="table-data table-responsive">
+                <table id="advancd-table" class="table table-bordered table-striped mt-3">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px" class="text-center">STT</th>
+                            <th style="width: 60px">Ảnh</th>
+                            <th>Họ và tên</th>
+                            <th>Ngày tháng năm sinh</th>
+                            <th>Email</th>
+                            <th>Số điện thoại</th>
+                            <th>Địa chỉ</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let items of listJournalist.result; let i = index">
+                            <td>{{i + listJournalist.firstItemOnPage}}</td>
+                            <td>
+                                <img class="img-response" (error)="errorHandler($event)" src="{{baseApi + items.image}}"  />
+                            </td>
+                            <td class="fullname-table">{{items.fullName}}</td>
+                            <td class="birthday-table">{{items.birthday | date: 'dd/MM/yyyy'}}</td>
+                            <td>{{items.email}}</td>
+                            <td>{{items.phone}}</td>
+                            <td>{{items.address}}</td>
+                            <td class="text-center">
+                                <ng-container>
+                                    <div class="align-self-center" ngbDropdown>
+                                        <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                            aria-expanded="false">
+                                            <i class="uil uil-ellipsis-v"></i>
+                                        </a>
+                                        <div class="dropdown-menu-end" ngbDropdownMenu>
+                                            <a (click)="onRedirectAddOrEdit(items.id)" href="javascript:void(0);"
+                                                ngbDropdownItem>
+                                                <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                            </a>
+                                            <a (click)="onDeleteJournalist(items)" href="javascript:void(0);"
+                                                ngbDropdownItem>
+                                                <i class="uil uil-trash me-2"></i>Xóa
+                                            </a>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                    <div>
+                        {{listJournalist.totalItemCount}} Bản ghi
+                    </div>
+                    <ngb-pagination class="pagination-rounded" [collectionSize]="listJournalist.totalItemCount"
+                        [(page)]="listJournalist.page" [maxSize]="3" [rotate]="true"
+                        [pageSize]="listJournalist.pageSize" (pageChange)="onPageChange($event)">
+                    </ngb-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>

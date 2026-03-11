@@ -1,0 +1,97 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Quản lý nhà xuất bản"></app-page-title>
+    <div class="page-editor-office">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="box-search">
+                        <div class="input-group">
+                            <input 
+                                type="search" class="form-control" placeholder="Nhập tên nhà xuất bản"
+                                [(ngModel)]="listPublisher.keyWord" (keyup.enter)="onGetListPublisher()"
+                            >
+                            <button class="btn input-group-text" type="button"
+                                (click)="onGetListPublisher()">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="box-action">
+                        <button type="button" class="btn btn-primary width-md" (click)="onRedirectAddOrEditPublisher(null)">
+                            <i data-feather="plus" class="icon-dual" appFeatherIcon></i>
+                            Thêm mới
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped mb-0 table-bordered mt-3">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px;" class="text-center">STT
+                                </th>
+                                <th style="width: 100px;">Ảnh</th>
+                                <th style="width: 18%">Tên nhà xuất bản</th>
+                                <th>Số điện thoại</th>
+                                <th>Địa chỉ</th>
+                                <th style="width: 150px">Email</th>
+                                <th style="width: 80px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of listPublisher.result; let i = index">
+                                <td class="text-center">{{i + listPublisher.firstItemOnPage}}</td>
+                                <td class="image-table">
+                                    <img *ngIf="item.image" [src]="baseUrl + item.image" />
+                                </td>
+                                <td>{{item.name}}</td>
+                                <td>{{item.phone}}</td>
+                                <td>{{item.address}}</td>
+                                <td>{{item.email}}</td>
+                                <td class="btn-action-table">
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a 
+                                                ngbDropdownToggle 
+                                                class="arrow-none text-muted" 
+                                                href="javascript:void(0)"
+                                                aria-expanded="false"
+                                            >
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a routerLink="/copyright-book/publisher/update/{{item.id}}" ngbDropdownItem>
+                                                    <i class="uil uil-edit-alt me-2"></i>
+                                                    Cập nhật
+                                                </a>
+                                                <a 
+                                                    href="javascript:void(0);" 
+                                                    ngbDropdownItem
+                                                    (click)="onDeletePublisherConfirm(item)"
+                                                >
+                                                    <i class="uil uil-trash me-2"></i>
+                                                    Xóa 
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                        <div>
+                            {{listPublisher.totalItemCount}} bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded custom-pagination"
+                            [collectionSize]="listPublisher.totalItemCount" 
+                            [(page)]="listPublisher.pageNumber" [maxSize]="3"
+                            [rotate]="true" [pageSize]="listPublisher.pageSize"
+                            (pageChange)="onPageChange($event)" 
+                        >
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>

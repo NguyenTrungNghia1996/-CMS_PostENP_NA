@@ -1,0 +1,29 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+app-book-of-editor {
+    .book-of-editor {
+        .card-body {
+            height: 76vh;
+        }
+    }
+
+    .is-hot-work {
+        width: 100px;
+    }
+
+    .table thead {
+        background: #eee;
+    }
+    
+    .input-group {
+
+        input, button {
+            border: 1px solid #ced4da !important;
+            background-color: #fff !important;
+        }
+
+        button>i {
+            color: #4b4b5a !important;
+        }
+    }
+}

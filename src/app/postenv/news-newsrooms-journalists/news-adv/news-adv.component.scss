@@ -1,0 +1,30 @@
+app-news-adv {
+  .input-group {
+    max-width: 500px !important;
+  }
+
+}
+
+.modal-header {
+  border-bottom: 1px solid #ebeef5;
+}
+
+#FrmBookAdv {
+  #uploadImage {
+    display: none;
+  }
+
+  .book-adv {
+    .book-adv-image {
+      width: 100%;
+      padding: 5px;
+      border: 1px solid #efefef;
+      border-radius: 5px;
+    }
+
+    .box-action-upload {
+      text-align: center;
+      padding: 10px;
+    }
+  }
+}

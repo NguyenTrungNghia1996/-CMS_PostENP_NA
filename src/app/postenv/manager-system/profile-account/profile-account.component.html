@@ -1,0 +1,83 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Thông tin cá nhân"></app-page-title>
+    <div class="page-profile">
+        <div class="row match-height">
+            <div class="col-md-4 col-xs-12">
+                <div class="card">
+                    <div class="info-left">
+                        <div class="card-body">
+                            <div class="text-center mt-2">
+                                <img [src]="imageDetail" (error)="errorHandler($event)" alt=""
+                                     class="avatar-xxl rounded-circle img-custom"/>
+                            </div>
+                            <div class="image-choice text-center mt-2">
+                                <input (change)="onFileProgress($event)" class="hidden"
+                                       accept="image/png, image/gif, image/jpeg" [(ngModel)]="resetImage" #file
+                                       type="file"/>
+                                <button *ngIf="!showImage" class="btn btn-sm btn-primary" (click)="file.click()">
+                                    <span data-feather="image" appFeatherIcon></span>
+                                    Chọn ảnh
+                                </button>
+                                <button *ngIf="showImage" class="btn btn-sm btn-success custom-margin "
+                                        (click)="onSaveImage()">
+                                    <span data-feather="check" appFeatherIcon></span>
+                                    Lưu ảnh
+                                </button>
+                                <button *ngIf="showImage" class="btn btn-sm btn-danger" (click)="onRemoveImage()">
+                                    <span data-feather="x-circle" appFeatherIcon></span>
+                                    Xóa ảnh
+                                </button>
+                            </div>
+                            <div class="mt-4 pt-2 border-top">
+                                <h4 class="mb-3 fs-15">Thông tin hiện tại</h4>
+                                <p class="text-muted">
+                                    Tên tài khoản: {{user.username}}
+                                </p>
+                                <p class="text-muted">
+                                    Họ và tên: {{user.fullName}}
+                                </p>
+                                <p class="text-muted">Số điện thoại:
+                                    {{user.phone}}</p>
+                                <p class="text-muted">Địa chỉ email:
+                                    {{user.email}}</p>
+                                <p class="text-muted">Tòa soạn:
+                                    {{user.editorialOfficeName}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8 col-xs-12">
+                <div class="card">
+                    <div class="info-right">
+                        <div class="card-body">
+                            <ul [(activeId)]="activeTabId" ngbNav #nav="ngbNav"
+                                class=" nav-pills navtab-bg nav-justified p-1">
+                                <li [ngbNavItem]="1">
+                                    <a ngbNavLink>Thay đổi thông tin cá nhân</a>
+                                    <ng-template ngbNavContent>
+                                        <app-change-infomation-user [dataUser]="dataUserDetail"
+                                                                    (onDetailUser)="onGetDetailUser()"></app-change-infomation-user>
+                                    </ng-template>
+                                </li>
+                                <li [ngbNavItem]="2">
+                                    <a ngbNavLink>Thay đổi mật khẩu</a>
+                                    <ng-template ngbNavContent>
+                                        <app-reset-password></app-reset-password>
+                                    </ng-template>
+                                </li>
+                                <li [ngbNavItem]="3" active>
+                                    <a ngbNavLink>Thông tin tòa soạn</a>
+                                    <ng-template ngbNavContent>
+                                        <app-add-or-edit-editor-office [isProfile]="true"></app-add-or-edit-editor-office>
+                                    </ng-template>
+                                </li>
+                            </ul>
+                            <div [ngbNavOutlet]="nav"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>

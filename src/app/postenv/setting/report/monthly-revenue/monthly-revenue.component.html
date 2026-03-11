@@ -1,0 +1,102 @@
+<block-ui>
+    <!-- <app-page-title [breadcrumbItems]="pageTitle" title="Báo cáo doanh thu theo tháng"></app-page-title> -->
+    <div class="page-top page-title-box justify-content-end">
+        <!-- <h4 class="page-title">Báo cáo doanh thu theo tháng</h4> -->
+        <div class="page-title-right">
+            <div class="cus-calendar mr-2">
+                <input placeholder="Chọn ngày" readonly type="text" class="form-control" [(ngModel)]="date" />
+                <div *ngIf="date.length > 0" class="btn-calendar-clear" (click)="onGetAll()">
+                    <i data-feather="x" class="icon-dual" appFeatherIcon></i>
+                </div>
+                <div (click)="DateRange.click()" class="btn-calendar">
+                    <i data-feather="calendar" class="icon-dual" appFeatherIcon></i>
+                </div>
+                <input #DateRange class="form-control cus-date-range" type="text" daterangepicker [options]="options"
+                    (selected)="selectedDate($event)" />
+            </div>
+            <div class="export-file">
+                <button (click)="exportFileTurnoverByMonth()" type="button" class="btn btn-primary width-md" rippleEffect>
+                    <i data-feather="download-cloud" appFeatherIcon></i>Export file</button>
+            </div>
+        </div>
+    </div>
+    <div class="page-revenue-month">
+        <div class="row match-height">
+            <div class="col-md-6 col-xs-12">
+                <div class="chart-area card">
+                    <div class="card-body">
+                        <h4 class="header-title mt-0 mb-3">Doanh thu theo các tháng</h4>
+                        <div id="apex-column-2" dir="ltr">
+                            <div style="height: 380px; position: relative;" *ngIf="!chartsInitialized">
+                                <app-ui-preloader [display]="!chartsInitialized"></app-ui-preloader>
+                            </div>
+                            <apx-chart class="apex-charts" [chart]="basicColumnChart.chart!"
+                                [plotOptions]="basicColumnChart.plotOptions!"
+                                [dataLabels]="basicColumnChart.dataLabels!" [series]="basicColumnChart.series!"
+                                [stroke]="basicColumnChart.stroke!" [xaxis]="basicColumnChart.xaxis!"
+                                [yaxis]="basicColumnChart.yaxis!" [grid]="basicColumnChart.grid!"
+                                [tooltip]="basicColumnChart.tooltip!" [legend]="basicColumnChart.legend!"
+                                [colors]="basicColumnChart.colors!" *ngIf="basicColumnChart && chartsInitialized">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xs-12">
+                <div class="chart-area card">
+                    <div class="card-body">
+                        <h4 class="header-title mt-0 mb-3">TỔNG DOANH THU TRONG THÁNG THEO CÁC GÓI</h4>
+                        <div style="height: 380px; position: relative;" *ngIf="!isLoadingChart">
+                            <app-ui-preloader [display]="!isLoadingChart"></app-ui-preloader>
+                        </div>
+                        <apx-chart class="apex-charts" [chart]="basicBarChart.chart!"
+                            [plotOptions]="basicBarChart.plotOptions!" [series]="basicBarChart.series!"
+                            [dataLabels]="basicBarChart.dataLabels!" [xaxis]="basicBarChart.xaxis!"
+                            [yaxis]="basicBarChart.yaxis!" [colors]="basicBarChart.colors!"
+                            *ngIf="basicBarChart && isLoadingChart" [tooltip]="basicBarChart.tooltip!">
+                        </apx-chart>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tbl-doanh-thu">
+            <div class="tbl-doanh-thu-header">DOANH THU THEO THÁNG CỦA TỪNG GÓI</div>
+            <table class="table table-bordered" style="margin-bottom: 0;">
+                <thead>
+                    <tr>
+                        <th>Gói</th>
+                        <ng-container *ngFor="let names of lstTH">
+                            <th>{{names}}</th>
+                        </ng-container>
+                    </tr>
+                    <!-- <tr>
+                        <td>Tổng tiền</td>
+                        <ng-container *ngFor="let total of lstTotal">
+                            <th>{{total | number}}</th>
+                        </ng-container>
+                    </tr> -->
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let items of pageModel.result">
+                        <tr>
+                            <td>{{items.name}}</td>
+                            <ng-container *ngFor="let itemsValue of items.data">
+                                <td>{{itemsValue.total | number}}</td>
+                            </ng-container>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </table>
+            <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                <div class="p-2">
+                    {{pageModel.totalItemCount}} bản ghi
+                </div>
+                <ngb-pagination class="pagination-rounded"
+                    [collectionSize]="pageModel.totalItemCount"
+                    [(page)]="pageModel.pageNumber" [maxSize]="3" [rotate]="true"
+                    [pageSize]="pageModel.pageSize" (pageChange)="onPageChange($event)">
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</block-ui>

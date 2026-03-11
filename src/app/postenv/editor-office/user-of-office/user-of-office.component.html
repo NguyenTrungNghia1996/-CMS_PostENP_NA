@@ -1,0 +1,220 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Quản lý tài khoản cấp thẻ"></app-page-title>
+    <div id="user-of-office">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="box-search">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                [(ngModel)]="searchModel.keyWord" (keyup.enter)="onGetList()">
+                            <button class="btn input-group-text" type="button" (click)="onGetList()">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="box-action">
+                        <button type="button" class="btn btn-primary width-md" rippleEffect
+                            (click)="openModal(addOrEditModal)">
+                            <i data-feather='plus' appFeatherIcon></i>Thêm mới
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped mb-0 table-bordered mt-3">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px;" class="text-center">STT</th>
+                                <th>Tiền tố username</th>
+                                <th>Số lượng</th>
+                                <th>Ngày tạo</th>
+                                <th>Trạng thái gửi</th>
+                                <th>Trạng thái tạo account</th>
+                                <th style="width: 80px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of searchModel.result; let i =index">
+                                <td class="text-center">{{i + searchModel.firstItemOnPage}}</td>
+                                <td>{{item.firstName}}</td>
+                                <td>{{item.total}}</td>
+                                <td>{{item.dateCreate | date : 'dd/MM/yyyy'}}</td>
+                                <td>
+                                    <span *ngIf="item.isSend == 0" class="badge bg-secondary me-1 rounded-pill">Chưa
+                                        gửi</span>
+                                    <span *ngIf="item.isSend == 1" class="badge bg-primary me-1 rounded-pill">Đã
+                                        gửi</span>
+                                    <span *ngIf="item.isSend == 2" class="badge bg-success me-1 rounded-pill">Đã
+                                        duyệt</span>
+                                    <span *ngIf="item.isSend == 3" class="badge bg-danger me-1 rounded-pill">Từ
+                                        chối</span>
+                                </td>
+                                <td>
+                                    <span [ngClass]="item.isGenerated ? 'bg-success' : 'bg-secondary'"
+                                        class="badge me-1 rounded-pill">
+                                        {{item.isGenerated ? 'Đã tạo tài khoản' : 'Chưa tạo tài khoản'}}
+                                    </span>
+                                </td>
+                                <td class="btn-action-table">
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                                aria-expanded="false">
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a *ngIf="item.isSend == 0 || item.isSend == 3"
+                                                    (click)="openModal(addOrEditModal, item.id);" ngbDropdownItem>
+                                                    <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                                </a>
+                                                <a *ngIf="item.isSend == 0 || item.isSend == 3" (click)="onSend(item);"
+                                                    ngbDropdownItem>
+                                                    <i class="uil uil-upload-alt me-2"></i>Gửi tạo tài khoản
+                                                </a>
+                                                <a *ngIf="isAdmin && item.isSend == 1" (click)="onAgree(item)"
+                                                    ngbDropdownItem>
+                                                    <i class="uil uil-check me-2"></i>Duyệt
+                                                </a>
+                                                <a *ngIf="isAdmin && item.isSend == 1" (click)="onRefuse(item)"
+                                                    ngbDropdownItem>
+                                                    <i class="uil uil-cancel me-2"></i>Từ chối
+                                                </a>
+                                                <a *ngIf="isAdmin && item.isSend == 2 && !item.isGenerated"
+                                                    (click)="onGenerate(item)" ngbDropdownItem>
+                                                    <i class="uil uil-shield-check me-2"></i>Tạo tài khoản
+                                                </a>
+                                                <a *ngIf="item.isGenerated"
+                                                    (click)="openModalAccount(accountsModal, item.id);" ngbDropdownItem>
+                                                    <i class="uil uil-list-ul me-2"></i>Xem danh sách
+                                                </a>
+                                                <a *ngIf="item.isGenerated" (click)="onExport(item.id);"
+                                                    ngbDropdownItem>
+                                                    <i class="uil uil-print me-2"></i>In danh sách
+                                                </a>
+                                                <a *ngIf="item.isSend == 0 || item.isSend == 3"
+                                                    href="javascript:void(0);" ngbDropdownItem (click)="onDelete(item)">
+                                                    <i class="uil uil-trash me-2"></i>Xóa
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                        <div>
+                            {{searchModel.totalItemCount}} bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded" [collectionSize]="searchModel.totalItemCount"
+                            [(page)]="searchModel.pageNumber" [maxSize]="3" [rotate]="true"
+                            [pageSize]="searchModel.pageSize" (pageChange)="onPageChange($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+
+<ng-template #addOrEditModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">
+            {{(isUpdate? 'Cập nhật': 'Thêm mới')}} tài khoản cấp thẻ
+        </h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+        <form [formGroup]="formData" (ngSubmit)="onAddOrEdit()">
+            <div class="form-group mt-2">
+                <label for="firstName">Tiền tố username <span class="text-danger">(*)</span></label>
+                <input [ngClass]="{ 'is-valid': isSubmit && f.firstName.valid , 'is-invalid': isSubmit && f.firstName.invalid }"
+                    formControlName="firstName" type="text" id="firstName" class="form-control"
+                    placeholder="Nhập Tiền tố username...">
+                <div *ngIf="isSubmit && f.firstName.errors" class="invalid-feedback"
+                    [ngClass]="{ 'd-block': isSubmit && f.firstName.errors }">
+                    <div *ngIf="f.firstName.errors.required" class="error-notification">
+                        Tiền tố username không được để trống!
+                    </div>
+                    <div *ngIf="f.firstName.errors.maxlength">
+                        Tiền tố username chỉ được phép nhập tối đa 200 ký tự!
+                    </div>
+                </div>
+            </div>
+            <div class="form-group mt-2">
+                <label for="total">Số lượng tài khoản <span class="text-danger">(*)</span></label>
+                <input min="1"
+                    [ngClass]="{ 'is-valid': isSubmit && f.total.valid , 'is-invalid': isSubmit && f.total.invalid }"
+                    formControlName="total" type="number" id="total" class="form-control"
+                    placeholder="Nhập số lượng tài khoản...">
+                <div *ngIf="isSubmit && f.total.errors" class="invalid-feedback"
+                    [ngClass]="{ 'd-block': isSubmit && f.total.errors }">
+                    <div *ngIf="f.total.errors.required && checkTotal" class="error-notification">
+                        Số lượng không được để trống!
+                    </div>
+                    <div *ngIf="!checkTotal">
+                        Số lượng không hợp lệ!
+                    </div>
+                    <div *ngIf="f.total.errors.max">
+                        Số lượng tối đa 500!
+                    </div>
+                    <div *ngIf="f.total.errors.min">
+                        Số lượng tối thiểu là 1!
+                    </div>
+                </div>
+            </div>
+            <div class="acction-page float-end mt-2">
+                <button type="submit" class="btn btn-success" rippleEffect>
+                    <i data-feather="check" appFeatherIcon></i>
+                    {{(isUpdate ? 'Cập nhật' : 'Thêm mới')}}
+                </button>
+                <button type="button" class="btn btn-danger" rippleEffect (click)="modal.dismiss('Cross click')">
+                    <i data-feather="x-circle" appFeatherIcon></i>Đóng
+                </button>
+            </div>
+        </form>
+    </div>
+</ng-template>
+
+<ng-template #accountsModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Danh sách tài khoản</h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Username</th>
+                    <th>Password</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of searchAccountModel.result">
+                    <td>{{item.id}}</td>
+                    <td>{{item.userName}}</td>
+                    <td>{{item.password}}</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+            <div>
+                {{searchAccountModel.totalItemCount}} bản ghi
+            </div>
+            <ngb-pagination class="pagination-rounded" [collectionSize]="searchAccountModel.totalItemCount"
+                [(page)]="searchAccountModel.pageNumber" [maxSize]="3" [rotate]="true"
+                [pageSize]="searchAccountModel.pageSize" (pageChange)="onPageChangeAccount($event)">
+            </ngb-pagination>
+        </div>
+        <div class="acction-page float-end mt-2">
+            <button type="button" class="btn btn-primary" (click)="onExport(userId);" rippleEffect
+                (click)="modal.dismiss('Cross click')">
+                <i data-feather="printer" appFeatherIcon></i>In danh sách
+            </button>
+            <button type="button" class="btn btn-danger" rippleEffect (click)="modal.dismiss('Cross click')">
+                <i data-feather="x-circle" appFeatherIcon></i>Đóng
+            </button>
+        </div>
+    </div>
+</ng-template>

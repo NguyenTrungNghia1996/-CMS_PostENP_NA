@@ -1,0 +1,134 @@
+<block-ui>
+    <div class="page-events">
+        <app-page-title [breadcrumbItems]="pageTitle" title="Quản lý sự kiện"></app-page-title>
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="box-search">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                [(ngModel)]="pagingModel.keyWord" (keyup.enter)="onGetListEvent()">
+                            <button class="btn input-group-text" type="button" (click)="onGetListEvent()">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="box-action">
+                        <button (click)="onGetFormAddOrEditEvent(EventModal, -1)" type="button" class="btn btn-primary width-md" rippleEffect>
+                            <i data-feather="plus" appFeatherIcon></i>
+                            Thêm mới
+                        </button>
+                    </div>
+                </div>
+                <div class="table-data">
+                    <table class="table table-bordered table-striped mt-2">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;" class="text-center">STT</th>
+                                <th>Tên sự kiện</th>
+                                <th>Nội dung</th>
+                                <th style="width: 80px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of pagingModel.result; let i = index">
+                                <td class="text-center">{{i + pagingModel.firstItemOnPage}}</td>
+                                <td style="max-width: 200px">{{item.name}}</td>
+                                <td style="max-width: 400px">{{item.content}}</td>
+                                <td class="btn-action-table">
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                                aria-expanded="false">
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                    (click)="onGetFormAddOrEditEvent(EventModal, item.id)">
+                                                    <i class="uil uil-edit-alt me-2"></i>
+                                                    Cập nhật
+                                                </a>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                    (click)="onDeleteEvent(item)">
+                                                    <i class="uil uil-trash me-2"></i>
+                                                    Xóa
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="d-flex flex-wrap justify-content-center align-items-center justify-content-md-between">
+                        <div>
+                            {{pagingModel.totalRecords}} bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded custom-pagination"
+                            [collectionSize]="pagingModel.totalRecords" [(page)]="pagingModel.page" [maxSize]="3"
+                            [rotate]="true" [pageSize]="pagingModel.pageSize" (pageChange)="onPageChange($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+<ng-template #EventModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">
+            {{(isUpdate ? "Cập nhật sự kiện" : "Thêm mới sự kiện")}} </h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <form [formGroup]="formDataEvent" (ngSubmit)="onSubmitAddOrEditEvent()">
+        <div class="modal-body">
+            <div class="form-group mb-2">
+                <label for="nameEvent">Tên sự kiện <span class="text-danger">(*)</span></label>
+                <input [ngClass]="{ 'is-valid': isValidate && f.name.valid , 'is-invalid': isValidate && f.name.invalid }"
+                    formControlName="name" id="nameEvent" placeholder="Nhập tên sự kiện" class="form-control" maxlength="200">
+                <div *ngIf="isValidate && f.name.errors" class="invalid-feedback"
+                    [ngClass]="{ 'd-block': isValidate && f.name.errors }">
+                    <div *ngIf="f.name.errors.required" class="error-notification">
+                        Tên sự kiện không được để trống!
+                    </div>
+                    <div *ngIf="f.name.errors.minlength" class="error-notification">
+                        Tên sự kiện phải nhập tối thiểu 2 ký tự!
+                    </div>
+                    <div *ngIf="f.name.errors.maxlength" class="error-notification">
+                        Tên sự kiện chỉ được nhập tối đa 255 ký tự!
+                    </div>
+                </div>
+                <div *ngIf="isValidate && f.name.valid" class="valid-feedback">
+                    Dữ liệu hợp lệ!
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="contentEvent"> Nội dung
+                </label>
+                <textarea formControlName="content" id="contentEvent" placeholder="Nhập nội dung"
+                    class="form-control custom-heigth"> </textarea>
+                <div *ngIf="isValidate && f.content.errors" class="invalid-feedback"
+                    [ngClass]="{ 'd-block': isValidate && f.content.errors }">
+                    <div *ngIf="f.content.errors.maxlength" class="error-notification">
+                        Nôi dung chỉ được phép nhập 1054 ký tự!
+                    </div>
+                </div>
+                <div *ngIf="isValidate && f.content.valid && formDataEvent.value.content" class="valid-feedback">
+                    Dữ liệu hợp lệ!
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-success width-md">
+                <i data-feather="check" appFeatherIcon></i>
+                {{(isUpdate ? "Cập nhật" : "Thêm mới")}}
+            </button>
+            <button type="button" class="btn btn-danger width-md" (click)="modal.close('Close click')">
+                <i data-feather="x-circle" appFeatherIcon></i> 
+                Hủy bỏ
+            </button>
+        </div>
+    </form>
+
+</ng-template>

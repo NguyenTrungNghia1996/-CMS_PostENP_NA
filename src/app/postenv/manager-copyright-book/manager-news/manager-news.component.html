@@ -1,0 +1,51 @@
+<app-page-title [breadcrumbItems]="pageTitle" title="Quản lý tin tức"></app-page-title>
+
+<block-ui>
+    <div class="book-news">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="box-search">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Nhập tên tin tức">
+                            <!-- [(ngModel)]="authorList.keyWord" (keyup.enter)="onGetAuthorList()" -->
+                            <button class="btn input-group-text" type="button">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="box-action">
+                        <button type="button" class="btn btn-primary width-md">
+                            <!-- (click)="onGetFormAddOrEditAuthor(AuthorModal, 0)" -->
+                            <i data-feather="plus" class="icon-dual" appFeatherIcon></i>
+                            Thêm mới
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped mb-0 table-bordered mt-3">
+                        <thead>
+                            <tr>
+                                
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                        <div>
+                            {{bookNewsList.totalItemCount}} bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded custom-pagination"
+                            [collectionSize]="bookNewsList.totalItemCount" [(page)]="bookNewsList.pageNumber" [maxSize]="3"
+                            [rotate]="true" [pageSize]="bookNewsList.pageSize" (pageChange)="onPageChange($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>

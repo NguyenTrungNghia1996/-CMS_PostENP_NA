@@ -1,0 +1,30 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+
+
+app-product-category {
+  .table thead {
+    background: #eee;
+  }
+
+  .image-table {
+    width: 120px;
+  }
+
+  .cursor-pointer {
+    cursor: pointer;
+  }
+}
+
+#modal-add-edit {
+  ngx-dropzone {
+    padding: 5px !important;
+    height: auto !important;
+
+    ngx-dropzone-preview {
+      height: 200px !important;
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+  }
+}

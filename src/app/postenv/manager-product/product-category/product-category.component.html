@@ -1,0 +1,162 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Quản lý danh mục sản phẩm"></app-page-title>
+    <div class="page-manager-account">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="box-search">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                [(ngModel)]="pageModel.keyWord" (keyup.enter)="getListProductCategory()">
+                            <button class="btn input-group-text" type="button" (click)="getListProductCategory()">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="box-action">
+                        <button type="button" class="btn btn-primary width-md" rippleEffect
+                            (click)="openModalWithSize(addOrEditModal,'md')">
+                            <i data-feather="plus" appFeatherIcon></i>Thêm mới
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered mt-2">
+                        <thead style="justify-content: center;">
+                            <tr>
+                                <th style="width: 50px;" class="text-center">STT</th>
+                                <th>Ảnh</th>
+                                <th>Tên</th>
+                                <th>Cấp cha</th>
+                                <th style="width: 90px">Menu main</th>
+                                <th style="width: 80px">Trang chủ</th>
+                                <th style="width: 50px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of pageModel.result; let i = index">
+                                <td class="text-center">{{i + pageModel.firstItemOnPage}}</td>
+                                <td class="image-table">
+                                    <img *ngIf="item.image" width="50" [src]="baseUrl + item.image" />
+                                </td>
+                                <td>
+                                    <span class="title-notification">{{item.title}}</span>
+                                </td>
+                                <td>
+                                    <span class="title-notification">{{item.parentName}}</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="title-notification">{{item.isTop ? "Hiện" : "Ẩn"}}</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="title-notification">{{item.isHome ? "Hiện" : "Ẩn"}}</span>
+                                </td>
+                                <td class="text-center">
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                                aria-expanded="false">
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                    (click)="getDetailProductCategory(addOrEditModal, item.id)">
+                                                    <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                                </a>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                    (click)="onConfirmDeleteById(item.id)">
+                                                    <i class="uil uil-trash me-2"></i>Xóa
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                        <div>
+                            {{pageModel.totalRecords}} bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded" [collectionSize]="pageModel.totalRecords"
+                            [(page)]="pageModel.page" [maxSize]="3" [rotate]="true" [pageSize]="pageModel.pageSize"
+                            (pageChange)="onPageChange($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+<ng-template #addOrEditModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">{{(modelCategory.id ? 'Cập nhật danh mục' :
+            'Thêm mới danh mục')}}</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body" id="modal-add-edit">
+        <form class="form-horizontal needs-validation" [formGroup]="modalForm">
+            <div class="mb-3">
+                <ngx-dropzone (change)="onSelect($event)" [multiple]="false"
+                    accept="image/jpeg,image/jpg,image/png,image/gif" class="dropzone">
+                    <ngx-dropzone-label>
+                        <i class="h1 text-muted dripicons-cloud-upload"></i>
+                        <h3>Ảnh danh mục</h3>
+                        <span class="text-muted font-13">
+                            (Kéo thả ảnh hoặc click vào đây để chọn ảnh)
+                        </span>
+                    </ngx-dropzone-label>
+                    <ngx-dropzone-preview [removable]="true" (removed)="onRemove(modelCategory.fileData)"
+                        (click)="onClick($event)" [style.background-image]="getPreviewUrl()"
+                        [style.background-size]="'cover'" *ngIf="modelCategory.fileData">
+                    </ngx-dropzone-preview>
+                </ngx-dropzone>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="title">Tiêu đề</label>
+                <app-required></app-required>
+                <input formControlName="title" required class="form-control" placeholder="Nhập tiêu đề" id="title"
+                    maxlength="100"
+                    [ngClass]="{ 'is-valid': submitted && f.name.valid , 'is-invalid': submitted && f.name.invalid }" />
+                <div *ngIf="submitted && f.name.invalid" class="invalid-feedback">
+                    Tiêu đề không được để trống!
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="title">Cấp cha</label>
+                <ng-select formControlName="parentId" placeholder="Chọn cấp cha" bindLabel="text" bindValue="value"
+                    [items]="parents">
+                </ng-select>
+            </div>
+            <ng-select formControlName="type" placeholder="Phân loại" id="type" [items]="lstTypes" bindLabel="text" bindValue="value"></ng-select>
+            <div class="form-group mb-2" *ngIf="f_value.type == 9">
+                <label for="link">Link</label>
+                <input formControlName="link" id="link" placeholder="Link..." class="form-control" maxlength="200">
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="description">Mô tả</label>
+                <textarea formControlName="description" class="form-control" placeholder="Nhập mô tả"
+                    id="description" maxlength="200" rows="3"></textarea>
+            </div>
+            <div class="mb-3">
+                <div>
+                    <input type="checkbox" formControlName="isTop" class="form-check-input" id="IsTop">
+                    <label class="form-check-label mx-2" for="IsTop">Menu chính</label>
+                </div>
+                <div>
+                    <input type="checkbox" formControlName="isHome" class="form-check-input" id="IsTitle">
+                    <label class="form-check-label mx-2" for="IsTitle">Trang chủ</label>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-success width-md" rippleEffect (click)="onSubmit()">
+            <i data-feather="check" appFeatherIcon></i>{{(modelCategory.id ? 'Cập nhật' :
+            'Thêm mới')}}
+        </button>
+        <button type="button" class="btn btn-danger width-md" (click)="modal.dismiss('Cross click') "><i
+                data-feather="x-circle" appFeatherIcon></i> Hủy bỏ
+        </button>
+    </div>
+</ng-template>

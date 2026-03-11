@@ -1,0 +1,13 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+app-copyright-notice {
+    .search-button {
+       min-width: 500px !important;
+    }
+    table {
+        width: 100%;
+    }
+    table thead {
+        background: #eee;
+    }
+}

@@ -1,0 +1,50 @@
+@import 'src/assets/scss/custom/plugins/datatables.component';
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+app-category-type {
+  .search-page {
+    .button-add-link {
+      float: right;
+    }
+  }
+
+
+  button:focus {
+    outline: none;
+  }
+
+  .datatable-tree-button {
+    border-radius: 3px;
+    border: none;
+    background: none;
+  }
+
+  .datatable-tree-button:disabled {
+    opacity: 0;
+  }
+
+  .datatable-icon-up::before {
+    font-weight: 500 !important;
+    content: '\70' !important;
+  }
+
+  .datatable-icon-down::before {
+    font-weight: 500 !important;
+  }
+
+  datatable-body-cell:last-child {
+    justify-content: center;
+  }
+
+  .search-button {
+    max-width: 500px !important;
+  }
+
+  .datatable-scroll {
+    min-height: 470px !important;
+  }
+
+}
+.custom-height-textarea {
+  min-height: 100px !important;
+}

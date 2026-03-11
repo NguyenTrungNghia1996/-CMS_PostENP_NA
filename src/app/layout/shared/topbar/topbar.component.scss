@@ -1,0 +1,27 @@
+.image-translate {
+    margin-top: 20px !important;
+
+    img {
+        object-fit: cover;
+        border-radius: 50% !important;
+        margin-right: 5px;
+    }
+
+    .flag-english {
+        cursor: pointer;
+    }
+
+    .flag-active {
+        border: 2px solid #ffa900 !important;
+        // border-radius: 50%;
+        font-weight: 700;
+    }
+
+    .flag-viet-nam {
+        border-radius: 10px;
+        border: 1px solid #efefef;
+        margin-right: 10px;
+        cursor: pointer;
+        padding: 4px 10px !important;
+    }
+}

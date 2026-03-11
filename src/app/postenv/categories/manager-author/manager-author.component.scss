@@ -1,0 +1,26 @@
+app-manager-author {
+    .table thead {
+        background: #eee;
+    }
+
+    .search-page {
+        .search-button {
+            min-width: 500px !important;
+        }
+    }
+
+}
+
+.input-button {
+    position: absolute;
+    right: 10px;
+    top: 28px;
+    cursor: pointer;
+}
+
+.input-button img {
+    width: 16px;
+}
+.valid-feedback {
+    display: block !important;
+}

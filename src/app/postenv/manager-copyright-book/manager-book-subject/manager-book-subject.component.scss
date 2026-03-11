@@ -1,0 +1,102 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+@import "src/assets/scss/custom/plugins/datatables.component";
+
+.box-action-table {
+    padding: 10px 0;
+}
+
+.btn-primary {
+    svg {
+        color: white;
+    }
+}
+
+.center {
+    text-align: center;
+}
+
+.table thead {
+    background: #eee !important;
+}
+
+#frmBookSubject {
+    .content-img {
+        width: 100%;
+        padding: 5px;
+        margin-bottom: 10px;
+        border: 1px solid #efefef;
+        border-radius: 10px;
+    }
+
+    #uploadImage{
+        display: none;
+    }
+}
+
+app-manager-book-subject {
+    .table thead {
+        background: #eee;
+    }
+
+    .search-page {
+        .search-button {
+            min-width: 500px !important;
+        }
+    }
+
+    button:focus {
+        outline: none;
+    }
+
+    .datatable-tree-button {
+        border-radius: 3px;
+        border: none;
+        background: none;
+    }
+
+    .datatable-tree-button:disabled {
+        opacity: 0;
+    }
+
+    .datatable-icon-up::before {
+        font-weight: 500 !important;
+        content: "\70" !important;
+    }
+
+    .datatable-icon-down::before {
+        font-weight: 500 !important;
+    }
+
+    datatable-body-cell:last-child {
+        justify-content: center;
+    }
+
+    .datatable-tree-button:disabled {
+        margin-left: -30px !important;
+    }
+
+    .datatable-scroll {
+        min-height: 470px !important;
+    }
+
+    .cursor-pointer {
+        cursor: pointer;
+    }
+}
+
+.custom-heigth {
+    min-height: 120px !important;
+}
+
+.input-group {
+    max-width: 500px !important;
+    input,
+    button {
+        border: 1px solid #ced4da;
+        background-color: #fff;
+    }
+
+    button > i {
+        color: #4b4b5a;
+    }
+}

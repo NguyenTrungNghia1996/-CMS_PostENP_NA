@@ -1,0 +1,133 @@
+<app-page-title [breadcrumbItems]="pageTitle" title="Quản lý bình luận, đánh giá"></app-page-title>
+<block-ui>
+    <div class="card">
+        <div class="card-body">
+            <div class="body-header">
+                <div class="box-search">
+                    <div class="input-group">
+                        <input type="search" class="form-control" placeholder="Nhập tên khách hàng"
+                            [(ngModel)]="bookReviewList.keyWord" (keyup.enter)="onGetBookReviewList()">
+                        <button id="search-icon-btn" class="btn input-group-text" type="button"
+                            (click)="onGetBookReviewList()">
+                            <i class="uil uil-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-striped mb-0 table-bordered mt-3">
+                    <thead>
+                        <tr>
+                            <th style="width: 60px" class="text-center">
+                                STT 
+                            </th>
+                            <th style="width: 200px">Tên khách hàng</th>
+                            <th style="width: 250px">Tên sách</th>
+                            <th>Tiêu đề bình luận</th>
+                            <th style="width: 104px">Đánh giá</th>
+                            <th style="width: 40px"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let review of bookReviewList.result; let i = index">
+                            <td class="text-center">
+                                {{i + bookReviewList.firstItemOnPage}}
+                            </td>
+                            <td>{{review.fullName}}</td>
+                            <td>{{review.bookName}}</td>
+                            <td>{{review.title}}</td>
+                            <td>
+                                <i *ngFor="let star of [1,2,3,4,5]; let i = index;" class="bi bi-star-fill" [ngStyle]="{'color':i < review.rating ? '#edb867':'' }" style="margin: 2px;"></i>
+                            </td>
+                            <td class="btn-action-table">
+                                <ng-container>
+                                    <div class="align-self-center" ngbDropdown>
+                                        <a 
+                                            ngbDropdownToggle 
+                                            class="arrow-none text-muted" 
+                                            href="javascript:void(0)" 
+                                            aria-expanded="false"
+                                        >
+                                            <i class="uil uil-ellipsis-v"></i>
+                                        </a>
+                                        <div class="dropdown-menu-end" ngbDropdownMenu>
+                                            <a ngbDropdownItem (click)="onGetBookReviewDetail(ReviewModal, review.id)">
+                                                <i class="uil uil-eye me-2"></i> Chi tiết
+                                            </a>
+                                            <a 
+                                                href="javascript:void(0);" 
+                                                ngbDropdownItem (click)="onDeleteBookReview(review)"
+                                            >
+                                                <i class="uil uil-trash me-2"></i> Xóa 
+                                            </a>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                    <div>
+                        {{bookReviewList.totalItemCount}} bản ghi
+                    </div>
+                    <ngb-pagination class="pagination-rounded custom-pagination"
+                        [collectionSize]="bookReviewList.totalItemCount" 
+                        [(page)]="bookReviewList.pageNumber" [maxSize]="3" 
+                        [rotate]="true" [pageSize]="bookReviewList.pageSize" (pageChange)="onPageChange($event)"
+                    >
+                    </ngb-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+
+<div style="height: 0px; overflow: hidden;">
+    <ng-image-slider class="cus-image-slider" [images]="imageObject" #nav></ng-image-slider>
+</div>
+
+<ng-template #ReviewModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">Chi tiết</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+        <table class="table table-bordered">
+            <tbody>
+                <tr>
+                    <td>Tên sách</td>
+                    <td>{{detailReview.bookName}}</td>
+                </tr>
+                <tr>
+                    <td>Họ và tên</td>
+                    <td>{{detailReview.fullName}}</td>
+                </tr>
+                <tr>
+                    <td>Tiêu đề đánh giá</td>
+                    <td>{{detailReview.title}}</td>
+                </tr>
+                <tr>
+                    <td>Nội dung đánh giá</td>
+                    <td>{{detailReview.comment}}</td>
+                </tr>
+                <tr>
+                    <td>Đánh giá</td>
+                    <td>{{detailReview.rating}} sao</td>
+                </tr>
+                <tr>
+                    <td>Ảnh</td>
+                    <td class="image-item">
+                        <div *ngFor="let item of detailReview.images; let i = index;">
+                            <img width="80" height="60"
+                                [src]="baseUrl + item"
+                                (click)="onShowPopup(detailReview.images, i);" 
+                                (error)="errorHandlerImg($event)"
+                            >
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</ng-template>

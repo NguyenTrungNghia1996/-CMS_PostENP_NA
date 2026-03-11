@@ -1,0 +1,23 @@
+app-editor-office{
+    
+    .search-button {
+        max-width: 500px !important;
+    }
+
+    table {
+        width: 100%;
+    }
+    table thead {
+        background: #eee;
+    }
+    .point-cursor {
+        cursor: pointer;
+    }
+    .imgae-table {
+        width: 80px;
+        img {
+            max-width: 100%;
+        }
+    }
+    
+}

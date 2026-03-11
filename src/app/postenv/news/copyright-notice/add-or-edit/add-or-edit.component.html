@@ -1,0 +1,333 @@
+<app-page-title [breadcrumbItems]="pageTitle" title="{{(isUpdate? 'Cập nhật nội dung gói' : 'Thêm mới nội dung gói')}}">
+</app-page-title>
+<block-ui></block-ui>
+<div class="card">
+    <div class="card-body">
+        <form [formGroup]="formData" class="form-horizontal needs-validation" (ngSubmit)="onAddOrEdit()">
+            <div class="row">
+                <div class="col-md-3 col-sm-4 col-xs-12">
+                    <div class="">
+                        <div class="box-icon-user">
+                            <a target="_blank" [href]="currentImage">
+                                <img [src]="currentImage" (error)="errorHandler($event)" alt="" title="" />
+                            </a>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <input (change)="onImageProgress($event)" accept="image/png, image/gif, image/jpeg, image/webp"
+                            id="uploadImage" #file type="file" style="display: none;" />
+                        <ngx-photo-editor [imageChanedEvent]="imageChangedEvent" (imageCropped)="imageCropped($event)"
+                            [aspectRatio]="10/14" [viewMode]="0" [cropBoxResizable]="false" [darkTheme]="false"
+                            [modalTitle]="' '" [imageSmoothingQuality]="'high'">
+                        </ngx-photo-editor>
+                        <div class="text-center">
+                            <label>Ảnh đại diện (tỷ lệ 5:7) <app-required></app-required></label>
+                        </div>
+                        <div style="text-align: center;">
+                            <span class="input-group-btn">
+                                <button (click)="file.click()" class="btn btn-default btn-upImage" type="button">
+                                    <i data-feather="image" class="mr-25"></i>
+                                    <span style="margin-left: 5px; padding-bottom: 5px;" class="align-middle">Chọn
+                                        ảnh</span>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label" for="Title"> Tiêu đề <span class="text-danger">(*)</span></label>
+                        <input formControlName="title" required class="form-control" placeholder="Nhập tiêu đề"
+                            id="Title"
+                            [ngClass]="{ 'is-valid': submitted && f.title.valid , 'is-invalid': submitted && f.title.invalid }" />
+                        <div *ngIf="submitted && f.title.errors" class="invalid-feedback"
+                            [ngClass]="{ 'd-block': submitted && f.title.errors }">
+                            <div *ngIf="f.title.errors.maxlength" class="form-text text-danger">
+                                Tiêu đề chỉ được phép nhập tối đa 250 ký tự!
+                            </div>
+                            <div *ngIf="f.title.errors.required" class="form-text text-danger">
+                                Tiêu đề không được để trống!
+                            </div>
+                        </div>
+                        <div *ngIf="submitted && f.title.valid" class="valid-feedback">
+                            Dữ liệu hợp lệ!
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label" for="priceId">
+                            Giá gốc
+                            <span class="text-danger">(*)</span></label>
+                        <input id="priceId" currencyMask
+                            [ngClass]="{ 'is-valid': submitted && f.price.valid , 'is-invalid': submitted && f.price.invalid }"
+                            [options]="{ prefix: '', precision: 0, align: 'left' }" formControlName="price"
+                            class="form-control" placeholder="Nhập giá gốc" />
+                        <div *ngIf="submitted && f.price.errors" class="invalid-feedback"
+                            [ngClass]="{ 'd-block': submitted && f.price.errors }">
+                            <div *ngIf="f.price.errors.required" class="form-text text-danger">
+                                Giá gốc không được để trống!
+                            </div>
+                            <div *ngIf="f.price.errors.min" class="form-text text-danger">
+                                Giá gốc phải lớn hơn 0!
+                            </div>
+                        </div>
+                        <div *ngIf="submitted && f.price.valid" class="valid-feedback">
+                            Dữ liệu hợp lệ!
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label" for="promotionPrice">
+                            Giá khuyến mãi
+                        </label>
+                        <input id="promotionPrice" currencyMask [options]="{ prefix: '', precision: 0, align: 'left' }"
+                            formControlName="promotionPrice" class="form-control" placeholder="Nhập giá khuyến mãi" />
+                        <div *ngIf="submitted && f.promotionPrice.errors" class="invalid-feedback"
+                            [ngClass]="{ 'd-block': submitted && f.promotionPrice.errors}">
+                            <div *ngIf="f.promotionPrice.errors.min" class="form-text text-danger">
+                                Giá khuyến mãi phải lớn hơn 0!
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="form-label">
+                            Gói tạp chí
+                            <span class="text-danger">(*)</span>
+                        </label>
+                        <div class="">
+                            <ng-select formControlName="packageIds" placeholder="Chọn gói tạp chí" bindLabel="text"
+                                bindValue="value" [multiple]="true" [items]="listPackageByOffice">
+                            </ng-select>
+                        </div>
+                        <div *ngIf="submitted && f.packageIds.errors" class="invalid-feedback"
+                            [ngClass]="{ 'd-block': submitted && f.packageIds.errors }">
+                            <div *ngIf="f.packageIds.errors.required" class="form-text text-danger">
+                                Gói tạp chí không được để trống!
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="form-label">Chuyên mục</label>
+                        <div class="">
+                            <ng-select formControlName="categorieIds" placeholder="Chọn chuyên mục" bindLabel="text"
+                                bindValue="value" [multiple]="true" [items]="listCategories">
+                            </ng-select>
+                        </div>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="form-label">Tác giả</label>
+                        <div class="">
+                            <ng-select formControlName="authorIds" placeholder="Chọn tác giả" bindLabel="text"
+                                bindValue="value" [multiple]="true" [items]="listAuthor">
+                            </ng-select>
+                        </div>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="form-label">Sự kiện</label>
+                        <div class="">
+                            <ng-select formControlName="eventIds" placeholder="Chọn sự kiện" bindLabel="text"
+                                bindValue="value" [multiple]="true" [items]="listEvents">
+                            </ng-select>
+                        </div>
+                    </div>
+                    <div *ngIf="submitted && f.type.errors" class="invalid-feedback"
+                        [ngClass]="{ 'd-block': submitted && f.type.errors }">
+                        <div *ngIf="f.type.errors.required" class="error-notification">
+                            Bắt buộc chọn loại!
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label" for="Order">Thứ tự</label>
+                        <input formControlName="order" type="text" class="form-control" placeholder="Nhập thứ tự"
+                            id="Order" />
+                        <div *ngIf="submitted && f.order.errors" class="invalid-feedback"
+                            [ngClass]="{ 'd-block': submitted && f.order.errors }">
+                            <div *ngIf="f.order.errors.pattern" class="form-text text-danger">
+                                Thứ tự không được để trống!
+                            </div>
+                            <div *ngIf="f.order.errors.maxlength" class="form-text text-danger">
+                                Thứ tự chỉ được phép nhập tối đa 11 số!
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label" for="PathPdfTrial">File pdf xem trước</label>
+                        <input #pdf id="PathPdfTrial" type="file" class="form-control"
+                            (change)="onPdfTrialProgress($event)" accept="application/pdf">
+                        <table *ngIf="f.pdfTrialDataBase64.value.path" class="cus-remove-audio">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th style="width: 60px;"></th>
+                                </tr>
+                            </thead>
+                            <tr>
+                                <td>
+                                    <a href="{{baseUrl + f.pdfTrialDataBase64.value['path']}}" target="_blank" title="">
+                                        Tải file
+                                    </a>
+                                </td>
+                                <td>
+                                    <a class="cursor-pointer icon-dual" (click)="onDeleteFile(1)" ngbTooltip="Xóa">
+                                        <i data-feather="trash" class="cursor-pointer icon-dual" appFeatherIcon></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="mb-1">
+                        <label class="form-label" for="PathPdf">File pdf desktop</label>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <input #pdf id="PathPdf" type="file" class="form-control" [multiple]="true"
+                                (change)="onPdfProgress($event)" accept="application/pdf">
+                            <span class="upload" *ngIf="progress > 0">
+                                {{progress}}%
+                            </span>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="remove-pdf-desktop" *ngFor="let item of f_value.pdfOriginPaths; let i = index;">
+                            <div>{{onGetnameFile(item)}}</div>
+                            <div><button type="button" (click)="removePdfDesktop(i)">x</button></div>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label" for="PathPdf">File pdf mobile</label>
+                        <input #pdf id="PathPdf" type="file" class="form-control" [multiple]="true"
+                            (change)="onPdfMobileProgress($event)" accept="application/pdf">
+                    </div>
+                    <div formArrayName="pdfMobileDataBase64" class="cus-lst-file">
+                        <div class="border-content-file">File đã chọn</div>
+                        <div style="max-height: 160px; overflow: auto;">
+                            <table class="cus-remove-audio">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 70px"></th>
+                                        <th></th>
+                                        <th style="width: 80px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <ng-container *ngFor="let pdf of pdfMobileDataBase64.controls; let i = index">
+                                        <tr [formGroupName]="i">
+                                            <td>
+                                                <div class="input-stt">
+                                                    <input type="number" class="form-control" formControlName="order"
+                                                        placeholder="STT">
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <a class="file-name" class="ml-1" target="_blank"
+                                                    href="{{baseUrl + pdf.get('name')?.value}}">
+                                                    {{onGetnameFile(pdf.get('name')?.value)}}
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <button style="color: #ea5455;" (click)="removePdfMobileDataBase64(i);"
+                                                    class="btn btn-sm hide-arrow danger"><i data-feather="trash"
+                                                        appFeatherIcon></i></button>
+                                            </td>
+                                        </tr>
+                                    </ng-container>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="cus-lst-file">
+                        <label class="form-label" for="PathAudio">File audio</label>
+                        <input #audio type="file" id="PathAudio" class="form-control" (change)="onAudioProgress($event)"
+                            accept="audio/*">
+                        <table *ngIf="f.audioDataBase64.value.path" class="cus-remove-audio">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th style="width: 60px;"></th>
+                                </tr>
+                            </thead>
+                            <tr>
+                                <td>
+                                    <a href="{{baseUrl + f.audioDataBase64.value['path']}}" target="_blank" title="">
+                                        Tải file
+                                    </a>
+                                </td>
+                                <td>
+                                    <a class="cursor-pointer icon-dual" (click)="onDeleteFile(2)" ngbTooltip="Xóa">
+                                        <i data-feather="trash" class="cursor-pointer icon-dual" appFeatherIcon></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <div class="form-group d-flex" style="align-items: center;">
+                            <div style="margin-right: 10px;">
+                                <input type="checkbox" id="AllowPublic" formcontrolname="allowPublic"
+                                    (change)="changeAllow($event)" [checked]="f_value.allowPublic"
+                                    class="form-check-input">
+                            </div>
+                            <label for="AllowPublic">
+                                Cho phép đọc không cần đăng nhập
+                            </label>
+                        </div>
+                        <div>
+                            <input *ngIf="f_value.toBase64" class="form-control" type="text" readonly
+                                [value]="'https://postenp.phaha.vn/view-test/' + f_value.toBase64">
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <div class="form-group d-flex" style="align-items: center;">
+                            <div style="margin-right: 10px;">
+                                <input type="checkbox" id="AllowDownload" formcontrolname="allowDownload"
+                                    (change)="changeAllowDownload($event)" [checked]="f_value.allowDownload"
+                                    class="form-check-input">
+                            </div>
+                            <label for="AllowDownload">
+                                Cho phép download
+                            </label>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <div class="form-group d-flex" style="align-items: center;">
+                            <div style="margin-right: 10px;">
+                                <input type="checkbox" (change)="changeIsNew($event)" id="IsNew" formcontrolname="isNew"
+                                    [checked]="f_value.isNew" class="form-check-input">
+                            </div>
+                            <label for="IsNew">
+                                Số mới
+                            </label>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <div class="form-group d-flex" style="align-items: center;">
+                            <div style="margin-right: 10px;">
+                                <input type="checkbox" (change)="changeIsMultipleLangage($event)" id="IsMultipleLangage"
+                                    formcontrolname="isMultipleLangage" [checked]="f_value.isNew"
+                                    class="form-check-input">
+                            </div>
+                            <label for="IsMultipleLangage">
+                                Cho phép đa ngôn ngữ
+                            </label>
+                        </div>
+                    </div>
+                    <div class="action-page">
+                        <button type="submit" class="btn btn-success" style="margin-right: 10px;;"><span
+                                data-feather="check" class="icon-dual" appFeatherIcon>
+                            </span>{{isUpdate ? 'Cập nhật' : 'Thêm mới'}}
+                        </button>
+                        <button routerLink="/news/copyright-notice" type="submit" class="btn btn-danger"
+                            style="margin-right: 10px;">
+                            <span data-feather="x-circle" class="icon-dual" appFeatherIcon></span>
+                            Hủy bỏ
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-9 col-sm-8 col-xs-12">
+                    <label class="form-label" for="description">Mô tả</label>
+                    <quill-editor placeholder="Nhập mô tả" id="description" formControlName="description" #quillEditor
+                        [styles]="{height:'20%'}" [modules]="quillConfig">
+                    </quill-editor>
+                    <label class="form-label" for="Content">Nội dung</label>
+                    <quill-editor placeholder="Nhập nội dung" id="Content" formControlName="content" #quillEditor
+                        [styles]="{height:'65%'}" [modules]="quillConfig">
+                    </quill-editor>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,179 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="{{(isUpdate? 'Cập nhật quảng cáo' : 'Thêm mới quảng cáo')}}">
+    </app-page-title>
+    <div class="card">
+        <div class="card-body">
+            <form [formGroup]="formDataAds" (ngSubmit)="onAddOrEditAds()">
+                <div class="row mb-2">
+                    <div class="col-md-12 col-xs-12">
+                        <div class="image-ads">
+                            <ngx-dropzone (change)="onSelect($event)" [multiple]="false"
+                                accept="image/jpeg,image/jpg,image/png,image/gif" class="dropzone">
+                                <ngx-dropzone-label>
+                                    <i class="h1 text-muted dripicons-cloud-upload"></i>
+                                    <h3>Ảnh quảng cáo <span class="text-danger">(*)</span>
+                                    </h3>
+                                    <span class="text-muted font-13">
+                                        (Kéo thả ảnh hoặc click vào đây để chọn ảnh)
+                                    </span>
+                                </ngx-dropzone-label>
+                                <ngx-dropzone-preview [removable]="true" (removed)="onRemove(modelAds.fileData)"
+                                    (click)="onClick($event)" [style.background-image]="getPreviewUrl()"
+                                    [style.background-size]="'cover'" *ngIf="modelAds.fileData">
+                                </ngx-dropzone-preview>
+                            </ngx-dropzone>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group row mb-2">
+                            <label class="col-form-label col-md-2 col-xs-12 col-xs-12">Kích thước</label>
+                            <div class="col-md-10 col-xs-12">
+                                <div class="row">
+                                    <div class="width-image col-md-6">
+                                        <div class="row">
+                                            <label for="widthImage" class="col-form-label col-md-4">Dài</label>
+                                            <div class="col-md-8">
+                                                <input id="widthImage" formControlName="width"
+                                                    placeholder="...px" class="form-control" />
+                                                <div *ngIf="isValidate && f.width.errors" class="invalid-feedback"
+                                                    [ngClass]="{ 'd-block': isValidate && f.width.errors }">
+                                                    <div *ngIf="f.width.errors.pattern" class="error-notification">
+                                                        Chiều dài của ảnh phải là số!
+                                                    </div>
+                                                    <div *ngIf="isValidate && f.width.valid && formDataAds.value.width"
+                                                        class="valid-feedback">
+                                                        Chiều dài của ảnh hợp lệ!
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="width-image col-md-6">
+                                        <div class="row">
+                                            <label for="heightImage" class="col-form-label col-md-4">Chiều rộng</label>
+                                            <div class="col-md-8">
+                                                <input id="heightImage" formControlName="height"
+                                                    placeholder="...px" class="form-control" />
+                                                <div *ngIf="isValidate && f.height.errors" class="invalid-feedback"
+                                                    [ngClass]="{ 'd-block': isValidate && f.height.errors }">
+                                                    <div *ngIf="f.height.errors.pattern" class="error-notification">
+                                                        Chiều rộng của ảnh phải là số!
+                                                    </div>
+                                                    <div *ngIf="isValidate && f.height.valid && formDataAds.value.height"
+                                                        class="valid-feedback">
+                                                        Chiều rộng của ảnh hợp lý!
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row mb-2">
+                            <label class="col-md-2 col-xs-12 col-form-label"> Vị trí hiển thị</label>
+                            <div class="col-md-10 col-xs-12">
+                                <ng-select formControlName="locationShow" placeholder="Chọn vị trí hiển thị"
+                                    bindValue="value" bindLabel="name" [items]="listLocaltionShow"></ng-select>
+                            </div>
+                            <a target=""></a>
+                        </div>
+                        <div class="form-group row mb-2">
+                            <label for="orderAds" class="col-md-2 col-xs-12 col-form-label">Thứ tự</label>
+                            <div class="col-md-10 col-xs-12">
+                                <input id="orderAds" formControlName="order" class="form-control"
+                                    placeholder="Nhập thứ tự" />
+                                <div *ngIf="isValidate && f.order.errors" class="invalid-feedback"
+                                    [ngClass]="{ 'd-block': isValidate && f.order.errors }">
+                                    <div *ngIf="f.order.errors.pattern" class="error-notification">
+                                        Thứ tự phải là số!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row mb-2">
+                            <label class="col-md-2 col-xs-12 col-form-label" for="invalidCheck">Kích hoạt</label>
+                            <div class="col-md-10 col-xs-12 m-auto">
+                                <div class="check-box-active">
+                                    <input formControlName="active" type="checkbox" class="form-check-input"
+                                        id="invalidCheck">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12 ">
+                        <div class="form-group row mb-2">
+                            <label for="labelId" class="col-md-2 col-xs-12 col-form-label">Tiêu đề <span
+                                    class="text-danger">(*)</span></label>
+                            <div class="col-md-10 col-xs-12">
+                                <input id="labelId" formControlName="title" placeholder="Nhập tiêu đề"
+                                    class="form-control" />
+                                <div *ngIf="isValidate && f.title.errors" class="invalid-feedback"
+                                    [ngClass]="{ 'd-block': isValidate && f.title.errors }">
+                                    <div *ngIf="f.title.errors.required || f.title.errors.minlength"
+                                        class="error-notification">
+                                        Tiêu đề không được để trống!
+                                    </div>
+                                    <div *ngIf="f.title.errors.minlength" class="error-notification">
+                                        Tiêu đề phải nhập tối thiểu 2 ký tự!
+                                    </div>
+                                    <div *ngIf="f.title.errors.maxlength" ass="error-notification">
+                                        Tiêu đề chỉ được phép nhập tối đa 200 ký tự!
+                                    </div>
+                                </div>
+                                <div *ngIf="isValidate && f.title.valid" class="valid-feedback">
+                                    Dữ liệu hợp lệ!
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row mb-2">
+                            <label for="connectId" class="col-md-2 col-xs-12 col-form-label">
+                                Liên kết</label>
+                            <div class="col-md-10 col-xs-12">
+                                <input id="connectId" formControlName="link" placeholder="Nhập liên kết"
+                                    class="form-control" />
+                                <div *ngIf="isValidate && f.link.errors" class="invalid-feedback"
+                                    [ngClass]="{ 'd-block': isValidate && f.link.errors }">
+                                    <div *ngIf="f.link.errors.maxlength" ass="error-notification">
+                                        Liên kết chỉ được phép nhập tối đa 200 ký tự!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row mb-2">
+                            <label class="col-md-2 col-xs-12 col-form-label"> Kiểu liên kết</label>
+                            <div class="col-md-10 col-xs-12">
+                                <ng-select formControlName="typeLink" placeholder="Chọn kiểu liên kết" bindValue="value"
+                                    bindLabel="name" [items]="listTypeLink"></ng-select>
+                            </div>
+                        </div>
+                        <div class="form-group row mb-2">
+                            <label for="desAdsId" class="col-md-2 col-xs-12 col-form-label">
+                                Mô tả</label>
+                            <div class="col-md-10 col-xs-12">
+                                <textarea id="desAdsId" formControlName="description"
+                                    class="form-control custom-hieght-textarea" placeholder="Nhập mô tả"></textarea>
+                                <div *ngIf="isValidate && f.description.errors" class="invalid-feedback"
+                                    [ngClass]="{ 'd-block': isValidate && f.description.errors }">
+                                    <div *ngIf="f.description.errors.maxlength" ass="error-notification">
+                                        Mô tả chỉ được phép nhập tối đa 1054 ký tự! </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="acction-page text-center">
+                    <button type="submit" class="btn btn-success width-md" rippleEffect>
+                        <i data-feather="check" appFeatherIcon></i>{{(isUpdate? 'Cập nhật' :
+                        'Thêm mới')}}
+                    </button>
+                    <button (click)="onBack()" type="button" class="btn btn-danger width-md" rippleEffect>
+                        <i data-feather="x-circle" appFeatherIcon></i>Hủy bỏ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</block-ui>

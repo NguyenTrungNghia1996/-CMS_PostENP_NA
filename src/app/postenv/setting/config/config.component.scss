@@ -1,0 +1,8 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+app-config {
+  .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+    color: #fff;
+    background-color: #ffa900;
+  }
+}

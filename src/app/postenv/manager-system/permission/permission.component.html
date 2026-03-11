@@ -1,0 +1,246 @@
+<app-page-title [breadcrumbItems]="pageTitle" title="Quản lý chức năng"></app-page-title>
+<block-ui>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="body-header">
+                        <div class="box-search">
+                            <div class="input-group">
+                                <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                        [(ngModel)]="pagingModel.keyWord" (keyup.enter)="onGetData()">
+                                <button class="btn input-group-text" type="button" (click)="onGetData()">
+                                    <i class="uil uil-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="box-action">
+                            <button (click)="openModalWithSize(addOrEditModal,'xl')" type="button"
+                                    class="btn btn-primary width-md" rippleEffect>
+                                <i data-feather="plus" appFeatherIcon></i>
+                                Thêm mới
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <ngx-datatable class="bootstrap core-bootstrap custom-height" [rows]="pagingModel.result"
+                                       [columnMode]="ColumnMode.flex" [headerHeight]="50" [footerHeight]="0"
+                                       rowHeight="auto"
+                                       [scrollbarH]="true" [selectionType]="SelectionType.checkbox"
+                                       [treeFromRelation]="'parentKey'" [treeToRelation]="'key'"
+                                       (treeAction)="onTreeAction($event)"
+                                       [messages]="{emptyMessage: 'Không có dữ liệu.'}">
+                            <ngx-datatable-column name="Menu" [sortable]="false" [isTreeColumn]="true" [flexGrow]="2">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    {{row.label}}
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column name="Link" [sortable]="false" [flexGrow]="1">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    {{row.link}}
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column name="Chức năng" [sortable]="false" [flexGrow]="2">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    {{row.permissions.join('; ')}}
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column name="Là tiêu đề" [sortable]="false" [flexGrow]="1">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <input type="checkbox" [checked]="row.isTitle" disabled/>
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column name="" [sortable]="false" [flexGrow]="0.5">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                               aria-expanded="false">
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                   (click)="openModalWithSize(addOrEditModal,'xl', row.id)">
+                                                    <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                                </a>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                   (click)="onComfirmDelete(row)">
+                                                    <i class="uil uil-trash me-2"></i>Xóa
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ngx-datatable>
+                        <span>Có {{pagingModel.totalRecords}} bản ghi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+
+<ng-template #addOrEditModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">{{isUpdate ? "Cập nhật" : "Thêm mới"}} chức năng</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+        <form [formGroup]="formData" (ngSubmit)="onAddOrEdit()" class="form-horizontal needs-validation">
+            <div class="row">
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    <div class="mb-1">
+                        <label class="form-label" for="key">Mã <span class="text-danger">(*)</span></label>
+                        <input id="key" formControlName="key" required class="form-control" placeholder="Nhập key"
+                               maxlength="100"
+                               [ngClass]="{ 'is-valid': submitted && f.key.valid , 'is-invalid': submitted && f.key.invalid }"/>
+                        <div *ngIf="submitted && f.key.errors" class="invalid-feedback"
+                             [ngClass]="{ 'd-block': submitted && f.key.errors }">
+                            <div *ngIf="f.key.errors.required || f.key.errors.minlength" class="invalid-feedback">
+                                Dữ liệu không được bỏ trống!
+                            </div>
+                            <div *ngIf="f.key.errors.minlength" class="invalid-feedback">
+                                Tên phải nhập tối thiếu 2 kí tự trở lên!
+                            </div>
+                        </div>
+                        <div *ngIf="submitted && f.key.valid" class="valid-feedback">
+                            Dữ liệu hợp lệ!
+                        </div>
+                        <div *ngIf="submitted && f.key.errors && f.key.errors.maxlength" class="invalid-feedback">
+                            Tối đa 50 ký tự
+                        </div>
+                    </div>
+                    <div class="mb-1">
+                        <label class="form-label" for="Label">Tên <span class="text-danger">(*)</span></label>
+                        <input formControlName="label" type="text" id="Label" name="Label" class="form-control"
+                               placeholder="Tên"
+                               [ngClass]="{ 'is-valid': submitted && f.label.valid , 'is-invalid': submitted && f.label.invalid }">
+                        <div *ngIf="submitted && f.label.errors" class="invalid-feedback"
+                             [ngClass]="{ 'd-block': submitted && f.label.errors }">
+                            <div *ngIf="f.label.errors.required || f.label.errors.minlength" class="invalid-feedback">
+                                Dữ liệu không được bỏ trống!
+                            </div>
+                            <div *ngIf="f.label.errors.minlength" class="invalid-feedback">
+                                Tên phải nhập tối thiếu 2 kí tự trở lên!
+                            </div>
+                        </div>
+                        <div *ngIf="submitted && f.label.valid" class="valid-feedback">
+                            Dữ liệu hợp lệ!
+                        </div>
+                        <div *ngIf="submitted && f.label.errors && f.label.errors.maxlength" class="invalid-feedback">
+                            Tối đa 200 ký tự
+                        </div>
+                    </div>
+                    <div class="mb-1">
+                        <label class="form-label" for="Icon">Icon</label>
+                        <input formControlName="icon" type="text" id="Icon" name="icon" class="form-control"
+                               placeholder="Icon"
+                               [ngClass]="{ 'is-valid': submitted && f.icon.valid , 'is-invalid': submitted && f.icon.invalid }">
+                        <div *ngIf="submitted && f.icon.errors && f.icon.errors.maxlength" class="invalid-feedback">
+                            Tối đa 200 ký tự
+                        </div>
+                    </div>
+                    <div class="mb-1">
+                        <label class="form-label" for="Link">Link</label>
+                        <input formControlName="link" type="text" id="Link" name="icon" class="form-control"
+                               placeholder="Link"
+                               [ngClass]="{ 'is-valid': submitted && f.link.valid , 'is-invalid': submitted && f.link.invalid }">
+                        <div *ngIf="submitted && f.link.errors && f.link.errors.maxlength" class="invalid-feedback">
+                            Tối đa 200 ký tự
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    <div class="mb-1">
+                        <label class="form-label" for="ParentKey">Cấp cha</label>
+                        <select class="form-select mb-2" id="ParentKey" formControlName="parentKey"
+                                placeholder="Chọn cấp cha">
+                            <option value="">=== Chọn cấp cha ===</option>
+                            <option *ngFor="let item of lstParent" value="{{item.key}}">{{item.label}}</option>
+                        </select>
+                    </div>
+                    <div class="mb-1">
+                        <label class="form-label" for="Order">Thứ tự</label>
+                        <input formControlName="order" min="0" type="number" id="Order"
+                               class="form-control" placeholder="Thứ tự">
+                    </div>
+                    <div class="col-md-auto form-check mb-1 ms-2 mt-4">
+                        <input type="checkbox" formControlName="isTitle" class="form-check-input" id="IsTitle">
+                        <label class="form-check-label" for="IsTitle">Là tiêu đề</label>
+                    </div>
+                </div>
+            </div>
+            <div formArrayName="permissions">
+                <div>
+                    <button type="button" class="btn btn-primary rounded-pill" (click)="addPermission();">
+                        <i class="bi-plus"></i>
+                    </button>
+                </div>
+                <div *ngFor="let p of permissions.controls; let i=index">
+                    <div class="row" [formGroupName]="i">
+                        <div class="col-md-4">
+                            <div class="mb-1 row">
+                                <label class="col-lg-4 col-form-label">Chức năng <span
+                                        class="text-danger">(*)</span></label>
+                                <div class="col-lg-8">
+                                    <input type="text" formControlName="name" class="form-control"
+                                           [ngClass]="{ 'is-valid': submitted && !p.get('name')?.errors?.valid, 'is-invalid': submitted && p.get('name')?.invalid }">
+                                    <div *ngIf="submitted && p.get('name')?.valid" class="valid-feedback">
+                                        Dữ liệu hợp lệ!
+                                    </div>
+                                    <div *ngIf="submitted && p.get('name')?.errors?.required" class="invalid-feedback">
+                                        Dữ liệu không được bỏ trống
+                                    </div>
+                                    <div *ngIf="submitted && p.get('name')?.errors?.minlength"
+                                         class="form-text text-danger">Chức năng nhập tổi thiểu 3 chữ số!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-1 row">
+                                <label class="col-lg-4 col-form-label">Đường dẫn <span
+                                        class="text-danger">(*)</span></label>
+                                <div class="col-lg-8">
+                                    <input type="text" formControlName="path" class="form-control"
+                                           [ngClass]="{ 'is-valid': submitted && !p.get('path')?.errors?.valid , 'is-invalid': submitted && p.get('path')?.invalid }">
+                                    <div *ngIf="submitted && p.get('path')?.valid" class="valid-feedback">
+                                        Dữ liệu hợp lệ!
+                                    </div>
+                                    <div *ngIf="submitted && p.get('path')?.errors?.minlength" class="invalid-feedback">
+                                        Chức năng nhập tổi thiểu 3 chữ số!
+                                    </div>
+                                    <div *ngIf="submitted && p.get('path')?.errors?.required" class="invalid-feedback">
+                                        Dữ liệu không được bỏ trống
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mb-1 row">
+                                <label class="col-lg-4 col-form-label">Class</label>
+                                <div class="col-lg-8">
+                                    <input type="text" formControlName="classAction" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-1 m-auto">
+                            <span class="px-1" style="cursor: pointer;">
+                                <a ngbTooltip="Xóa" (click)="removePermission(i);">
+                                    <i class="icon-dual" data-feather="trash" appFeatherIcon></i>
+                                </a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary" rippleEffect>
+                    {{isUpdate ? "Cập nhật" : "Thêm mới"}}
+                </button>
+                <button type="button" class="btn btn-danger" (click)="modal.dismiss('Cross click') ">Đóng</button>
+            </div>
+        </form>
+    </div>
+</ng-template>

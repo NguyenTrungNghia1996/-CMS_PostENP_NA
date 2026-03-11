@@ -1,0 +1,196 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Quản lý thời hạn gói">
+    </app-page-title>
+    <div class="page-manager-account">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="box-search">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                [(ngModel)]="listData.keyWord" (keyup.enter)="onGetList()">
+                            <button class="btn input-group-text" type="button" (click)="onGetList()">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="box-action">
+                        <button (click)="onOpenDialog(modalDialog)" type="button" class="btn btn-primary width-md"
+                            rippleEffect>
+                            <i data-feather="plus" appFeatherIcon></i>Thêm mới
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped mb-0 table-bordered mt-3">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px;" class="text-center">Thứ tự</th>
+                                <th style="width: 20%">Tiêu đề</th>
+                                <th style="width: 120px">Thời gian</th>
+                                <th>Mô tả</th>
+                                <th style="width: 80px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of listData.result; let i =index">
+                                <td class="text-center">{{item.order}}</td>
+                                <td>{{item.name}}</td>
+                                <td>
+                                    {{item.numberOfDate}} 
+                                    {{item.dateType == 'day' ? 'ngày' : (item.dateType == 'month' ? 'tháng' : 'năm')}}
+                                </td>
+                                <td>{{item.description}}</td>
+                                <td class="btn-action-table">
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                                aria-expanded="false">
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                    (click)="onOpenDialog(modalDialog, item.id)">
+                                                    <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                                </a>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                    (click)="onComfirmDelete(item)">
+                                                    <i class="uil uil-trash me-2"></i>Xóa
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                        <div>
+                            {{listData.totalItemCount}} bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded" [collectionSize]="listData.totalItemCount"
+                            [(page)]="listData.pageNumber" [maxSize]="3" [rotate]="true" [pageSize]="listData.pageSize"
+                            (pageChange)="onPageChange($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+
+<ng-template #modalDialog let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">
+            {{(dataModel.id? "Cập nhật thời hạn gói" :
+            "Thêm mới thời hạn gói")}}</h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <form [formGroup]="formData" (ngSubmit)="onSubmit()">
+        <div class="modal-body" id="account-modal">
+            <div class="field-item">
+                <div class="form-group mt-2">
+                    <label for="Name">Tiêu đề <span class="text-danger">(*)</span></label>
+                    <input id="Name" formControlName="name" class="form-control" placeholder="Nhập tiêu đề"
+                        [ngClass]="{ 'is-valid': isSubmit && f.name.valid , 'is-invalid': isSubmit && f.name.invalid }" />
+                    <div *ngIf="isSubmit && f.name.errors" class="invalid-feedback"
+                        [ngClass]="{ 'd-block': isSubmit && f.name.errors }">
+                        <div *ngIf="f.name.errors.required || f.name.errors.minlength">
+                            Tiêu đề không được để trống!
+                        </div>
+                        <div *ngIf="f.name.errors.minlength">
+                            Tiêu đề phải nhập tối thiểu 2 ký tự!
+                        </div>
+                        <div *ngIf="f.name.errors.maxlength">
+                            Tiêu đề chỉ được phép nhập tối đa 200 ký tự!
+                        </div>
+                    </div>
+                    <div *ngIf="isSubmit && f.name.valid" class="valid-feedback">
+                        Dữ liệu hợp lệ!
+                    </div>
+                </div>
+                <div class="form-group mt-2">
+                    <label for="Description">Mô tả</label>
+                    <textarea id="Description"
+                        [ngClass]="{ 'is-valid': isSubmit && f.description.valid && formData.value.description, 'is-invalid': isSubmit && f.description.invalid }"
+                        formControlName="description" class="form-control" placeholder="Nhập mô tả" rows="4"></textarea>
+                    <div *ngIf="isSubmit && f.description.errors" class="invalid-feedback"
+                        [ngClass]="{ 'd-block': isSubmit && f.description.errors }">
+                        <div *ngIf="f.description.errors.maxlength">
+                            Mô tả chỉ được phép nhập tối đa 1054 ký tự !
+                        </div>
+                    </div>
+                    <div *ngIf="isSubmit && f.description.valid && formData.value.description" class="valid-feedback">
+                        Dữ liệu hợp lệ!
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="NumberOfDate">Thời gian</label>
+                            <span class="text-danger"> (*)</span>
+                            <input type="text" id="NumberOfDate" class="form-control" formControlName="numberOfDate"
+                                placeholder="Nhập thời gian"
+                                [ngClass]="{ 'is-valid': isSubmit && f.numberOfDate.valid, 'is-invalid': isSubmit && f.numberOfDate.invalid }">
+                            <div *ngIf="isSubmit && f.numberOfDate.errors" class="invalid-feedback"
+                                [ngClass]="{ 'd-block': isSubmit && f.numberOfDate.errors }">
+                                <div *ngIf="f.numberOfDate.errors.required || f.numberOfDate.errors.minlength">
+                                    Thời gian không được để trống!
+                                </div>
+                                <div *ngIf="f.numberOfDate.errors.maxlength">
+                                    Thời gian chỉ được nhập tối đa 10 số!</div>
+                                <div *ngIf="f.numberOfDate.errors.pattern">
+                                    Thời gian chỉ được nhập số!
+                                </div>
+                            </div>
+                            <div *ngIf="isSubmit && f.numberOfDate.valid" class="valid-feedback">
+                                Dữ liệu hợp lệ!
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Loại thời gian</label>
+                            <span class="text-danger"> (*)</span>
+                            <ng-select formControlName="dateType" [items]="lstDateType" bindLabel="text"
+                                placeholder="Chọn loại thời gian" bindValue="value"></ng-select>
+                            <div *ngIf="isSubmit && f.dateType.errors" class="invalid-feedback"
+                                [ngClass]="{ 'd-block': isSubmit && f.dateType.errors }">
+                                <div *ngIf="f.dateType.errors.required">
+                                    Loại thời gian không được để trống!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group mt-2">
+                    <label for="Order"> Thứ tự</label>
+                    <input type="text" id="Order" formControlName="order" class="form-control" placeholder="Nhập thứ tự"
+                        [ngClass]="{ 'is-valid': isSubmit && f.order.valid && formData.value.order , 'is-invalid': isSubmit && f.order.invalid }" />
+                    <div *ngIf="isSubmit && f.order.errors" class="invalid-feedback"
+                        [ngClass]="{ 'd-block': isSubmit && f.order.errors }">
+                        <div *ngIf="f.order.errors.pattern">
+                            Thứ tự phải là số!
+                        </div>
+                        <div *ngIf="f.order.errors.maxlength">
+                            Thứ tự tối đa 10 số!
+                        </div>
+                        <div *ngIf="f.order.errors.min">
+                            Thứ tự phải lớn hơn 0!
+                        </div>
+                    </div>
+                    <div *ngIf="isSubmit && f.order.valid && formData.value.order" class="valid-feedback">
+                        Dữ liệu hợp lệ!
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-success width-md"><i data-feather="check" appFeatherIcon></i>
+                {{(dataModel.id? "Cập nhật" :
+                "Thêm mới")}}
+            </button>
+            <button type="button" class="btn btn-danger width-md" (click)="modal.close('Close click')"><i
+                    data-feather="x-circle" appFeatherIcon></i>Hủy bỏ
+            </button>
+        </div>
+    </form>
+</ng-template>

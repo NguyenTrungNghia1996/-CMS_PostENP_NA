@@ -1,0 +1,117 @@
+<app-page-title [breadcrumbItems]="pageTitle" title="Quản lý thanh toán"></app-page-title>
+<block-ui>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="body-header">
+                        <div class="box-search">
+                            <div class="input-group">
+                                <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                       [(ngModel)]="pagingModel.keyWord" (keyup.enter)="listRequest()">
+                                <button class="btn input-group-text" type="button" (click)="listRequest()">
+                                    <i class="uil uil-search"></i>
+                                </button>
+                            </div>
+                            <div class="cus-calendar">
+                                <input placeholder="Chọn ngày" readonly type="text" class="form-control"
+                                       [(ngModel)]="date"/>
+                                <div *ngIf="date.length > 0" class="btn-calendar-clear" type="button"
+                                     (click)="onGetAll()">
+                                    <i class="uil uil-times"></i>
+                                </div>
+                                <div class="btn-calendar" (click)="DateRange.click()">
+                                    <i class="uil uil-calendar-alt"></i>
+                                </div>
+                                <input #DateRange class="form-control cus-date-range" type="text" daterangepicker
+                                       [options]="options" (selected)="selectedDate($event)"/>
+                            </div>
+                            <div class="input-group">
+                                <ng-select placeholder="Chọn trạng thái" [(ngModel)]="pagingModel.paymentStatus"
+                                           (change)="listRequest()">
+                                    <ng-option [value]="0">Chờ xác nhận</ng-option>
+                                    <ng-option [value]="2">Đã thanh toán</ng-option>
+                                </ng-select>
+                            </div>
+                            <div class="form-group row mb-2">
+                                <div class="d-flex">
+                                    <div class="form-check mt-auto">
+                                        <input type="checkbox" class="form-check-input" id="customCheck2" 
+                                        [(ngModel)]="isSpam" (change)="listRequest()">
+                                    </div>
+                                    <label class="col-form-label" style="padding-bottom: 0px;" for="customCheck2">
+                                        Spam
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="box-action">
+                            <button (click)="onGetExportFile()" type="button" class="btn btn-primary width-md" rippleEffect>
+                                <i data-feather="download-cloud" appFeatherIcon></i>Export file
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="advancd-table" class="table table-bordered table-striped mt-3">
+                            <thead>
+                            <tr>
+                                <th style="width: 80px;" class="text-center">STT</th>
+                                <th>Người thanh toán</th>
+                                <th>Nội dung</th>
+                                <th>Số tiền</th>
+                                <th>Ngày thanh toán</th>
+                                <th>Ngày duyệt</th>
+                                <th>Trạng thái</th>
+                                <th></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr *ngFor="let item of pagingModel.result; let i = index">
+                                <td class="text-center">{{i + pagingModel.firstItemOnPage}}</td>
+                                <td>{{item.fullName}}</td>
+                                <td>{{item.merchTxnRef}}</td>
+                                <td>{{item.price | number}}</td>
+                                <td>{{item.dateCreate | date:'dd/MM/yyyy HH:mm'}}</td>
+                                <td>{{item.dateConfirm | date:'dd/MM/yyyy HH:mm'}}</td>
+                                <td>
+                                    <span class="badge bg-warning" *ngIf="item.paymentStatus === 0">Chờ xác nhận</span>
+                                    <span class="badge bg-info" *ngIf="item.paymentStatus === 1">Chưa thanh toán</span>
+                                    <span class="badge bg-success" *ngIf="item.paymentStatus === 2">Đã thanh toán</span>
+                                    <span class="badge bg-danger" *ngIf="item.paymentStatus === 3">Hết hạn</span>
+                                </td>
+                                <td class="text-center">
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                               aria-expanded="false">
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div *ngIf="item.paymentStatus === 0" class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                   (click)="confirmPayment(item)">
+                                                    <i class="uil uil-check me-2"></i>Duyệt thanh toán
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                        <div
+                                class="d-flex flex-wrap justify-content-center align-items-center justify-content-md-between">
+                            <div>
+                                {{pagingModel.totalRecords}} bản ghi
+                            </div>
+                            <ngb-pagination class="pagination-rounded custom-pagination"
+                                            [collectionSize]="pagingModel.totalRecords" [(page)]="pagingModel.page"
+                                            [maxSize]="3" (pageChange)="paginate($event)"
+                                            [rotate]="true" [pageSize]="pagingModel.pageSize">
+                            </ngb-pagination>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>

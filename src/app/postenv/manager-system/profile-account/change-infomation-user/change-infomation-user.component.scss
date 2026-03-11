@@ -1,0 +1,24 @@
+app-change-infomation-user {
+    .invalid-feedback {
+        display: block;
+    }
+    
+    .valid-feedback {
+        display: block;
+    }
+    
+    .hidden {
+        display: none !important;
+    }
+
+    .input-button {
+        position: absolute;
+        right: 20px;
+        top: 8px;
+    }
+
+    .input-button img {
+        width: 23px;
+    }
+}
+

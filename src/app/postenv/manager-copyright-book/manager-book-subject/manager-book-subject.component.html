@@ -1,0 +1,227 @@
+<block-ui>
+    <div class="page-subject">
+        <app-page-title [breadcrumbItems]="pageTitle" title="Quản lý thể loại"></app-page-title>
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="box-search">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Nhập tên thể loại"
+                                [(ngModel)]="pagingModel.keyWord" (keyup.enter)="onGetListSubject()">
+                            <button id="search-icon-btn" class="btn input-group-text" type="button"
+                                (click)="onGetListSubject()">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="box-action">
+                        <button (click)="onGetFormAddOrEditSubject(SubjectModal, 0)" type="button"
+                            class="btn btn-primary width-md" rippleEffect>
+                            <i data-feather="plus" appFeatherIcon></i>
+                            Thêm mới
+                        </button>
+                    </div>
+                </div>
+                <div class="table-data mt-4">
+                    <ngx-datatable class="bootstrap core-bootstrap custom-height" [rows]="pagingModel.result"
+                        [columnMode]="ColumnMode.flex" [headerHeight]="50" [footerHeight]="0" rowHeight="auto"
+                        [scrollbarH]="true" [selectionType]="SelectionType.checkbox" [treeFromRelation]="'parentId'"
+                        [treeToRelation]="'id'" (treeAction)="onTreeAction($event)"
+                        [messages]="{emptyMessage: 'Không có dữ liệu.'}">
+                        <ngx-datatable-column name="Tên thể loại" [sortable]="false" [isTreeColumn]="true"
+                            [flexGrow]="2">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                {{row.name}} 
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="Menu top" [sortable]="false" [flexGrow]="0.5">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                <span *ngIf="row.isTop">
+                                    <input type="checkbox" disabled checked>
+                                </span>
+                                <span *ngIf="!row.isTop">
+                                    <input type="checkbox" disabled>
+                                </span>
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="Hiện trang chủ" [sortable]="false" [flexGrow]="0.5">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                <span *ngIf="row.isHome">
+                                    <input type="checkbox" disabled checked>
+                                </span>
+                                <span *ngIf="!row.isHome">
+                                    <input type="checkbox" disabled>
+                                </span>
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="" [sortable]="false" [flexGrow]="0.5">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                <ng-container>
+                                    <div class="align-self-center" ngbDropdown>
+                                        <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                            aria-expanded="false">
+                                            <i class="uil uil-ellipsis-v"></i>
+                                        </a>
+                                        <div class="dropdown-menu-end" ngbDropdownMenu>
+                                            <a href="javascript:void(0);" ngbDropdownItem
+                                                (click)="onGetFormAddOrEditSubject(SubjectModal, row.id)">
+                                                <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                            </a>
+                                            <a href="javascript:void(0);" ngbDropdownItem
+                                                (click)="onDeleteSubject(row)">
+                                                <i class="uil uil-trash me-2"></i>Xóa
+                                            </a>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </ng-template>
+                        </ngx-datatable-column>
+                    </ngx-datatable>
+                    <div class="d-flex flex-wrap justify-content-center align-items-center justify-content-md-between">
+                        <div>
+                            {{pagingModel.totalRecords}} bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded custom-pagination"
+                            [collectionSize]="pagingModel.totalRecords" [(page)]="pagingModel.page" [maxSize]="3"
+                            [rotate]="true" [pageSize]="pagingModel.pageSize" (pageChange)="onPageChange($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+<ng-template #SubjectModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">
+            {{(f_value.id ? "Cập nhật" : "Thêm mới")}} thể loại</h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <form [formGroup]="formData" (ngSubmit)="onSubmitAddOrEditSubject()" id="frmBookSubject">
+        <div class="modal-body">
+            <div>
+                <div class="book-img">
+                    <div class="book-img-content">
+                        <img class="content-img"
+                            [src]="f_value.fileData ? f_value.fileData.base64 : (this.baseUrl + f_value.banner)"
+                            (error)="errorHandler($event)" />
+                    </div>
+                    <span>Ảnh banner (tỷ lệ 12/3)</span>
+                </div>
+                <div class="book-img-select">
+                    <input (change)="onSelect($event)" accept="image/png, image/gif, image/jpeg" id="uploadImage" #file
+                        type="file" />
+                    <ngx-photo-editor [imageChanedEvent]="imageChangedEvent" (imageCropped)="imageCropped($event)"
+                        [aspectRatio]="9/2" [viewMode]="0" [cropBoxResizable]="false" [darkTheme]="false"
+                        [modalTitle]="''" [imageSmoothingQuality]="'high'">
+                    </ngx-photo-editor>
+                    <div style="text-align: center;">
+                        <button (click)="file.click()" class="btn btn-warning" type="button">
+                            <i data-feather="image" class="mr-25"></i>
+                            <span style="margin-left: 5px; padding-bottom: 5px;" class="align-middle">
+                                Chọn ảnh
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group mb-2">
+                <label for="LinkBanner">Link ảnh banner</label>
+                <input formControlName="linkBanner" id="LinkBanner" placeholder="Nhập link banner"
+                    class="form-control" maxlength="200">
+            </div>
+            <div class="form-group mb-2">
+                <label for="nameEvent">Tên thể loại <span class="text-danger">(*)</span></label>
+                <input
+                    [ngClass]="{ 'is-valid': isValidate && f.name.valid , 'is-invalid': isValidate && f.name.invalid }"
+                    formControlName="name" id="nameEvent" placeholder="Nhập tên thể loại" class="form-control"
+                    maxlength="200">
+                <div *ngIf="isValidate && f.name.errors" class="invalid-feedback"
+                    [ngClass]="{ 'd-block': isValidate && f.name.errors }">
+                    <div *ngIf="f.name.errors.required" class="error-notification">
+                        Tên thể loại không được để trống!
+                    </div>
+                    <div *ngIf="f.name.errors.minlength" class="error-notification">
+                        Tên thể loại phải nhập tối thiểu 2 ký tự!
+                    </div>
+                    <div *ngIf="f.name.errors.maxlength" class="error-notification">
+                        Tên thể loại chỉ được nhập tối đa 255 ký tự!
+                    </div>
+                </div>
+            </div>
+            <div class="form-group mb-2">
+                <label for="parentId">Cấp cha</label>
+                <ng-select formControlName="parentId" placeholder="Chọn cấp cha" id="parentId"
+                    [items]="lstCategoryItems" bindLabel="name" bindValue="id"></ng-select>
+            </div>
+            <div class="form-group mb-2">
+                <label for="type">
+                    Phân loại <span class="text-danger">(*)</span>
+                </label>
+                <ng-select formControlName="type" placeholder="Chọn phân loại" id="type" [items]="lstTypes"
+                    bindLabel="text" bindValue="value"
+                    [ngClass]="{ 'is-valid': isValidate && f.type.valid , 'is-invalid': isValidate && f.type.invalid }">
+                </ng-select>
+                <div *ngIf="isValidate && f.type.errors" class="invalid-feedback"
+                    [ngClass]="{ 'd-block': isValidate && f.type.errors }">
+                    <div *ngIf="f.type.errors.required" class="error-notification">
+                        Phân loại không được để trống!
+                    </div>
+                </div>
+            </div>
+            <div class="form-group mb-2" *ngIf="f_value.type == 9">
+                <label for="link">Link</label>
+                <input formControlName="link" id="link" placeholder="Link..." class="form-control" maxlength="200">
+            </div>
+            <div class="form-group mb-2">
+                <div class="d-flex">
+                    <div class="form-check mt-auto">
+                        <input type="checkbox" class="form-check-input" id="chkIsTop" formControlName="isTop">
+                    </div>
+                    <label class="col-form-label" style="padding-bottom: 0px;" for="chkIsTop">
+                        Menu top
+                    </label>
+                    <div class="form-check mt-auto" style="margin-left: 10px;">
+                        <input type="checkbox" class="form-check-input" id="chkIsHome" formControlName="isHome">
+                    </div>
+                    <label class="col-form-label" style="padding-bottom: 0px;" for="chkIsHome">
+                        Hiển thị trang chủ
+                    </label>
+                </div>
+            </div>
+            <div class="form-group mb-2">
+                <label for="order">Thứ tự</label>
+                <input [ngClass]="{'is-invalid': isValidate && f.order.invalid }" formControlName="order" type="text"
+                    id="order" placeholder="Nhập thứ tự" class="form-control">
+                <div *ngIf="isValidate && f.order.errors" class="invalid-feedback"
+                    [ngClass]="{ 'd-block': isValidate && f.order.errors }">
+                    <div *ngIf="f.order.errors.pattern">
+                        Dữ liệu không đúng kiểu số!
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="descriptionEvent"> Nội dung </label>
+                <textarea formControlName="description" id="descriptionEvent" placeholder="Nhập nội dung"
+                    class="form-control custom-heigth">
+                </textarea>
+                <div *ngIf="isValidate && f.description.errors" class="invalid-feedback"
+                    [ngClass]="{ 'd-block': isValidate && f.description.errors }">
+                    <div *ngIf="f.description.errors.maxlength" class="error-notification">
+                        Nôi dung chỉ được phép nhập 1054 ký tự!
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-success width-md">
+                <i data-feather="check" appFeatherIcon></i>
+                {{(f_value.id ? "Cập nhật" : "Thêm mới")}}
+            </button>
+            <button type="button" class="btn btn-danger width-md" (click)="modal.close('Close click')">
+                <i data-feather="x-circle" appFeatherIcon></i>
+                Hủy bỏ
+            </button>
+        </div>
+    </form>
+</ng-template>

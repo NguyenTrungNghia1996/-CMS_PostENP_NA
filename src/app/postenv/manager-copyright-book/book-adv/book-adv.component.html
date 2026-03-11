@@ -1,0 +1,206 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Quản lý quảng cáo"></app-page-title>
+    <div class="page-editor-office">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="box-search">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                [(ngModel)]="pageModel.keyWord" (keyup.enter)="onGetList()" />
+                            <button class="btn input-group-text" type="button" (click)="onGetList()">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="box-action">
+                        <button type="button" class="btn btn-primary width-md" (click)="onOpenDialog(FormModal)">
+                            <i data-feather="plus" class="icon-dual" appFeatherIcon></i>
+                            Thêm mới
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped mb-0 table-bordered mt-3">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px;" class="text-center">STT</th>
+                                <th>Ảnh</th>
+                                <th>Tiêu đề</th>
+                                <th>Vị trí</th>
+                                <th>Link</th>
+                                <th>Mô tả</th>
+                                <th style="width: 80px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of pageModel.result; let i = index">
+                                <td class="text-center">{{i + pageModel.firstItemOnPage}}</td>
+                                <td class="image-table">
+                                    <img width="50" *ngIf="item.image" [src]="baseUrl + item.image"
+                                        (error)="errorHandler($event)" />
+                                </td>
+                                <td>{{item.title}}</td>
+                                <td>{{item.position == 1 ? 'Slider trang chủ' : 'Ảnh quảng cáo trên sách nổi bật'}}</td>
+                                <td>{{item.link}}</td>
+                                <td>{{item.description}}</td>
+                                <td class="btn-action-table">
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                                aria-expanded="false">
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a href="javascript:void(0);" (click)="onOpenDialog(FormModal, item.id);"
+                                                    ngbDropdownItem>
+                                                    <i class="uil uil-edit-alt me-2"></i>
+                                                    Cập nhật
+                                                </a>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                    (click)="onDelete(item)">
+                                                    <i class="uil uil-trash me-2"></i>
+                                                    Xóa
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                        <div>
+                            {{pageModel.totalItemCount}} bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded custom-pagination"
+                            [collectionSize]="pageModel.totalItemCount" [(page)]="pageModel.pageNumber" [maxSize]="3"
+                            [rotate]="true" [pageSize]="pageModel.pageSize" (pageChange)="onPageChange($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+
+<ng-template #FormModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">
+            {{(f_value.id ? "Cập nhật" : "Thêm mới")}} quảng cáo
+        </h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+        <form [formGroup]="formData" id="FrmBookAdv" (ngSubmit)="onAddOrEdit()"
+            class="form-horizontal needs-validation">
+            <div class="book-adv">
+                <div class="form-group">
+                    <label>Ảnh <span class="text-danger">(*)</span></label>
+                    <div>
+                        <img class="book-adv-image" [src]="this.imageSrc ?? (baseUrl + f_value.image)"
+                            (error)="errorHandler($event)" />
+                    </div>
+                </div>
+                <div>
+                    <div *ngIf="submited && !f_value.image && !f_value.dataImage" class="invalid-feedback"
+                        [ngClass]="'d-block'">
+                        <div class="error-notification">
+                            Dữ liệu không được để trống!
+                        </div>
+                    </div>
+                </div>
+                <div class="box-action-upload">
+                    <input (change)="onSelect($event)" accept="image/png, image/gif, image/jpeg" id="uploadImage" #file
+                        type="file" />
+                    <button (click)="file.click()" class="btn btn-warning" type="button">
+                        <i data-feather="image" class="mr-25"></i>
+                        <span>Chọn ảnh</span>
+                    </button>
+                </div>
+                <div class="mb-2 row">
+                    <label for="title" class="col-lg-2 col-form-label">
+                        Tiêu đề
+                        <span class="text-danger">(*)</span>
+                    </label>
+                    <div class="col-lg-10">
+                        <input
+                            [ngClass]="{ 'is-valid': submited && f.title.valid , 'is-invalid': submited && f.title.invalid }"
+                            formControlName="title" type="text" id="title" placeholder="Nhập tiêu đề" class="form-control"
+                            maxlength="200">
+                        <div *ngIf="submited && f.title.errors" class="invalid-feedback"
+                            [ngClass]="{ 'd-block': submited && f.title.errors }">
+                            <div *ngIf="f.title.errors.required" class="error-notification">
+                                Dữ liệu không được để trống!
+                            </div>
+                            <div *ngIf="f.title.errors.maxlength" class="error-notification">
+                                Nhập tối đa 200 ký tự!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-2 row">
+                    <label class="col-lg-2 col-form-label" for="position">
+                        Vị trí <span class="text-danger">(*)</span>
+                    </label>
+                    <div class="col-lg-10">
+                        <select
+                            [ngClass]="{ 'is-valid': submited && f.position.valid , 'is-invalid': submited && f.position.invalid }"
+                            formControlName="position" class="form-select" id="position">
+                            <option *ngFor="let position of positions" [value]="position.value">{{position.name}}
+                            </option>
+                        </select>
+                        <div *ngIf="submited && f.position.errors" class="invalid-feedback"
+                            [ngClass]="{ 'd-block': submited && f.position.errors }">
+                            <div *ngIf="f.position.errors.required" class="error-notification">
+                                Dữ liệu không được để trống!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-2 row">
+                    <label for="link" class="col-lg-2 col-form-label">
+                        Link
+                        <span class="text-danger">(*)</span>
+                    </label>
+                    <div class="col-lg-10">
+                        <input
+                            [ngClass]="{ 'is-valid': submited && f.link.valid , 'is-invalid': submited && f.link.invalid }"
+                            formControlName="link" type="text" id="link" placeholder="Nhâjp link" class="form-control">
+                        <div *ngIf="submited && f.link.errors" class="invalid-feedback"
+                            [ngClass]="{ 'd-block': submited && f.link.errors }">
+                            <div *ngIf="f.link.errors.required" class="error-notification">
+                                Dữ liệu không được để trống!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-2 row">
+                    <label for="description" class="col-lg-2 col-form-label">Mô tả</label>
+                    <div class="col-lg-10">
+                        <textarea [ngClass]="{ 'is-invalid': submited && f.description.invalid }"
+                            formControlName="description" rows="3" id="description" class="form-control"
+                            maxlength="1000"></textarea>
+                        <div *ngIf="submited && f.description.errors" class="invalid-feedback"
+                            [ngClass]="{ 'd-block': submited && f.description.errors }">
+                            <div *ngIf="f.description.errors.maxLength" class="error-notification">
+                                Dữ liệu tối đa 1000 ký tự!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-success width-md" rippleEffect>
+                    <i data-feather='check' appFeatherIcon></i>
+                    {{(f_value.id ? "Cập nhật" : "Thêm mới")}}
+                </button>
+                <button type="button" class="btn btn-danger width-md" (click)="modal.dismiss('Cross click')">
+                    <i data-feather='x-circle' appFeatherIcon></i>
+                    Hủy bỏ
+                </button>
+            </div>
+        </form>
+    </div>
+</ng-template>

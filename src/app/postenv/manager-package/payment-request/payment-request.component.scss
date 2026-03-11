@@ -1,0 +1,43 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+app-payment-request {
+  .cus-calendar {
+    position: relative;
+    width: 250px;
+
+    .btn-calendar {
+      position: absolute;
+      top: 6px;
+      right: 10px;
+      border: none;
+      background: none;
+    }
+
+    .btn-calendar-clear {
+      position: absolute;
+      top: 6px;
+      right: 30px;
+      border: none;
+      background: none;
+    }
+
+    .cus-date-range {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    button:focus {
+      outline: none;
+    }
+  }
+
+  .btn-calendar :hover {
+    cursor: pointer;
+  }
+
+  .btn-calendar-clear :hover {
+    cursor: pointer;
+  }
+}

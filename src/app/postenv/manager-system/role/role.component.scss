@@ -1,0 +1,25 @@
+app-role {
+    .invalid-feedback {
+        display: block;
+    }
+    .valid-feedback {
+        display: block;
+    }
+    .search-page-role {
+        .search-input {
+            .input-condition {
+                max-width: 500px;
+            }
+        }
+        .action-search {
+            margin-left: 20px;
+        }
+    }
+    table {
+        width: 100%;
+    }
+    table thead {
+        background: #eee;
+    }
+    
+}

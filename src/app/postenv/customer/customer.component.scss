@@ -1,0 +1,70 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+app-customer {
+
+  table {
+    width: 100%;
+  }
+
+  table thead {
+    background: #eee;
+  }
+
+  .point-cursor {
+    cursor: pointer;
+  }
+
+  .imgae-table {
+    width: 80px;
+
+    img {
+      max-width: 100%;
+    }
+  }
+
+  .model-body {
+    padding: 15px;
+  }
+}
+
+#payment-modal {
+  .cus-calendar {
+    position: relative;
+    width: 50%;
+
+    .btn-calendar {
+      position: absolute;
+      top: 6px;
+      right: 10px;
+      border: none;
+      background: none;
+    }
+
+    .btn-calendar-clear {
+      position: absolute;
+      top: 6px;
+      right: 30px;
+      border: none;
+      background: none;
+    }
+
+    .cus-date-range {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    button:focus {
+      outline: none;
+    }
+  }
+
+  .btn-calendar :hover {
+    cursor: pointer;
+  }
+
+  .btn-calendar-clear :hover {
+    cursor: pointer;
+  }
+}

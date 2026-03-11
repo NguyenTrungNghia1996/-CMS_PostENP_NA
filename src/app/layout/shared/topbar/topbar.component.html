@@ -1,0 +1,155 @@
+<!-- Topbar Start -->
+<div class="navbar-custom">
+    <div class="container-fluid">
+        <ul class="list-unstyled topnav-menu float-end mb-0">
+            <li class="notification-list topbar-dropdown" ngbDropdown>
+                <div class="image-translate m-auto d-flex">
+                    <ng-container *ngFor="let item of listFlagLanguage">
+                        <div (click)="onClickTranslate(item.value)" [ngClass]="flagValue === item.value ? 'flag-active' : ''"
+                            class="flag-viet-nam">
+                            <img width="20" height="20" src="{{item.image}}" />
+                            {{item.flag}}
+                        </div>
+                    </ng-container>
+                </div>
+            </li>
+            <li class="notification-list topbar-dropdown" ngbDropdown>
+                <a class="nav-link position-relative" href="javascript:void(0)" role="button" ngbDropdownToggle>
+                    <i data-feather="bell" appFeatherIcon></i>
+                    <span class="badge bg-danger rounded-circle noti-icon-badge">{{totalNew}}</span>
+                </a>
+                <div class="dropdown-menu-end dropdown-lg" ngbDropdownMenu>
+                    <div class="noti-title" ngbDropdownItem>
+                        <h5 class="m-0">
+                            <span class="float-end">
+                                <a href="" class="text-dark"><small>Clear All</small></a>
+                            </span>Thông báo
+                        </h5>
+                    </div>
+                    <ngx-simplebar class="noti-scroll">
+                        <a [routerLink]="item.redirectTo" class="notify-item border-bottom"
+                            [class.active]="item.isActive" *ngFor="let item of listNew" ngbDropdownItem>
+                            <div class="notify-icon" *ngIf="item.avatar">
+                                <img [src]="item.avatar"  class="img-fluid rounded-circle" alt="" (error)="onErrorHandle($event)">
+                            </div>
+                            <div class="notify-icon bg-{{item.bgColor}}" *ngIf="item.icon">
+                                <i [class]="item.icon"></i>
+                            </div>
+                            <p class="notify-details">{{item.title}}</p>
+                            <p class="text-muted mb-0 user-msg">
+                                <small>{{item.body}}</small>
+                            </p>
+                        </a>
+                    </ngx-simplebar>
+                    <a href="javascript:void(0);" ngbDropdownItem
+                        class="text-center text-primary notify-item notify-all">
+                        Toàn bộ <i class="fe-arrow-right"></i>
+                    </a>
+
+                </div>
+            </li>
+
+            <li class="notification-list topbar-dropdown" ngbDropdown>
+                <a class="nav-link dropdown-toggle nav-user me-0" href="javascript:void(0)" role="button"
+                    ngbDropdownToggle>
+                    <!-- <img src="assets/images/users/avatar-1.jpg" alt="user-image" class="rounded-circle"> -->
+                    <img [src]="imageString" alt="user-image" class="rounded-circle"
+                        (error)="handleMissingImage($event)">
+                    <span class="pro-user-name ms-1">
+                        {{loggedInUser.fullName}} <i class="uil uil-angle-down"></i>
+                        <!-- Nik Patel <i class="uil uil-angle-down"></i> -->
+                    </span>
+                </a>
+                <div ngbDropdownMenu aria-labelledby="profileMenuDropdown" class="dropdown-menu-end profile-dropdown">
+                    <!-- item -->
+                    <!-- <div ngbDropdownItem class="dropdown-header noti-title">
+                        <h6 class="text-overflow m-0">Chào mừng</h6>
+                    </div> -->
+                    <!-- item -->
+                    <ng-container *ngFor="let option of profileOptions;let i=index">
+                        <div class="dropdown-divider" *ngIf="i===profileOptions.length-1"></div>
+                        <a class="notify-item" ngbDropdownItem>
+                            <i [attr.data-feather]="option.icon" appFeatherIcon class="icon-dual icon-xs me-1"></i>
+                            <span style="cursor: pointer;" [routerLink]="[option.redirectTo]">{{option.label}}</span>
+                        </a>
+                    </ng-container>
+
+                </div>
+            </li>
+
+
+        </ul>
+
+        <!-- LOGO -->
+        <div class="logo-box">
+            <a [routerLink]="'../dashboard/ecommerce'" class="logo logo-dark">
+                <span class="logo-sm">
+                    <img src="assets/images/logo-sm.png" alt="" height="24">
+                    <!-- <span class="logo-lg-text-light">Postenp</span> -->
+                </span>
+                <span class="logo-lg">
+                    <img src="assets/images/logo.png" alt="" height="46">
+                    <!-- <span class="logo-lg-text-light">S</span> -->
+                </span>
+            </a>
+
+            <a [routerLink]="'../dashboard/ecommerce'" class="logo logo-light">
+                <span class="logo-sm">
+                    <img src="assets/images/logo-sm.png" alt="" height="24">
+                </span>
+                <span class="logo-lg">
+                    <img src="assets/images/logo-light.png" alt="" height="24">
+                </span>
+            </a>
+        </div>
+
+        <ul class="list-unstyled topnav-menu topnav-menu-left m-0">
+
+            <li>
+                <button class="button-menu-mobile  d-none d-lg-block" (click)="changeSidebarWidth()"
+                    *ngIf="layoutType!=='horizontal'">
+                    <i data-feather="menu" appFeatherIcon></i>
+                </button>
+            </li>
+
+            <li>
+                <button class="button-menu-mobile open-left d-block d-lg-none " *ngIf="layoutType!=='horizontal'"
+                    (click)="toggleMobileMenu($event)">
+                    <i data-feather="menu" appFeatherIcon></i>
+                </button>
+            </li>
+
+            <li>
+                <a class="navbar-toggle nav-link" [ngClass]="{'open': topnavCollapsed}"
+                    (click)="toggleMobileMenu($event)" *ngIf="layoutType==='horizontal'">
+                    <div class="lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </a>
+                <!-- End mobile menu toggle-->
+            </li>
+
+            <!--<li class="d-none d-xl-block" ngbDropdown>
+                <a class="nav-link dropdown-toggle" href="javascript:void(0)" role="button" ngbDropdownToggle>
+                    Create New
+                    <i class="uil uil-angle-down"></i>
+                </a>
+                <div ngbDropdownMenu>
+                    &lt;!&ndash; item&ndash;&gt;
+                    <ng-container *ngFor="let option of createMenuOptions;let i=index">
+                        <div class="dropdown-divider" *ngIf="i===createMenuOptions.length-1"></div>
+                        <a href="javascript:void(0);" ngbDropdownItem>
+                            <i class="{{option.icon}} me-1"></i>
+                            <span>{{option.label}}</span>
+                        </a>
+                    </ng-container>
+                </div>
+            </li>-->
+
+        </ul>
+        <div class="clearfix"></div>
+    </div>
+</div>
+<!-- end Topbar -->

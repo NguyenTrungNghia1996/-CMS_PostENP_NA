@@ -1,0 +1,195 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle"
+        title="{{idJounarlist? 'Cập nhật profile nhà báo' :'Thêm mới profile nhà báo'}}"></app-page-title>
+    <div class="card">
+        <div class="card-body">
+            <form [formGroup]="formData" (ngSubmit)="onAddOrEdit()">
+                <div class="image-journalist">
+                    <div class="box-icon-user">
+                        <div class="text-center">
+                            <label>Ảnh nhà báo</label>
+                            <span class="text-danger"></span>
+                        </div>
+                        <a target="_blank" [href]="currentImage">
+                            <img [src]="currentImage" (error)="errorHandler($event)" alt="" title="" />
+                        </a>
+                    </div>
+                    <div class="mb-2">
+                        <input (change)="onSelect($event)" accept="image/png, image/gif, image/jpeg" id="uploadImage"
+                            #file type="file" style="display: none;" />
+                        <ngx-photo-editor [imageChanedEvent]="imageChangedEvent" (imageCropped)="imageCropped($event)"
+                            [aspectRatio]="5/6" [viewMode]="0" [cropBoxResizable]="false" [darkTheme]="false"
+                            [resizeToWidth]="200" [modalTitle]="''" [imageSmoothingQuality]="'high'">
+                        </ngx-photo-editor>
+                        <div class="mt-3" style="text-align: center;">
+                            <span class="input-group-btn">
+                                <button (click)="file.click()" class="btn btn-primary btn-upImage" type="button">
+                                    <i appFeatherIcon data-feather="image" class="mr-25"></i>
+                                    <span style="margin-left: 5px; padding-bottom: 5px;" class="align-middle">
+                                        Chọn ảnh
+                                    </span>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-info mt-4">
+                    <div class="row">
+                        <div class="col-md-6 col-xs-12">
+                            <div class="row margin-custom">
+                                <div class="col-xs-12 col-md-4">
+                                    <label class="col-form-label" for="fullnameId">Tên nhà báo <span
+                                            class="text-danger">(*)</span></label>
+                                </div>
+                                <div class="col-md-8 col-xs-12">
+                                    <input formControlName="fullName"
+                                        [ngClass]="{ 'is-valid': isValidate && f.fullName.valid , 'is-invalid': isValidate && f.fullName.invalid }"
+                                        id="fullnameId" placeholder="Nhập tên nhà báo" class="form-control" />
+                                    <div *ngIf="isValidate && f.fullName.errors" class="invalid-feedback"
+                                        [ngClass]="{ 'd-block': isValidate && f.fullName.errors }">
+                                        <div *ngIf="f.fullName.errors.required || f.fullName.errors.minlength"
+                                            class="form-text text-danger">
+                                            Tên nhà báo không được để trống!
+                                        </div>
+                                        <div *ngIf="f.fullName.errors.maxlength" class="form-text text-danger">
+                                            Tên nhà báo nhập tối đa 250 ký tự!
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row margin-custom">
+                                <div class="col-md-4 col-xs-12">
+                                    <label for="dateBirth" class="col-form-label">Ngày tháng năm sinh</label>
+                                </div>
+                                <div class="col-md-8 col-xs-12">
+                                    <input readonly formControlName="birthDay" id="birthDay-account"
+                                        [maxDate]="ojbDateMax" [minDate]="minDate"
+                                        placeholder="Chọn ngày tháng năm sinh" type="text" class="form-control"
+                                        name="datepicker1" ngbDatepicker #datepicker1="ngbDatepicker"
+                                        [footerTemplate]="footerTemplate" (click)="datepicker1.toggle()"
+                                        [autoClose]="'inside'">
+                                    <a class="input-button" title="Chọn ngày" (click)="datepicker1.toggle()">
+                                        <img src="/assets/images/calendarIcon.png" />
+                                    </a>
+                                </div>
+                                <ng-template #footerTemplate>
+                                    <hr class="my-0">
+                                    <div class="ngb-footer-button d-flex justify-content-end">
+                                        <button class="btn btn-primary btn-sm me-1" (click)="datepicker1.close()">Chấp
+                                            nhận
+                                        </button>
+                                        <button class="btn btn-danger btn-sm " (click)="datepicker1.close()">Hủy bỏ
+                                        </button>
+                                    </div>
+                                </ng-template>
+                            </div>
+                            <div class="row margin-custom">
+                                <div class="col-xs-12 col-md-4">
+                                    <label class="col-form-label" for="phoneId">Số điện thoại</label>
+                                </div>
+                                <div class="col-md-8 col-xs-12">
+                                    <input formControlName="phone"
+                                        [ngClass]="{ 'is-valid': isValidate && f.phone.valid && formData.value.phone , 'is-invalid': isValidate && f.phone.invalid }"
+                                        id="phoneId" placeholder="Nhập số điện thoại" class="form-control" />
+                                    <div *ngIf="isValidate && f.phone.errors" class="invalid-feedback"
+                                        [ngClass]="{ 'd-block': isValidate && f.phone.errors }">
+                                        <div *ngIf="f.phone.errors.maxlength" class="form-text text-danger">
+                                            Chỉ được nhập tối đa 200 ký tự!
+                                        </div>
+                                        <div *ngIf="f.phone.errors.pattern" class="form-text text-danger">
+                                            Số điện thoại chỉ cho phép nhập số !
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row margin-custom">
+                                <div class="col-xs-12 col-md-4">
+                                    <label class="col-form-label" for="emailId">Email</label>
+                                </div>
+                                <div class="col-md-8 col-xs-12">
+                                    <input formControlName="email"
+                                        [ngClass]="{ 'is-valid': isValidate && f.email.valid && formData.value.email , 'is-invalid': isValidate && f.email.invalid }"
+                                        id="emailId" placeholder="Nhập email" class="form-control" />
+                                    <div *ngIf="isValidate && f.email.errors" class="invalid-feedback"
+                                        [ngClass]="{ 'd-block': isValidate && f.email.errors }">
+                                        <div *ngIf="f.email.errors.pattern" class="form-text text-danger">
+                                            Email không đúng định dạng!
+                                        </div>
+                                        <div *ngIf="f.email.errors.maxlength" class="form-text text-danger">
+                                            Email chỉ được nhập tối đa 250 ký tự!
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row margin-custom">
+                                <div class="col-xs-12 col-md-4">
+                                    <label class="col-form-label" for="addressId">Địa chỉ</label>
+                                </div>
+                                <div class="col-md-8 col-xs-12">
+                                    <input (change)="onRemoveSpace()"
+                                        [ngClass]="{ 'is-valid': isValidate && f.address.valid && formData.value.address , 'is-invalid': isValidate && f.address.invalid && !formData.value.address }"
+                                        formControlName="address" id="addressId" placeholder="Nhập Địa chỉ"
+                                        class="form-control" />
+                                    <div *ngIf="isValidate && f.address.errors" class="invalid-feedback"
+                                        [ngClass]="{ 'd-block': isValidate && f.address.errors }">
+                                        <div *ngIf="f.address.errors.maxlength" class="form-text text-danger">
+                                            Địa chỉ chỉ cho phép nhập tối đa 250 ký tự!
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="row margin-custom">
+                                <div class="col-xs-12 col-md-4">
+                                    <label class="col-form-label" for="order">Số thứ tự</label>
+                                </div>
+                                <div class="col-md-8 col-xs-12">
+                                    <input
+                                        [ngClass]="{ 'is-valid': isValidate && f.order.valid && formData.value.order, 'is-invalid': isValidate && f.order.invalid }"
+                                        type="number" min="0" formControlName="order" class="form-control"
+                                        placeholder="Nhập số thứ tự" />
+                                    <div *ngIf="isValidate && f.order.errors" class="invalid-feedback"
+                                        [ngClass]="{ 'd-block': isValidate && f.order.errors }">
+                                        <div *ngIf="f.order.errors.min">
+                                            Số thử tự phải là số dương!
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-xs-12">
+                            <div class=" row margin-custom">
+                                <div class="col-md-2 col-xs-12 col-sm-12">
+                                    <label for="desId" class="col-form-label">Mô tả</label>
+                                </div>
+                                <div class="col-md-10 col-xs-12 col-sm-12">
+                                    <div>
+                                        <quill-editor placeholder="Nhập mô tả" id="description"
+                                            formControlName="description" [styles]="{height:'250px'}"
+                                            [modules]="quillConfig">
+                                        </quill-editor>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-xs-12 col-sm-12">
+                        <div class="action-page">
+                            <button type="submit" class="btn btn-success width-md">
+                                <i data-feather="check" appFeatherIcon></i>
+                                {{idJounarlist? 'Cập nhật' : 'Thêm mới'}}
+                            </button>
+                            <button routerLink="/news-newsroom-journalists/journalist-profile" type="button"
+                                class="btn btn-danger width-md">
+                                <i data-feather="x-circle" appFeatherIcon></i>
+                                Hủy bỏ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</block-ui>

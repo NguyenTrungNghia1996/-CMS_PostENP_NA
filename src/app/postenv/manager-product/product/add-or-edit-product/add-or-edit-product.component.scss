@@ -1,0 +1,84 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+app-add-or-edit-product {
+  .book-img-content {
+    img {
+      max-width: 100%;
+    }
+  }
+
+  .book-img-select > input {
+    display: none;
+  }
+
+  .btn-upImage {
+    margin-top: 20px;
+    border-radius: 6px;
+    background-color: #ffa900;
+    border-color: #ffa900;
+    color: #fff;
+  }
+
+  .action-page {
+    button {
+      margin-left: 10px !important;
+
+      svg {
+        color: #fff !important;
+      }
+    }
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .preview-images {
+    border: 1px solid #ccc;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+
+    &::after {
+      content: "";
+      clear: both;
+      display: table;
+    }
+
+    & > div {
+      width: 150px;
+      margin: 5px;
+      padding: 10px;
+      position: relative;
+      cursor: pointer;
+      border-radius: 5px;
+      background: #efefef;
+
+      img {
+        width: 100%;
+      }
+
+      button {
+        position: absolute;
+        top: 0;
+        right: 0;
+        border: none;
+        padding: 0;
+        display: none;
+        font-size: 18px;
+        background: #fff;
+        border-radius: 5px;
+
+        i {
+          color: red;
+        }
+      }
+
+      &:hover, &.active {
+        button {
+          display: block;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,189 @@
+<app-page-title [breadcrumbItems]="pageTitle" title="Quản lý khách hàng mua sách"></app-page-title>
+<block-ui>
+    <div class="card">
+        <div class="card-body">
+            <div class="body-header">
+                <div class="box-search">
+                    <div class="input-group">
+                        <input type="search" class="form-control" placeholder="Nhập tên khách hàng"
+                            [(ngModel)]="pagingModel.keyWord" (keyup.enter)="getListBookCustomer()">
+                        <button id="search-icon-btn" class="btn input-group-text" type="button"
+                            (click)="getListBookCustomer()">
+                            <i class="uil uil-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-striped mb-0 table-bordered mt-3">
+                    <thead>
+                        <tr>
+                            <th style="width: 60px" class="text-center">
+                                STT 
+                            </th>
+                            <th style="width: 30%"> Email </th>
+                            <th style="width: 30%"> Họ và tên </th>
+                            <th> Số điện thoại </th>
+                            <th style="width: 60px"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let customer of pagingModel.result; let i =index">
+                            <td class="text-center">{{i + pagingModel.firstItemOnPage}}</td>
+                            <td>
+                                <a 
+                                    href="javascript:void(0);"
+                                    (click)="onViewDetailCustomer(customerDetail,customer.id)"
+                                >
+                                    {{customer.email}}
+                                </a>
+                            </td>
+                            <td>{{customer.fullName}}</td>
+                            <td>{{customer.phone}}</td>
+                            <td class="btn-action-table">
+                                <ng-container>
+                                    <div class="align-self-center" ngbDropdown>
+                                        <a ngbDropdownToggle 
+                                            class="arrow-none text-muted" 
+                                            href="javascript:void(0)"
+                                            aria-expanded="false"
+                                        >
+                                            <i class="uil uil-ellipsis-v"></i>
+                                        </a>
+                                        <div class="dropdown-menu-end" ngbDropdownMenu>
+                                            <a 
+                                                href="javascript:void(0);" ngbDropdownItem
+                                                (click)="openDetailPayment(paymentModal, customer.id)"
+                                            >
+                                                <i class="uil uil-align-left me-2"></i>
+                                                Thông tin mua hàng
+                                            </a>
+                                            <a href="javascript:void(0);" ngbDropdownItem
+                                                (click)="onOpenModalRsPassword(customerRsPasswordModal, customer)"
+                                            >
+                                                <i class="uil uil-user-check me-2"></i>
+                                                Đặt lại mật khẩu
+                                            </a>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                    <div>
+                        {{pagingModel.totalItemCount}} bản ghi
+                    </div>
+                    <ngb-pagination class="pagination-rounded" [collectionSize]="pagingModel.totalItemCount"
+                        [(page)]="pagingModel.pageNumber" [maxSize]="3" [rotate]="true"
+                        [pageSize]="pagingModel.pageSize" (pageChange)="onPageChange($event)">
+                    </ngb-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+
+<ng-template #paymentModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Thông tin mua hàng</h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')">
+        </button>
+    </div>
+    <div class="modal-body" id="payment-modal">
+        <div class="row">
+            <div class="col-lg-6 col-md-12">
+                <div class="cus-calendar mb-2">
+                    <input placeholder="Chọn ngày" readonly type="text" class="form-control" [(ngModel)]="date"/>
+                    <div *ngIf="date.length > 0" class="btn-calendar-clear" type="button" (click)="onGetAllBook()">
+                        <i class="uil uil-times"></i>
+                    </div>
+                    <div class="btn-calendar" (click)="DateRange.click()">
+                        <i class="uil uil-calendar-alt"></i>
+                    </div>
+                    <input #DateRange class="form-control cus-date-range" type="text" daterangepicker
+                           [options]="options" (selected)="selectedDateBook($event)"/>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12">
+                <div class="box-search">
+                    <div class="input-group">
+                        <input type="search" class="form-control" placeholder="Nhập tên khách hàng"
+                            [(ngModel)]="bookByUserModel.keyWord" (keyup.enter)="onGetPaymentBookInfo(idCustomer)">
+                        <button id="search-icon-btn" class="input-group-text" type="button"
+                            (click)="getListBookCustomer()">
+                            <i class="uil uil-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th class="text-center">STT</th>
+                        <th>Mã đơn hàng</th>
+                        <th>Ngày mua</th>
+                        <th>Thông tin người nhận</th>
+                        <th>Số tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of bookByUserModel.result; let i = index">
+                        <td class="text-center">{{i+bookByUserModel.firstItemOnPage}}</td>
+                        <td>{{item.code}}</td>
+                        <td>{{item.dateCreate | date : 'dd/MM/yyyy HH:mm'}}</td>
+                        <td>
+                            <p>Họ tên: {{item.fullName}}</p>
+                            <p>Điện thoại: {{item.phone}}</p>
+                            <p>Email: {{item.email}}</p>
+                            <p>Địa chỉ: {{item.addressDetail}}</p>
+                        </td>
+                        <td>{{item.total | number}} đ</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div
+                    class="d-flex flex-wrap justify-content-center align-items-center justify-content-md-between">
+                <div>
+                    {{bookByUserModel.totalItemCount}} bản ghi
+                </div>
+                <ngb-pagination class="pagination-rounded custom-pagination"
+                                [collectionSize]="bookByUserModel.totalItemCount"
+                                [(page)]="bookByUserModel.pageNumber"
+                                [maxSize]="3" [rotate]="true" [pageSize]="bookByUserModel.pageSize"
+                                (pageChange)="onPageChangePaymentPackage($event)">
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #customerRsPasswordModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">Đặt lại mật khẩu {{currentModel.fullName }}</h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')">
+        </button>
+    </div>
+    <app-reset-password-book-customer [idCustomer]="currentModel.id" (onGetListDataCustomer)="getListBookCustomer()">
+    </app-reset-password-book-customer>
+</ng-template>
+
+<ng-template #customerDetail let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Thông tin khách hàng</h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')">
+        </button>
+    </div>
+    <div class="modal-body" id="customer-detail">
+        <app-view-detail-book-customer [idCustomer]="idCustomer"></app-view-detail-book-customer>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-danger width-md" (click)="modal.close('Close click')">
+            <i data-feather="x-circle" appFeatherIcon></i> 
+            Đóng
+        </button>
+    </div>
+</ng-template>

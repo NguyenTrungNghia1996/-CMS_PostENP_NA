@@ -1,0 +1,56 @@
+app-journalist-profile {
+    $width-action: 200px;
+
+    .input-group {
+        input,
+        button {
+            border: 1px solid #ced4da !important;
+            background-color: #fff !important;
+        }
+
+        button > i {
+            color: #4b4b5a !important;
+        }
+    }
+
+    .table thead {
+        background: #eee;
+    }
+
+    .search-input {
+        display: flex;
+
+        .input-group {
+            max-width: 400px;
+        }
+    }
+
+    .body-header-custom {
+        .box-search {
+            display: flex;
+            width: calc(#{100%} - #{$width-action});
+
+            input {
+                max-width: 200px;
+                margin-right: 10px;
+            }
+        }
+
+        .box-action {
+            width: $width-action;
+            text-align: right;
+        }
+    }
+
+    img.img-response {
+        width: 100%;
+    }
+
+    .birthday-table {
+        width: 150px;
+    }
+
+    .fullname-table {
+        width: 150px;
+    }
+}

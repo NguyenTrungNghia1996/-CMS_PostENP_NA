@@ -1,0 +1,41 @@
+/* You can add global styles to this file, and also import other style files */
+$width-action: 130px;
+.body-header {
+    display: flex;
+    justify-content: space-between;
+    .box-search {
+        display: flex;
+        .input-group, .cus-calendar {
+            max-width: 250px;
+            width: 100%;
+            margin-right: 10px;
+            flex-wrap: nowrap;
+            input{
+                width: 100%;
+            }
+            button {
+                border: 1px solid #ced4da;
+                i {
+                    color: #666;
+                }
+            }
+        }
+        ng-select {
+            width: 250px;
+            margin-right: 10px;
+        }
+        .radio-filter {
+            span {
+                margin-right: 10px;
+            }
+        }
+    }
+
+    .box-action {
+        width: $width-action;
+        text-align: right;
+        button, a {
+            padding: 6px 10px;
+        }
+    }
+}

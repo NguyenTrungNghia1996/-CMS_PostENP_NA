@@ -1,0 +1,118 @@
+<form [formGroup]="formDataUser" (ngSubmit)="onSubmitEditUsers()">
+    <div class="info-user m-auto">
+        <div class="row mb-3">
+            <label for="fullNameId" class="col-md-3 col-form-label">
+                Họ và tên <span class="text-danger">(*)</span>
+            </label>
+            <div class="col-md-5">
+                <input id="fullNameId"
+                    [ngClass]="{ 'is-valid': isValidate && f.fullName.valid , 'is-invalid': isValidate && f.fullName.invalid }"
+                    formControlName="fullName" class="form-control" placeholder="Nhập họ và tên" />
+                <div *ngIf="isValidate && f.fullName.errors" class="invalid-feedback"
+                    [ngClass]="{ 'd-block': isValidate && f.fullName.errors }">
+                    <div *ngIf="f.fullName.errors.required || f.fullName.errors.minlength"
+                        class="form-text text-danger">
+                        Họ và tên không được để trống!
+                    </div>
+                    <div *ngIf="f.fullName.errors.minlength" class="form-text text-danger">
+                        Họ và tên nhập tối thiểu 2 ký tự!
+                    </div>
+                    <div *ngIf="f.fullName.errors.maxlength" class="form-text text-danger">
+                        Họ và tên nhập tối đa 200 ký tự
+                    </div>
+                </div>
+                <div *ngIf="isValidate && f.fullName.valid" class="valid-feedback">
+                    Dữ liệu hợp lệ!
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="dateCreatedId" class="col-md-3 col-form-label">Ngày tháng năm sinh <span class="text-danger">(*)</span>
+            </label>
+            <div class="col-md-5">
+                <input id="dateCreatedId" [maxDate]="ojbDateMax" [minDate]="minDate"
+                    [ngClass]="{ 'is-valid': isValidate && f.birthDay.valid , 'is-invalid': isValidate && f.birthDay.invalid }"
+                    placeholder="Chọn ngày" formControlName="birthDay" type="text" class="form-control" [maxDate]="maxDate"
+                    name="datepicker1" ngbDatepicker #datepicker1="ngbDatepicker" [footerTemplate]="footerTemplate"
+                    (click)="datepicker1.toggle()" [autoClose]="'inside'">
+                <a class="input-button" title="Chọn ngày" data-toggle>
+                    <img src="/assets/images/calendarIcon.png" />
+                </a>
+                <ng-template #footerTemplate>
+                    <hr class="my-0">
+                    <div class="ngb-footer-button d-flex justify-content-end">
+                        <button class="btn btn-primary btn-sm me-1" (click)="datepicker1.close()">Chấp nhận
+                        </button>
+                        <button class="btn btn-danger btn-sm " (click)="datepicker1.close()">Hủy bỏ</button>
+                    </div>
+                </ng-template>
+                <div *ngIf="isValidate && f.birthDay.errors" class="invalid-feedback">
+                    <div *ngIf="f.birthDay.errors.required" class="form-text text-danger">
+                        Ngày tháng năm sinh không được để trống!
+                    </div>
+                </div>
+                <div *ngIf="isValidate && f.birthDay.valid" class="valid-feedback">
+                    Dữ liệu hợp lệ!
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="phoneNumberId" class="col-md-3 col-form-label"> Số điện thoại <span class="text-danger">(*)</span></label>
+            <div class="col-md-5">
+                <input id="phoneNumberId"
+                    [ngClass]="{ 'is-valid': isValidate && f.phone.valid , 'is-invalid': isValidate && f.phone.invalid }"
+                    formControlName="phone" class="form-control" placeholder="Nhập số điện thoại" />
+                <div *ngIf="isValidate && f.phone.errors" class="invalid-feedback"
+                    [ngClass]="{ 'd-block': isValidate && f.phone.errors }">
+                    <div *ngIf="f.phone.errors.required" class="form-text text-danger">
+                        Số điện thoại không được để trống!
+                    </div>
+                    <div *ngIf="f.phone.errors.pattern" class="form-text text-danger">
+                        Số điện thoại không đúng định dạng!
+                    </div>
+                    <div *ngIf="f.phone.errors.maxlength" class="form-text text-danger">
+                        Số điện thoại tối đa 10 số!
+                    </div>
+                    <div *ngIf="f.phone.errors.minlength" class="form-text text-danger">
+                        Số điện thoại tối thiểu 10 số!
+                    </div>
+                </div>
+                <div *ngIf="isValidate && f.phone.valid" class="valid-feedback">
+                    Dữ liệu hợp lệ
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="emailId" class="col-md-3 col-form-label"> Email <span class="text-danger">(*)</span></label>
+            <div class="col-md-5">
+                <input id="emailId"
+                    [ngClass]="{ 'is-valid': isValidate && f.email.valid , 'is-invalid': isValidate && f.email.invalid }"
+                    formControlName="email" class="form-control" placeholder="Nhập email" />
+                <div *ngIf="isValidate && f.email.errors" class="invalid-feedback"
+                    [ngClass]="{ 'd-block': isValidate && f.email.errors }">
+                    <div *ngIf="f.email.errors.required || f.email.errors.minlength" class="form-text text-danger">
+                        Email không được để trống!
+                    </div>
+                    <div *ngIf="f.email.errors.pattern" class="form-text text-danger">
+                        Email không đúng định dạng!
+                    </div>
+                    <div *ngIf="f.email.errors.maxlength">
+                        Email chỉ được phép nhập tối đa 200 ký tự! </div>
+                </div>
+                <div *ngIf="isValidate && f.email.valid" class="valid-feedback">
+                    Dữ liệu hợp lệ!
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="acction-page mt-3 float-end">
+        <button type="submit" class="btn btn-success custom-margin ">
+            <span data-feather="check" appFeatherIcon></span>
+            Thay đổi thông tin
+        </button>
+        <button type="button" (click)="onReset()" class="btn btn-danger">
+            <span data-feather="x-circle" appFeatherIcon></span>
+            Hủy bỏ
+        </button>
+    </div>
+</form>

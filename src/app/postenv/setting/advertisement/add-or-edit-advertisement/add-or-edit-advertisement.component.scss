@@ -1,0 +1,44 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+ngx-dropzone {
+    padding: 5px !important;
+    height: auto !important;
+    min-height: 250px !important;
+
+    ngx-dropzone-preview {
+        height: 400px !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+}
+
+.cus-preview {
+    top: 8px;
+    left: 50%;
+    transform: translate(-50%, 0%);
+    position: absolute;
+    z-index: 10;
+    max-width: 60%;
+    max-height: 80%;
+    border-radius: 6px;
+}
+
+.custom-hieght-textarea {
+    height: 100px;
+}
+
+.acction-page {
+    button {
+        margin: 10px;
+    }
+}
+
+.valid-feedback {
+    display: block !important;
+}
+
+@media only screen and (min-width: 1366px) {
+    .col-form-label { 
+        white-space: nowrap !important;
+    }
+}

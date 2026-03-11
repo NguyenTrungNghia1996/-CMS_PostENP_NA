@@ -1,0 +1,90 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Chủ đề"></app-page-title>
+    <div class="card">
+        <div class="card-body">
+            <div class="body-header-custom">
+                <div class="row">
+                    <div class="col-md-8 col-xs-12">
+                        <div class="form-search row">
+                            <div class="col-md-6">
+                                <div class="search-button">
+                                    <div class="input-group">
+                                        <input (keyup.enter)="onGetListCategory(null)"
+                                               [(ngModel)]="listCategory.keyWord"
+                                               type="search" class="form-control" placeholder="Tìm kiếm...">
+                                        <button (click)="onGetListCategory(null)" class="btn input-group-text"
+                                                type="button"><i class="uil uil-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-xs-12">
+                        <div class="box-action float-end">
+                            <button (click)="onGetFormAddOrEdit( modelCategory , -1)" type="button"
+                                    class="btn btn-primary width-md">
+                                <i data-feather="plus" class="icon-dual" appFeatherIcon></i>
+                                Thêm mới
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-2">
+                <ngx-datatable class="bootstrap core-bootstrap custom-height" [rows]="listCategory.result"
+                               [columnMode]="ColumnMode.flex" [headerHeight]="50" [footerHeight]="0"
+                               rowHeight="auto"
+                               [scrollbarH]="true" [selectionType]="SelectionType.checkbox"
+                               [treeFromRelation]="'parentId'" [treeToRelation]="'id'"
+                               (treeAction)="onTreeAction($event)"
+                               [messages]="{emptyMessage: 'Không có dữ liệu.'}">
+                    <ngx-datatable-column name="Tên chủ đề" [sortable]="false" [isTreeColumn]="true" [flexGrow]="2">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{row.name}}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Mô tả" [sortable]="false" [flexGrow]="1">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{row.description}}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="" [sortable]="false" [flexGrow]="0.5">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            <ng-container>
+                                <div class="align-self-center" ngbDropdown>
+                                    <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                       aria-expanded="false">
+                                        <i class="uil uil-ellipsis-v"></i>
+                                    </a>
+                                    <div class="dropdown-menu-end" ngbDropdownMenu>
+                                        <a (click)="onGetFormAddOrEdit(modelCategory,row.id)"
+                                           href="javascript:void(0);" ngbDropdownItem>
+                                            <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                        </a>
+                                        <a (click)="onDeleteCategory(row)" href="javascript:void(0);"
+                                           ngbDropdownItem>
+                                            <i class="uil uil-trash me-2"></i>Xóa
+                                        </a>
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+                <span>Có  {{listCategory.totalItemCount}} bản ghi</span>
+            </div>
+        </div>
+    </div>
+</block-ui>
+
+
+<ng-template #modelCategory let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" idF="modalLabel">{{(isUpdate ? 'Cập nhật chủ đề' :
+            'Thêm mới chủ đề')}}</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <app-add-or-edit-category (onGetListCategory)="onGetListCategory($event)" [idCategory]="idCategory"
+                              [isUpdate]="isUpdate"></app-add-or-edit-category>
+</ng-template>

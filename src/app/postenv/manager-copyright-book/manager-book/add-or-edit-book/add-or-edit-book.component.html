@@ -1,0 +1,276 @@
+<block-ui>
+    <div class="create-book">
+        <app-page-title [breadcrumbItems]="pageTitle" title="{{(bookId ? 'Cập nhật sách' : 'Thêm mới sách')}}">
+        </app-page-title>
+        <div class="card">
+            <div class="card-body">
+                <form [formGroup]="formData" (ngSubmit)="onAddOrEdit()" class="form-horizontal needs-validation">
+                    <div class="row">
+                        <div class="col-md-3 col-sm-12">
+                            <div style="max-width: 200px; margin: auto;">
+                                <div class="book-img">
+                                    <div class="book-img-content">
+                                        <img class="content-img"
+                                            [src]="formData.value.fileData ? formData.value.fileData.base64 : (baseUrl + formData.value.image)"
+                                            (error)="errorHandler($event)" alt="" title="" />
+                                    </div>
+                                </div>
+                                <div class="book-img-select">
+                                    <input (change)="onSelect($event)" accept="image/png, image/gif, image/jpeg"
+                                        id="uploadImage" #file type="file" />
+                                    <ngx-photo-editor [imageChanedEvent]="imageChangedEvent"
+                                        (imageCropped)="imageCropped($event)" [aspectRatio]="10/14" [viewMode]="0"
+                                        [cropBoxResizable]="false" [darkTheme]="false" [modalTitle]="' '"
+                                        [imageSmoothingQuality]="'high'">
+                                    </ngx-photo-editor>
+                                    <div style="text-align: center;">
+                                        <span class="input-group-btn">
+                                            <button (click)="file.click()" class="btn btn-default btn-upImage"
+                                                type="button">
+                                                <i data-feather="image" class="mr-25"></i>
+                                                <span style="margin-left: 5px; padding-bottom: 5px;"
+                                                    class="align-middle">
+                                                    Chọn ảnh
+                                                </span>
+                                            </button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-9 col-sm-12">
+                            <div class="row">
+                                <div class="col-lg-6 col-md-12">
+                                    <div class="form-group row mb-2">
+                                        <label for="bookName" class="col-lg-4 col-form-label">
+                                            Tên sách <span class="text-danger">(*)</span>
+                                        </label>
+                                        <div class="col-lg-8">
+                                            <input formControlName="name" id="bookName" class="form-control"
+                                                placeholder="Nhập tên sách" maxlength="255"
+                                                [ngClass]="{ 'is-valid': submitted && f.name.valid , 'is-invalid': submitted && f.name.invalid }" />
+                                            <div *ngIf="submitted && f.name.errors" class="invalid-feedback"
+                                                [ngClass]="{ 'd-block': submitted && f.name.errors }">
+                                                <div *ngIf="f.name.errors.required || f.name.errors.minlength"
+                                                    class="error-notification">
+                                                    Tên sách không được để trống!
+                                                </div>
+                                                <div *ngIf="f.name.errors.maxlength" class="error-notification">
+                                                    Tên sách chỉ được phép nhập tối đa 200 ký tự!
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-2">
+                                        <label for="bookCode" class="col-lg-4 col-form-label">
+                                            Mã sách <span class="text-danger">(*)</span>
+                                        </label>
+                                        <div class="col-lg-8">
+                                            <input formControlName="bookCode" id="bookCode" class="form-control"
+                                                placeholder="Nhập mã sách" maxlength="100"
+                                                [ngClass]="{ 'is-valid': submitted && f.bookCode.valid , 'is-invalid': submitted && f.bookCode.invalid }" />
+                                            <div *ngIf="submitted && f.bookCode.errors" class="invalid-feedback"
+                                                [ngClass]="{ 'd-block': submitted && f.bookCode.errors }">
+                                                <div *ngIf="f.bookCode.errors.required || f.bookCode.errors.minlength"
+                                                    class="error-notification">
+                                                    Mã sách không được để trống!
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-2">
+                                        <label for="price" class="col-lg-4 col-form-label">
+                                            Giá gốc <span class="text-danger">(*)</span>
+                                        </label>
+                                        <div class="col-lg-8">
+                                            <input id="price" currencyMask
+                                                [ngClass]="{ 'is-valid': submitted && f.price.valid , 'is-invalid': submitted && f.price.invalid }"
+                                                [options]="{ prefix: '', precision: 0, align: 'left' }"
+                                                formControlName="price" class="form-control"/>
+                                            <div *ngIf="submitted && f.price.errors" class="invalid-feedback"
+                                                [ngClass]="{ 'd-block': submitted && f.price.errors }">
+                                                <div *ngIf="f.price.errors.required || f.price.errors.minlength"
+                                                    class="error-notification">
+                                                    Giá gốc không được để trống!
+                                                </div>
+                                                <div *ngIf="f.price.errors.min" class="error-notification">
+                                                    Giá gốc phải lớn hơn 0!
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-2">
+                                        <label for="promotionPrice" class="col-lg-4 col-form-label">
+                                            Giá khuyến mãi
+                                        </label>
+                                        <div class="col-lg-8">
+                                            <input id="promotionPrice" class="form-control" currencyMask
+                                                [options]="{ prefix: '', precision: 0, align: 'left' }"
+                                                formControlName="promotionPrice"
+                                                [ngClass]="{ 'is-invalid': submitted && f.promotionPrice.errors}" />
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group row mb-2">
+                                        <label for="bookNumberPage" class="col-md-4 col-form-label">
+                                            Số trang
+                                        </label>
+                                        <div class="col-md-8">
+                                            <input formControlName="bookNumberPage" id="bookNumberPage" class="form-control"
+                                                placeholder="Nhập số trang" maxlength="10" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group mb-2">
+                                        <div class="d-flex">
+                                            <div class="form-check mt-auto">
+                                                <input type="checkbox" class="form-check-input" id="chkHot"
+                                                    formControlName="isHot">
+                                            </div>
+                                            <label class="col-form-label" style="padding-bottom: 0px; margin-right: 12px;" for="chkHot">
+                                                Sách nổi bật
+                                            </label>
+                                            <div class="form-check mt-auto" style="margin-left: 10px;">
+                                                <input type="checkbox" class="form-check-input" id="chkIsNew"
+                                                    formControlName="isNew">
+                                            </div>
+                                            <label class="col-form-label" style="padding-bottom: 0px;" for="chkIsNew">
+                                                Sách mới
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-12">
+                                    <div class="form-group row mb-2" *ngIf="loggedInUser.isAdmin">
+                                        <label for="author" class="col-md-4 col-form-label">
+                                            Tác giả
+                                            <span class="text-danger">(*)</span>
+                                        </label>
+                                        <div class="col-md-8">
+                                            <ng-select id="author" formControlName="authorIds"
+                                                placeholder="Chọn tác giả" bindLabel="text" bindValue="value"
+                                                [multiple]="true" [items]="listAuthor">
+                                            </ng-select>
+                                            <div *ngIf="submitted && f.authorIds.errors" class="invalid-feedback"
+                                                [ngClass]="{ 'd-block': submitted && f.authorIds.errors }">
+                                                <div *ngIf="f.authorIds.errors.required" class="error-notification">
+                                                    Tác giả không được để trống!
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-2">
+                                        <label for="subject" class="col-md-4 col-form-label">
+                                            Thể loại
+                                        </label>
+                                        <div class="col-md-8">
+                                            <ng-select id="subject" formControlName="categoryIds"
+                                                placeholder="Chọn thể loại" bindLabel="text" bindValue="value"
+                                                [items]="listSubject" [multiple]="true">
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-2">
+                                        <label for="publisher" class="col-md-4 col-form-label">
+                                            Nhà xuất bản
+                                            <span class="text-danger">(*)</span>
+                                        </label>
+                                        <div class="col-md-8">
+                                            <ng-select formControlName="publisherId" placeholder="Chọn nhà xuất bản"
+                                                bindLabel="text" bindValue="value" [items]="listPublisher">
+                                            </ng-select>
+                                            <div *ngIf="submitted && f.publisherId.errors" class="invalid-feedback"
+                                                [ngClass]="{ 'd-block': submitted && f.publisherId.errors }">
+                                                <div *ngIf="f.publisherId.errors.required" class="error-notification">
+                                                    Nhà xuất bản không được để trống!
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-2">
+                                        <label for="yearPublish" class="col-md-4 col-form-label">
+                                            Năm xuất bản
+                                        </label>
+                                        <div class="col-md-8">
+                                            <input formControlName="yearPublish" id="yearPublish" class="form-control"
+                                                placeholder="Nhập năm xuất bản" maxlength="4" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-2">
+                                        <label for="order" class="col-lg-4 col-form-label">
+                                            Thứ tự
+                                        </label>
+                                        <div class="col-lg-8">
+                                            <input id="order" class="form-control" currencyMask
+                                                [options]="{ prefix: '', precision: 0, align: 'left' }"
+                                                formControlName="order" 
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-2">
+                                        <label for="amount" class="col-lg-4 col-form-label">
+                                            Số lượng
+                                            <span class="text-danger">(*)</span>
+                                        </label>
+                                        <div class="col-lg-8">
+                                            <input id="amount" class="form-control" currencyMask
+                                                [options]="{ prefix: '', precision: 0, align: 'left' }"
+                                                formControlName="amount" />
+                                        </div>
+                                        <div *ngIf="submitted && f.amount.errors" class="invalid-feedback"
+                                                [ngClass]="{ 'd-block': submitted && f.amount.errors }">
+                                                <div *ngIf="f.amount.errors.required" class="error-notification">
+                                                    Số lượng không được để trống!
+                                                </div>
+                                            </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row my-2">
+                                <label for="description" class="col-lg-2 col-form-label">
+                                    Mô tả
+                                </label>
+                                <div class="col-lg-10">
+                                    <textarea id="description" formControlName="description"
+                                        class="form-control custom-height" placeholder="Nhập mô tả..." rows="6">
+                                    </textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="col-form-label">
+                            Ảnh slider sách
+                        </label>
+                        <input class="hidden" #multiplefile type="file" (change)="onFileChange($event)"
+                            accept="image/png, image/gif, image/jpeg" multiple>
+                        <div class="preview-images">
+                            <div *ngFor="let url of formData.value.multipleImage; let i = index">
+                                <img [src]="baseUrl + url">
+                                <button type="button" (click)="onRemoveImg(i, 1)"><i class="uil uil-trash"></i></button>
+                            </div>
+                            <div *ngFor="let url of images; let i = index">
+                                <img [src]="url">
+                                <button type="button" (click)="onRemoveImg(i, 2)"><i class="uil uil-trash"></i></button>
+                            </div>
+                            <div class="active">
+                                <div (click)="multiplefile.click()">
+                                    <img src="/assets/images/default/add-image.png">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="action-page d-flex flex-row-reverse">
+                        <button type="button" (click)="onBack()" class="btn btn-danger width-md">
+                            <i data-feather="x-circle" appFeatherIcon></i>
+                            Hủy bỏ
+                        </button>
+                        <button type="submit" class="btn btn-success width-md">
+                            <i data-feather="check" appFeatherIcon></i>
+                            {{bookId ? 'Cập nhật' : 'Thêm mới'}}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</block-ui>

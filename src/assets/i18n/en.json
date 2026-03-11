@@ -1,0 +1,1109 @@
+{
+    "language": "Viet Nam",
+    "login": {
+        "title": "Nhập tên người dùng và mật khẩu của bạn để đăng nhập vào hệ thống.",
+        "button": "Đăng nhập",
+        "formData": {
+            "username": "Tài khoản",
+            "password": "Mật khẩu",
+            "rememberMe": "Ghi nhớ mật khẩu",
+            "forgetPassword": "Quên mật khẩu?",
+            "notAccount": "Bạn chưa có tài khoản?",
+            "registerNow": "Đăng ký ngay",
+            "validate": {
+                "usernameRequired": "Tên tài khoản không được để trống!",
+                "passwordRequired": "Mật khẩu không được để trống!"
+            }
+        }
+    },
+    "topbar": {
+        "dataDropdown": {
+            "infoPer": "Thông tin cá nhân",
+            "logOut": "Đăng xuất"
+        }
+    },
+    "home": {
+        "title": "Trang chủ",
+        "numberUsesRegisterService": "Số lượng người dùng đăng ký sử dụng dịch vụ",
+        "numberPackageApprovalStatus": "Số lượng trạng thái phê duyệt gói",
+        "numberUserUsingPackages": "Số lượng người dùng đang sử dụng ở các gói",
+        "headerHome": [
+            "SL báo bảo quyền",
+            "SL tin bài",
+            "SL gói",
+            "SL tài khoản đang sử dụng dịch vụ"
+        ],
+        "chart2": {
+            "label": "registered users"
+        },
+        "chart1": {
+            "statusLabel": [
+                "Đã duyệt",
+                "Đang chờ duyệt",
+                "Từ chối"
+            ]
+        },
+        "table": {
+            "package": "Gói",
+            "label": [
+                "Gói 3 ngày",
+                "Gói 7 ngày",
+                "Gói 15 ngày",
+                "Gói 1 tháng",
+                "Gói 3 tháng",
+                "Gói 6 tháng",
+                "Gói 9 tháng",
+                "Gói 12 tháng"
+            ]
+        }
+    },
+    "accountManagement": {
+        "title": "Quản lý tài khoản",
+        "search": "Tìm kiếm...",
+        "record": "bản ghi",
+        "addOrEdit": {
+            "titleAdd": "Thêm mới tài khoản",
+            "titleUpdate": "Cập nhật tài khoản",
+            "titleReset": "Đặt lại mật khẩu",
+            "fullName": "Họ và tên",
+            "userName": "Tên đăng nhập",
+            "phone": "Số điện thoại",
+            "editorOffice": "Tòa soạn",
+            "birthDay": "Ngày tháng năm sinh",
+            "password": "Mật khẩu",
+            "cfPassword": "Xác nhận mật khẩu",
+            "role": "Vai trò"
+        },
+        "table": {
+            "userName": "Tên đăng nhập",
+            "numericalOrder": "No",
+            "fullName": "Họ và tên",
+            "role": "Vai trò",
+            "editorOffice": "Tòa soạn",
+            "status": "Trạng thái"
+        },
+        "placeHolder": {
+            "fullName": "Nhập họ và tên",
+            "username": "Nhập tên đăng nhập",
+            "email": "Nhập email",
+            "phone": "Nhập số điện thoại",
+            "editorOffice": "Chọn tòa soạn",
+            "birthDay": "Chọn ngày tháng năm sinh",
+            "password": "Nhập mật khẩu",
+            "cfPassword": "Xác nhận mật khẩu",
+            "role": "Chọn vai trò"
+        },
+        "validate": {
+            "usernameRequired": "Tên đăng nhập không được để trống!",
+            "usernamePattern": "Tên đăng nhập chỉ chứa các kí tự cho phép gồm: chữ in hoa, chữ in thường, chữ số (a-z, A-Z, 0-9), dấu gạch dưới và không có dấu cách!",
+            "usernameMaxlength": "Tối đa 200 ký tự!",
+            "usernameMinlength": "Tối thiểu 2 ký tự!",
+            "fullNameRequried": "Họ và tên không được để trống!",
+            "fullNameMaxlength": "Họ và tên chỉ được phép nhập tối đa 200 ký tự!",
+            "fullNameMinlength": "Họ và tên phải nhập tối thiểu 2 kí tự!",
+            "emailRequried": "Email không được để trống!",
+            "emailPattern": "Email phải là một địa chỉ hợp lệ!",
+            "emailMaxlength": "Tối đa 200 ký tự!",
+            "phoneRequried": "Số điện thoại không được để trống!",
+            "phonePattern": "Số điện thoại của bạn không đúng định dạng!",
+            "editorOfficeRequried": "Tòa soạn không được để trống!",
+            "birthDayRequried": "Ngày tháng năm sinh không được để trống!",
+            "passwordRequired": "Mật khẩu không được để trống!",
+            "passwordPattern": "Mật khẩu tối thiểu phải có 8 ký tự, 1 ký tự thường, 1 ký tự in hoa, 1 ký tự đặc biệt, 1 chữ số!",
+            "passwordMaxlength": "Mật khẩu phải nhỏ hơn 200 ký tự!",
+            "cfPasswordRequired": " Mật khẩu xác nhận lại không được để trống!",
+            "cfPasswordConfirmedValidator": "Mật khẩu nhập lại không đúng!",
+            "roleRequired": " Quyền của tài khoản không được để trống!",
+            "correctNotifi": "Dữ liệu hợp lệ!"
+        },
+        "toastr": {
+            "titleSuccess": "Thành công",
+            "textAddSuccess": "Thêm mới tài khoản thành công!",
+            "textUpdateSuccess": "Cập nhật tài khoản thành công",
+            "textResetPasswordSuccess": "Đặt lại mật khẩu thành công!",
+            "textLockAccount": "Khóa tài khoản thành công!",
+            "textOpentAccount": "Mở khóa tài khoản thành công"
+        },
+        "sweetAlert": {
+            "delete": {
+                "text": "Bạn có muốn xóa tài khoản  ",
+                "title": "Xóa tài khoản"
+            },
+            "lockAccount": {
+                "title": "Khóa tài khoản",
+                "text": "Bạn có muốn khóa tài khoản "
+            },
+            "opneAccount": {
+                "title": "Mở khóa tài khoản",
+                "text": "Bạn có muốn mở khóa tài khoản "
+            },
+            "cancelButtonText": "Hủy bỏ",
+            "confirmButtonText": "Dồng ý"
+        },
+        "status": {
+            "active": "Đang hoạt động",
+            "notActive": "Ngừng hoạt động"
+        },
+        "buttonAdd": "Thêm mới",
+        "buttonUpdate": "Cập nhật",
+        "buttonResetPassword": "Đặt lại mật khẩu",
+        "buttonOpenLock": "Mở khóa tài khoản",
+        "buttonLock": "Khóa tài khoản",
+        "buttonCancel": "Hủy bỏ",
+        "buttonRs": "Đặt lại",
+        "textAcount": "Tài khoản",
+        "ofEditorialOffice": "thuộc tòa soạn",
+        "dataPicker": {
+            "accept": "Đồng ý",
+            "cancel": "Hủy bỏ",
+            "day": "Chọn ngày"
+        }
+    },
+    "manageGroupPermissions": {
+        "title": "Quản lý nhóm quyền",
+        "search": "Tìm kiếm...",
+        "record": "record",
+        "table": {
+            "name": "Tên vai trò",
+            "numericalOrder": "STT",
+            "descreption": "Mô tả",
+            "role": "Vai trò",
+            "total": "Tổng số",
+            "userAccount": "tài khoản người dùng"
+        },
+        "toastr": {
+            "titleSuccess": "Thành công",
+            "textAddSuccess": "Thêm mới nhóm quyền thành công!",
+            "textUpdateSuccess": "Cập nhật nhóm quyền thành công",
+            "textNamesake": "Tài khoản người dùng đã được chọn",
+            "textError": "Lỗi",
+            "textNameRoleRequired": "Tên vai trò không được để trống!"
+        },
+        "sweetAlert": {
+            "delete": {
+                "text": "Bạn có muốn xóa nhóm quyền ",
+                "title": "Xóa nhóm quyền"
+            }
+        },
+        "addOrEdit": {
+            "titleAdd": "Thêm mới nhóm quyền",
+            "titleUpdate": "Cập nhật nhóm quyền",
+            "nameRole": "Tên vai trò",
+            "descreption": "Mô tả",
+            "userTab": "Người đùng",
+            "titleTab": "Menu và chức năng của menu",
+            "userAccount": "Tài khoản người dùng",
+            "tableAccount": {
+                "accountName": "Tên tài khoản",
+                "userName": "Tên người dùng",
+                "action": "Hành động"
+            }
+        },
+        "placeholder": {
+            "nameRole": "Nhập tên vai trò",
+            "descreption": "Nhập mô tả",
+            "userAccount": "Chọn tài khoản người dùng"
+        },
+        "button": {
+            "add": "Thêm mới",
+            "update": "Cập nhật",
+            "delete": "Xóa",
+            "cancel": "Hủy bỏ"
+        }
+    },
+    "managePackage": {
+        "title": "Quản lý gói",
+        "search": "Tìm kiếm...",
+        "record": "bản ghi",
+        "addOrEdit": {
+            "titleAdd": "Thêm mới gói",
+            "titleUpdate": "Cập nhật gói",
+            "namePacke": "Tên gói",
+            "price": "Giá gốc",
+            "pricePromotion": "Giá khuyến mãi",
+            "duration": "Thời hạn",
+            "content": "Nội dung",
+            "allowTrial": "Cho phép dùng thử",
+            "featuredPack": "Gói nổi bật",
+            "editorOffice": "Tòa soạn",
+            "type": "Loại",
+            "descreption": "Mô tả",
+            "imagePacke": "Ảnh gói",
+            "helpImage": "(Kéo thả ảnh hoặc click vào đây để chọn ảnh)",
+            "newsPdf": "Báo pdf",
+            "author": "Tác giả",
+            "category": "Chuyên mục",
+            "event": "Sự kiện"
+        },
+        "button": {
+            "addNew": "Thêm mới",
+            "add": "Thêm mới",
+            "update": "Cập nhật",
+            "cancel": "Hủy bỏ",
+            "delete": "Xóa",
+            "accept": "Duyệt gói",
+            "refuse": "Từ chối gói"
+        },
+        "placeholder": {
+            "namePackage": "Nhập tên gói",
+            "pricePromotion": "Nhập giá khuyến mãi",
+            "duration": "Chọn thời hạn",
+            "content": "Nhập nội dung",
+            "editorOffice": "Chọn tòa soạn",
+            "descreption": "Nhập mô tả",
+            "author": "Chọn tác giả",
+            "event": "Chọn sự kiện",
+            "category": "Chọn chuyên mục",
+            "price": "Nhập giá tiền"
+        },
+        "validate": {
+            "nameRequried": "Tên gói không được để trống!",
+            "nameMaxlength": "Tên gói chỉ được phép nhập tối đa 250 ký tự!",
+            "priceRequried": "Giá gốc không được để trống!",
+            "priceMin": "Giá gốc phải lớn hơn 0",
+            "durationRequried": "Thời hạn không được để trống!",
+            "correctNoti": "Dữ liệu hợp lệ!"
+        },
+        "table": {
+            "no": "STT",
+            "image": "Ảnh",
+            "status": "Trạng thái",
+            "price": "Giá gốc",
+            "newsroomPressAgency": "Tòa soạn / Cơ quan báo chí",
+            "type": "Loại",
+            "duration": "Thời hạn",
+            "trial": "Dùng thử",
+            "name": "Tên gói",
+            "hot": "Nổi bật",
+            "typeData": {
+                "author": "Tác giả",
+                "categories": "Danh mục",
+                "newsPdf": "Báo pdf",
+                "event": "Sự kiện"
+            }
+        },
+        "sweetAlert": {
+            "delete": {
+                "title": "Xóa gói",
+                "text": "Bạn có muốn xóa gói?"
+            },
+            "refusePackage": {
+                "title": "Từ chối gói",
+                "text": "Bạn có muốn từ chối gói"
+            },
+            "acceptPackage": {
+                "title": "Duyệt gói",
+                "text": "Bạn có muốn duyệt gói?"
+            },
+            "cancelButtonText": "Hủy bỏ",
+            "confirmButtonText": "Đồng ý"
+        },
+        "toastr": {
+            "textAddSuccess": "Gói đã được thêm thành công!",
+            "textUpdateSuccess": "Gói đã được cập nhật thành công!",
+            "titleSuccess": "Thành công",
+            "titleDelete": "Xóa gói thành công!",
+            "imageRequried": "Ảnh không được để trống!",
+            "textError": "Lỗi",
+            "pricePromotionRequired": "Giá khuyến mãi không được lớn hơn giá gốc!"
+        }
+    },
+    "revenueManagement": {
+        "title": "Quản lý doanh thu",
+        "search": "Tìm kiếm...",
+        "record": "Bản ghi",
+        "table": {
+            "no": "STT",
+            "packageName": "Tên gói",
+            "time": "Thời gian mua",
+            "newsroomPressAgency": "Tòa soạn / Cơ quan báo chí",
+            "quantity": "Số lượng",
+            "pricePakage": "Giá gói",
+            "amount": "Số tiền",
+            "totalMoney": "Tổng số tiền"
+        },
+        "placeholder": {
+            "editorOffice": "Chọn tòa soạn",
+            "date": "Chọn ngày"
+        }
+    },
+    "packageContentManagement": {
+        "title": "Quản lý nội dung gói",
+        "search": "Tìm kiếm...",
+        "record": "bản ghi",
+        "addOrEdit": {
+            "titleAdd": "Thêm mới nội dung gói",
+            "titleUpdate": "Cập nhật nội dung gói",
+            "image": "Ảnh đại diện",
+            "helpImage": "(Kéo thả ảnh hoặc click vào đây để chọn ảnh)",
+            "title": "Tiêu đề",
+            "descreption": "Mô tả",
+            "price": "Giá gốc",
+            "pricePromotion": "Giá khuyến mãi",
+            "package": "Gói tạp chí",
+            "newsPdf": "Báo pdf",
+            "category": "Chuyên mục",
+            "author": "Theo tác giả",
+            "event": "Theo sự kiện",
+            "order": "Thứ tự",
+            "content": "Nội dung",
+            "filePdfHasBeen": "*File pdf đã chọn"
+        },
+        "validate": {
+            "packageRequired": "Gói tạp chí không được để trống!",
+            "titleRequired": "Tiêu đề không được để trống!",
+            "titleMaxlength": "TIêu đề chỉ được phép nhập tối đa 250 ký tự!",
+            "descriptionRequried": "Mô tả không được để trống!",
+            "descriptionMaxlength": "Tiêu đề chỉ được phép nhập tối đa 1054 kí tự ký tự!",
+            "priceRequried": "Giá tiền không được để trống!",
+            "priceMin": "Giá tiền phải lớn hơn 0!",
+            "pricePromotion": "Giá khuyến mãi phải lớn hơn 0!",
+            "orderPattern": "Thứ tự phải là các số!",
+            "orderMaxlength": "Thứ tự chỉ đc phép nhập tối đa 11 số!",
+            "correctNoti": "Dữ liệu hợp lệ!"
+        },
+        "placeholder": {
+            "title": "Nhập tiêu đề",
+            "descreption": "Nhập mô tả",
+            "price": "Nhập giá tiền",
+            "pricePromotion": "Nhập giá tiền khuyển mãi",
+            "order": "Nhập thứ tự",
+            "content": "Nhập nội dung",
+            "author": "Chọn tác giả",
+            "categories": "Chọn chuyên mục",
+            "event": "Chọn sự kiện",
+            "magazinePack": "Chọn gói tạp chí"
+        },
+        "button": {
+            "add": "Thêm mới",
+            "update": "Cập nhật",
+            "delete": "Xóa",
+            "cancel": "Hủy bỏ"
+        },
+        "table": {
+            "no": "STT",
+            "image": "Ảnh",
+            "price": "Giá tiền",
+            "promotionPrice": "Giá khuyến mãi",
+            "descreption": "Mô tả",
+            "title": "Tiêu đề"
+        },
+        "sweetAlert": {
+            "delete": {
+                "title": "Xóa nội dụng gói",
+                "text": "Bạn có muốn xóa nội dung gói"
+            },
+            "cancelButtonText": "Cancel",
+            "confirmButtonText": "Accept"
+        },
+        "toastr": {
+            "titleSucess": "Thành công",
+            "titleError": "Lỗi",
+            "textDelete": "Nội dung gói đã được xóa!",
+            "imageRequired": "Ảnh nội dung gói không được để trống!",
+            "textAddSuccess": "Nội dung gói thêm thành công!",
+            "textUpdateSuccess": "Cập nhât nội dung gói thành công!",
+            "textPromotionMoreThan": "Giá khuyến mãi phải nhỏ hơn giá gốc!"
+        },
+        "notifileValidateNoti": {
+            "title": "Lỗi tải file",
+            "errorFile10Mb": "File tải lên không được phép quá 10Mb!",
+            "errorFile100Mb": "File tải lên không được phép quá 150Mb!",
+            "incorrectFileFormat": "File tải lên không đúng định dạng!"
+        }
+    },
+    "topicManagement": {
+        "title": "Quản lý chủ đề",
+        "search": "Tìm kiếm...",
+        "record": "bản ghi",
+        "table": {
+            "name": "Tên",
+            "descreption": "Mô tả",
+            "number": "Số bài viết theo chủ đề"
+        },
+        "addOrEdit": {
+            "titleAdd": "Thêm mới chủ đề",
+            "titleUpdate": "Cập nhật chủ đề",
+            "nameTye": "Tên chủ đề",
+            "order": "Thứ tự",
+            "parent": "Cấp cha",
+            "descreption": "Mô tả"
+        },
+        "validate": {
+            "name": "Tên chủ đề không được để trống!",
+            "correctValid": "Dữ liệu hợp lệ"
+        },
+        "placeholder": {
+            "name": "Nhập tên chủ đề",
+            "order": "Nhập thứ tự",
+            "parent": "Chọn cấp cha",
+            "descreption": "Nhập mô tả"
+        },
+        "sweetAlert": {
+            "delete": {
+                "title": "Xóa chủ đề",
+                "text": "Bạn muốn xóa chủ đề?"
+            },
+            "cancelButtonText": "Hủy bỏ",
+            "confirmButtonText": "Chấp nhận"
+        },
+        "toastr": {
+            "titleSucess": "Thành công",
+            "titleError": "Lỗi",
+            "textAddSuccess": "Thêm mới thành công chủ đề!",
+            "textUpdateSuccess": "Cập nhật chủ đề thành công!",
+            "textDelete": "Xóa chủ đề thành công!"
+        },
+        "button": {
+            "add": "Thêm mới",
+            "update": "Cập nhật",
+            "cancel": "Hủy bỏ",
+            "delete": "Xóa"
+        }
+    },
+    "editorialManager": {
+        "title": "Quản lý tòa soạn",
+        "search": "Tìm kiếm...",
+        "record": "bản ghi",
+        "tab": {
+            "tabVn": "Tiếng việt",
+            "tabEn": "Tiếng anh"
+        },
+        "table": {
+            "no": "STT",
+            "image": "Ảnh",
+            "name": "Tên tòa soạn",
+            "phone": "Số điện thoại",
+            "address": "Địa chỉ",
+            "email": "Email"
+        },
+        "addOrEdit": {
+            "titleAdd": "Thêm mới tòa soạn",
+            "titleUpdate": "Cập nhật tòa soạn",
+            "name": "Tên tòa soạn",
+            "address": "Địa chỉ",
+            "phone": "Số điện thoại",
+            "email": "Email",
+            "hostUnit": "Đơn vị chủ quản",
+            "domain": "Tên miền",
+            "introduce": "Giới thiệu",
+            "image": "Ảnh tòa soạn",
+            "imageBanner": "Ảnh banner tòa soạn",
+            "helpImage": "(Kéo và thả ảnh hoặc bấm vào đây để chọn ảnh)"
+        },
+        "placeholder": {
+            "name": "Nhập tên tòa soạn",
+            "address": "Nhập địa chỉ",
+            "phone": "Nhập số điện thoại",
+            "email": "Nhập email",
+            "hostUnit": "Nhập đơn vị chủ quản",
+            "domain": "Nhập tên miền",
+            "introduce": "Nhập giới thiệu"
+        },
+        "button": {
+            "add": "Thêm mới",
+            "update": "Cập nhật",
+            "cancel": "Hủy bỏ",
+            "delete": "Xóa"
+        },
+        "validate": {
+            "nameRequried": "Tên tòa soạn không được để trống!",
+            "nameMinlength": "Tên tòa soạn phải nhập ít nhất 2 ký tự!",
+            "nameMaxlength": "Tên tòa soạn chỉ được nhập tối đa 200 ký tự!",
+            "addressRequried": "Địa chỉ không được để trống!",
+            "addressMinlength": "Địa chỉ tòa soạn phải có ít nhất 2 ký tự!",
+            "addressMaxlength": "Địa chỉ có thể được nhập tối đa 400 ký tự!",
+            "phoneRequried": "Số điện thoại không được để trống!",
+            "phoneMaxlength": "Số điện thoại chỉ được phép nhập tối đa 10 số!",
+            "phoneMinlength": "Số điện thoại phải nhập tối thiểu 10 số!",
+            "phonePattern": "Số điện thoại phải là các số!",
+            "emailFormat": "Email phải là một địa chỉ email được định dạng đúng!",
+            "emailMaxlength": "Email chỉ được phép nhập tối đa 200 ký tự!",
+            "ownerAgencyMaxlength": "Đợn vị chủ quản chỉ được phép nhập tối đa 300 ký tự!",
+            "domainPattern": "Tên miền chỉ chứa các ký tự được phép: chữ hoa, chữ thường, số (a-z, A-Z, 0-9), dấu gạch dưới và không có dấu cách!",
+            "domainMaxlength": "Tên miền không được vượt quá 300 ký tự!",
+            "correctNoti": "Dữ liệu hợp lệ!!",
+            "notiRequired": "Tên tòa soạn, địa chỉ, số điện thoại bắt buộc phải nhập ở cả 2 ngôn ngữ tiếng việt và tiếng anh!"
+        },
+        "sweetAlert": {
+            "delete": {
+                "title": "Xóa tòa soạn",
+                "text": "Bạn có muốn xóa tòa soạn không"
+            },
+            "cancelButtonText": "Hủy bỏ",
+            "confirmButtonText": "Đồng ý"
+        },
+        "toastr": {
+            "titleSucess": "Thành công",
+            "titleError": "Lỗi",
+            "imageRequired": "Ảnh tòa soạn không được để trống!",
+            "textAddSuccess": "Thêm mới tòa soạn thành công!",
+            "textUpdateSuccess": "Cập nhât tòa soạn thành công",
+            "textDelete": "Xóa tòa soạn thành công!"
+        }
+    },
+    "manageReaders": {
+        "title": "Quản lý bạn đọc",
+        "search": "Tìm kiếm...",
+        "record": "bản ghi",
+        "statusActive": "Đang hoạt động",
+        "statusStop": "Ngừng hoạt động",
+        "table": {
+            "no": "STT",
+            "image": "Ảnh đại diện",
+            "account": "Tài khoản",
+            "fullName": "Họ và tên",
+            "package": "Gói đang đăng ký",
+            "status": "Trạng thái",
+            "phone": "Số điện thoại"
+        },
+        "button": {
+            "view": "Xem chi tiết",
+            "resetPassword": "Đặt lại mặt khẩu",
+            "lockCustomer": "Khóa bạn đọc",
+            "openCustomer": "Mở bạn đọc",
+            "reset": "Đặt lại",
+            "cancel": "Hủy bỏ",
+            "back": "Quay lại"
+        },
+        "sweetAlert": {
+            "titleResetPassword": "Đặt lại mật khẩu cho",
+            "titleLockAccount": "Khóa bạn đọc ",
+            "titleOpenAccount": "Mở khóa bạn đọc",
+            "textLockAccount": "Bạn có muốn khóa tài khoản của bạn đọc ",
+            "textOpenAccount": "Bạn có muốn mở khóa tài khoản của bạn đọc ",
+            "cancelButtonText": "Hủy bỏ",
+            "confirmButtonText": "Đồng ý"
+        },
+        "toastr": {
+            "titleSuccess": "Thành công",
+            "textLockSuccess": "Tài khoản đã bị khóa",
+            "textOpenSuccess": "Tài khoản đã được mở khóa"
+        },
+        "formReset": {
+            "title": "Đặt lại mật khẩu cho ",
+            "password": "Mật khẩu",
+            "cfPassword": "Xác nhận mật khẩu",
+            "validate": {
+                "passwordRequired": "Mật khẩu không được để trống!",
+                "passwordPattern": "Mật khẩu tối thiểu phải có 8 ký tự, 1 ký tự thường, 1 ký tự in hoa, 1 ký tự đặc biệt, 1 chữ số!",
+                "passwordMaxlength": "Mật khẩu phải nhỏ hơn 200 ký tự!",
+                "cfPasswordRequired": " Mật khẩu xác nhận lại không được để trống!",
+                "cfPasswordConfirmedValidator": "Mật khẩu nhập lại không đúng!",
+                "correctNoti": "Dữ liệu hợp lệ!!"
+            }
+        },
+        "formDetail": {
+            "title": "Xem chi tiết bạn đọc",
+            "fullName": "Họ và tên",
+            "phone": "Số điên thoại",
+            "email": "Email",
+            "address": "Địa chỉ",
+            "accountLogin": "Tài khoản đăng nhập",
+            "package": "Gói đang đăng ký",
+            "image": "Ảnh đại diện"
+        },
+        "placeholder": {
+            "password": "Nhập mật khẩu",
+            "cfPassword": "Xác nhận mật khẩu",
+            "editorOffice": "Chọn tòa soạn"
+        }
+    },
+    "manageAds": {
+        "title": "Quảng cáo",
+        "search": "Tìm kiếm...",
+        "record": "bản ghi",
+        "isActive": "Kích hoạt",
+        "notActive": "Chưa kích hoạt",
+        "table": {
+            "no": "STT",
+            "image": "Ảnh",
+            "title": "Tiêu đề",
+            "width": "Dài",
+            "height": "Rộng",
+            "status": "Trạng thái"
+        },
+        "addOrEdit": {
+            "titleAdd": "Thêm mới quảng cáo",
+            "titleUpdate": "Cập nhật quảng cáo",
+            "image": "Ảnh quảng cáo",
+            "helpImage": "(Kéo thả ảnh hoặc click vào đây để chọn ảnh)",
+            "width": "Dài",
+            "height": "Rộng",
+            "size": "Kích thước",
+            "displayPosition": "Vị trí hiển thị",
+            "order": "Số thứ tự",
+            "active": "Kích hoạt",
+            "title": "Tiêu đề",
+            "link": "Liên kết",
+            "typeLink": "Kiểu liên kết",
+            "description": "Mô tả",
+            "validate": {
+                "widthPattern": "Chiều dài chỉ được phép nhập số!",
+                "widthCorrect": " Dữ liệu kích thước dài hợp lệ!",
+                "heightPattern": "Chiều rộng chỉ được phép nhập số!",
+                "heightCorrect": "Dữ liệu kích thước rộng hợp lệ!",
+                "orderPattern": "Số thứ tự phải là các số!",
+                "titleRequired": "Tiêu đề không được để trống!",
+                "titleMinlength": "Nhập tiêu đề có ít nhất 2 ký tự!",
+                "titleMaxlength": "Tiêu đề chỉ được phép nhập tối đa 250 ký tự!",
+                "linkMaxlength": "Liên kết chỉ được phép nhập tối đa 250 ký tự!",
+                "descriptionMaxlength": "Mô tả chỉ được phép nhập tối đa 1054 ký tự",
+                "correctNoti": "Dữ liệu hợp lệ!!"
+            },
+            "file": {
+                "errorFile5Mb": "File tải lên không được vượt quá 5mn",
+                "imageRequired": "Ảnh không được để trống!",
+                "textError": "Lỗi"
+            }
+        },
+        "placeholder": {
+            "width": "Nhập chiều dài của ảnh",
+            "height": "Nhập chiều rộng của ảnh",
+            "displayPosion": "Chọn vị trí hiển thị",
+            "order": "Nhập thứ tự",
+            "title": "Nhập tiêu đề",
+            "link": "Nhập liên kết",
+            "typeLink": "Chọn kiểu liên kết",
+            "description": "Nhập mô tả"
+        },
+        "sweetAlert": {
+            "delete": {
+                "title": "Xóa quảng cáo",
+                "text": "Bạn có muốn xóa quảng cáo "
+            },
+            "cancelButtonText": "Hủy bỏ",
+            "confirmButtonText": "Đồng ý"
+        },
+        "toastr": {
+            "titleSucess": "Thành công",
+            "titleError": "Lỗi",
+            "textDelete": "Xóa quảng cáo thành công!",
+            "imageRequired": "Ảnh không được để trống!",
+            "textAddSuccess": "Thêm mới quảng cáo thành công!",
+            "textUpdateSuccess": "Cập nhật quảng cáo thành công"
+        },
+        "button": {
+            "delete": "Xóa",
+            "update": "Cập nhật",
+            "cancel": "Hủy bỏ",
+            "back": "Quay lại",
+            "add": "Thêm mới"
+        },
+        "data": {
+            "listLocaltionShow": {
+                "type1": "Slide trang chủ"
+            },
+            "listTypeLink": {
+                "type1": "Mở một trang mới",
+                "type2": "Trang hiện tại"
+            }
+        }
+    },
+    "manageNotifications": {
+        "title": "Quản lý thông báo",
+        "search": "Tìm kiếm...",
+        "record": "bản",
+        "table": {
+            "no": "STT",
+            "image": "Ảnh",
+            "title": "Tiêu đề"
+        },
+        "addOrEdit": {
+            "titleAdd": "Thêm mới thông báo",
+            "titleUpdate": "Cập nhật thông báo",
+            "title": "Tiêu đề",
+            "content": "Nội dung",
+            "image": "Ảnh thông báo",
+            "helpImage": "(Kéo thả ảnh hoặc click vào đây để chọn ảnh)",
+            "validate": {
+                "titleRequired": "Tiêu đề không được để trống!"
+            },
+            "file": {}
+        },
+        "sweetAlert": {
+            "delete": {
+                "title": "Xóa thông báo",
+                "text": "Bạn có muốn xóa thông báo"
+            },
+            "cancelButtonText": "Hủy bỏ",
+            "confirmButtonText": "Đồng ý"
+        },
+        "toastr": {
+            "titleSuccess": "Thành công",
+            "textAddSuccess": "Thêm mới thông báo thành công!",
+            "textDelete": "Xóa thông báo thành công",
+            "textUpdateSuccess": "Cập nhật thông báo thành công!"
+        },
+        "placeholder": {
+            "title": "Nhập tiêu đề",
+            "content": "Nhập nội dung"
+        },
+        "button": {
+            "delete": "Xóa",
+            "update": "Cập nhật",
+            "cancel": "Hủy bỏ",
+            "back": "Quay lại",
+            "add": "Thêm mới"
+        }
+    },
+    "support": {
+        "title": "Trợ giúp",
+        "button": "Cập nhật",
+        "formData": {
+            "title": "Thông tin trợ giúp",
+            "content": "Nội dung",
+            "fileAttached": "File đính kèm",
+            "placeHolder": "Nhập nội dung",
+            "fileValidate": {
+                "errorFile5Mb": "File tải lên không được vượt quá 5Mb"
+            },
+            "toastr": {
+                "titleSuccess": "Thành công"
+            }
+        }
+    },
+    "report": {
+        "revenueByMonth": {
+            "date": "Chọn ngày",
+            "revenueChartByMonth": {
+                "title": "Doanh thu theo các tháng",
+                "unit": "Triệu VNĐ"
+            },
+            "revenueChartOfPackagesMonth": {
+                "title": "Tổng doanh thu trong tháng theo các gói",
+                "textLabelChart": [
+                    "Gói 3 tháng",
+                    "Gói 1 năm",
+                    "Gói hàng tháng",
+                    "Gói tuần",
+                    "Gói 7 ngày"
+                ]
+            },
+            "totalRevenuePackagesInEachMonth": {
+                "title": "Doanh thu theo tháng của từng gói",
+                "table": {
+                    "package": "Gói",
+                    "label": [
+                        "Gói 3 ngày",
+                        "Gói 7 ngày",
+                        "Gói 15 ngày",
+                        "Gói 1 tháng",
+                        "Gói 3 tháng",
+                        "Gói 6 tháng",
+                        "Gói 9 tháng",
+                        "Gói 12 tháng"
+                    ]
+                }
+            }
+        },
+        "monthlySubscriptions": {
+            "date": "Chọn ngày",
+            "chart1": {
+                "title": "Số lượng gói được phê duyệt",
+                "data": {
+                    "label": [
+                        "Đã duyệt",
+                        "Từ chối",
+                        "Đang chờ duyệt"
+                    ]
+                }
+            },
+            "chart2": {
+                "title": "Số lượng người dùng đang đăng ký gói",
+                "total": "Tổng số",
+                "label": [
+                    "Gói 3 tháng",
+                    "Gói 1 năm",
+                    "Gói 7 ngày",
+                    "Gói 30 ngày"
+                ]
+            },
+            "table": {
+                "package": "Gói",
+                "title": "Số lượng người dùng đăng ký theo tháng",
+                "label": [
+                    "Gói 3 ngày",
+                    "Gói 7 ngày",
+                    "Gói 15 ngày",
+                    "Gói 1 tháng",
+                    "Gói 3 tháng",
+                    "Gói 6 tháng",
+                    "Gói 9 tháng",
+                    "Gói 12 tháng"
+                ]
+            }
+        }
+    },
+    "manageAuthor": {
+        "title": "Quản lý tác giả",
+        "search": "Tìm kiếm...",
+        "record": "bản ghi",
+        "table": {
+            "no": "STT",
+            "fullName": "Họ và tên",
+            "email": "Email",
+            "phone": "Số điên thoại",
+            "editorOffice": "Tòa soạn"
+        },
+        "formData": {
+            "titleAdd": "Thêm mới tác giả",
+            "titleUpdate": "Cập nhật tác giả",
+            "name": "Tên tác giả",
+            "date": "Ngày tháng năm sinh",
+            "phone": "Số điện thoại",
+            "editorOffice": "Tòa soạn",
+            "email": "Email",
+            "address": "Địa chỉ",
+            "validate": {
+                "nameRequried": "Tên tác giả không được để trống",
+                "nameMinlength": "Tên tác giả tối thiểu phải 2 ký tự!",
+                "nameMaxlength": "Tên tác giả chỉ được nhập tối đa 250 ký tự!",
+                "phonePattern": "Số điện thoại phải là các số!",
+                "phoneRequried": "Số điện thoại không được để trống!",
+                "phoneMaxlength": "Số điện thoại chỉ được phép nhập tối đa 10 số!",
+                "phoneMinlength": "Số điện thoại phải nhập tối thiểu 10 số!",
+                "emailPattern": "Email phải là một địa chỉ hợp lệ!",
+                "birthDayRequried": "Ngày tháng năm sinh không được để trống!",
+                "correctNoti": "Dữ liệu hợp lệ!!"
+            },
+            "datePicker": {
+                "cancel": "Hủy bỏ",
+                "accept": "Đồng ý"
+            }
+        },
+        "placeholder": {
+            "name": "Nhập tên tác giả",
+            "birthDay": "Chọn ngày tháng năm sinh",
+            "phone": "Nhập số điện thoại",
+            "email": "Nhập email",
+            "editorOffice": "Nhập tòa soạn",
+            "address": "Nhập địa chỉ"
+        },
+        "sweetAlert": {
+            "delete": {
+                "title": "Xóa tác giả",
+                "text": "Bạn có muốn xóa tác giả "
+            },
+            "cancelButtonText": "Hủy bỏ",
+            "confirmButtonText": "Đồng ý"
+        },
+        "toastr": {
+            "titleSuccess": "Thành công",
+            "textAddSuccess": "Thêm mới tác giả thành công!",
+            "textUpdateSuccess": "Cập nhật tác giả thành công!",
+            "textDelete": "Xóa tác giả thành công! "
+        },
+        "button": {
+            "add": "Thêm mới",
+            "update": "Cập nhật",
+            "delete": "Xóa",
+            "cancel": "Hủy bỏ"
+        }
+    },
+    "manageEvent": {
+        "title": "Quản lý sự kiện",
+        "search": "Tìm kiếm...",
+        "record": "bản ghi",
+        "table": {
+            "no": "STT",
+            "name": "Tên sự kiện",
+            "content": "Nội dung"
+        },
+        "addOrEdit": {
+            "titleAdd": "Thêm mới sự kiện",
+            "titleUpdate": "Cập nhật sự kiện",
+            "name": "Tên sự kiện",
+            "content": "Nội dung",
+            "validate": {
+                "nameRequried": "Tên sự kiện không được để trống!",
+                "nameMaxlength": "Tên sự kiện chỉ được phép nhập tối đa 250 ký tự!",
+                "nameMinlength": "Tên sự kiện phải nhập tối thiểu 2 ký tự!",
+                "contentMaxlength": "Nội dung chỉ được phép nhập tối đa 1054 ký tự",
+                "correctNoti": "Dữ liệu hợp lệ!!"
+            }
+        },
+        "placeholder": {
+            "name": "Nhập tên sự kiện",
+            "content": "Nhập nội dung"
+        },
+        "button": {
+            "add": "Thêm mới",
+            "update": "Cập nhật",
+            "delete": "Xóa",
+            "cancel": "Hủy bỏ"
+        },
+        "sweetAlert": {
+            "delete": {
+                "title": "Xóa sự kiện",
+                "text": "Bạn có muốn xóa sự kiện "
+            },
+            "cancelButtonText": "Hủy bỏ",
+            "confirmButtonText": "Đồng ý"
+        },
+        "toastr": {
+            "titleSuccess": "Thành công",
+            "textAddSuccess": "Thêm mới sự kiện thành công!",
+            "textUpdateSuccess": "Cập nhật sự kiện thành công!",
+            "textDelete": "Xóa sự kiện thành công!"
+        }
+    },
+    "managePackageDuration": {
+        "title": "Quản lý thời hạn gói",
+        "search": "Tìm kiếm...",
+        "record": "bản ghi",
+        "table": {
+            "order": "Thứ tự",
+            "title": "Tiêu đề",
+            "time": "Thời gian",
+            "description": "Mô tả"
+        },
+        "addOrEdit": {
+            "titleAdd": "Thêm mới thời hạn gói",
+            "titleUpdate": "Cập nhật thời hạn gói",
+            "title": "Tiêu đề",
+            "description": "Mô tả",
+            "time": "Thời gian",
+            "typeTime": "Loại thời gian",
+            "order": "thứ tự",
+            "validate": {
+                "titleRequired": "Tiêu đề không được để trống!",
+                "titleMaxlength": "Tiêu đề chỉ được phép nhập tối đa 250 ký tự!",
+                "titleMinlength": "Nhập tiêu đề có ít nhất 2 ký tự!",
+                "contentMaxlength": "Nội dung chỉ được phép nhập tối đa 1054 ký tự",
+                "timeRequired": "Thời gian không được để trống!",
+                "timeMaxlength": "Thời gian chỉ được phép nhập 10 số!",
+                "timeMinlength": "Thời gian phải lớn hơn 0!",
+                "timePattern": "Thời gian phải là số!",
+                "typeTimeRequired": "Loại thời gian không được để trống!",
+                "typeTimePattern": "Loại thời gian phải là số!",
+                "orderPattern": "Thứ tự phải là các số!",
+                "orderMaxlength": "Thứ tự chỉ đc phép nhập tối đa 10 số!",
+                "orderMin": "Thứ tự phải lớn hơn 0",
+                "correctNoti": "Dữ liệu hợp lệ!!"
+            }
+        },
+        "button": {
+            "add": "Thêm mới",
+            "update": "Cập nhật",
+            "cancel": "Hủy bỏ",
+            "delete": "Xóa"
+        },
+        "sweetAlert": {
+            "delete": {
+                "text": "Bạn có muốn xóa thời hạn gói ",
+                "title": "Xóa thời hạn gói"
+            },
+            "cancelButtonText": "Hủy bỏ",
+            "confirmButtonText": "Đồng ý"
+        },
+        "toastr": {
+            "textAddSuccess": "Thời hạn gói đã được thêm mới thành công!",
+            "textUpdateSuccess": "Thời hạn gói cập nhật thành công!",
+            "titleSucess": "Thành công",
+            "textDelete": "Thời hạn gói đã được xóa thành công! "
+        },
+        "placeholder": {
+            "title": "Nhập tiêu đề",
+            "description": "Nhập mô tả",
+            "time": "Nhập thời gian",
+            "typeTime": "Chọn kiểu thời gian",
+            "order": "Nhập thứ tự"
+        }
+    },
+    "infomationPerson": {
+        "title": "Thông tin cá nhân",
+        "tabPage": {
+            "tabChangeInfo": "Thay đổi thông tin cá nhân",
+            "tabChangePassword": "Thay đổi mật khẩu",
+            "tabNewsroomInfo": "Thông tin tòa soạn"
+        },
+        "button": {
+            "choiceImage": "Chọn ảnh",
+            "saveImage": "Lưu ảnh",
+            "removeImage": "Xóa ảnh"
+        },
+        "changePerson": {
+            "currentInfo": "Thông tin hiện tại",
+            "fullName": "Họ và tên",
+            "birthDay": "Ngày tháng năm sinh",
+            "phone": "Số điên thoại",
+            "email": "Địa chỉ email",
+            "editorialOffice": "Tòa soạn",
+            "username": "Tên tài khoản",
+            "button": {
+                "change": "Thay đổi thông tin",
+                "cancel": "Hủy bỏ"
+            },
+            "datePicke": {
+                "accept": "Đồng ý",
+                "cancel": "Hủy bỏ"
+            },
+            "validate": {
+                "fullNameRequried": "Họ và tên không được để trống!",
+                "fullNameMaxlength": "Họ và tên chỉ được phép nhập tối đa 200 ký tự!",
+                "fullNameMinlength": "Họ và tên phải nhập tối thiểu 2 kí tự!",
+                "phoneMaxlength": "Số điện thoại chỉ được phép nhập tối đa 10 số!",
+                "phoneMinlength": "Số điện thoại phải nhập tối thiểu 10 số!",
+                "phonePattern": "Số điện thoại của bạn không đúng định dạng!",
+                "phoneRequried": "Số điện thoại không được để trống!",
+                "birthDayRequried": "Ngày tháng năm sinh không được để trống!",
+                "emailFormat": "Email phải là một địa chỉ email được định dạng đúng!",
+                "emailMaxlength": "Email chỉ được phép nhập tối đa 200 ký tự!",
+                "emailRequried": "Email không được để trống!",
+                "correctNoti": "Dữ liệu hợp lệ!"
+            }
+        },
+        "resetPassword": {
+            "passwordOld": "Mật khẩu cũ",
+            "passwordNew": "Mật khẩu mới",
+            "confirmPassowrd": "Xác nhận lại mật khẩu mới",
+            "button": {
+                "change": "Thay đổi mật khẩu",
+                "cancel": "Hủy bỏ"
+            },
+            "validate": {
+                "passwordPattern": "Mật khẩu tối thiểu phải có 8 ký tự, 1 ký tự thường, 1 ký tự in hoa, 1 ký tự đặc biệt, 1 chữ số!",
+                "passwordRequired": "Mật khẩu không được để trống!",
+                "passwordMaxlength": "Mật khẩu phải nhỏ hơn 200 ký tự!",
+                "passworNewPattern": "Mật khẩu mới tối thiểu phải có 8 ký tự, 1 ký tự thường, 1 ký tự in hoa, 1 ký tự đặc biệt, 1 chữ số!",
+                "passworNewMaxlength": "Mật khẩu mới chỉ được phép nhập tối đa 200 ký tự!",
+                "passworNewRequired": "Mật khẩu mới không được để trống!",
+                "cfPasswordConfirmedValidator": "Mật khẩu nhập lại không đúng!",
+                "passwordCfRequired": "Xác nhận lại mật khẩu không được để trống!",
+                "passwordCfMaxlength": "Xác nhận lại mật khẩu chỉ được phép nhập nhỏ hơn 200 ký tự!",
+                "passwordCfPattern": "Xác nhân khẩu tối thiểu phải có 8 ký tự, 1 ký tự thường, 1 ký tự in hoa, 1 ký tự đặc biệt, 1 chữ số!",
+                "correctNoti": "Dữ liệu hợp lệ!!"
+            }
+        },
+        "file": {
+            "errorFile5Mb": "Ảnh tải lên không được vượt quá 5Mb",
+            "fileImageFormat": "Hình ảnh tải lên không phải là tệp hình ảnh",
+            "textFile": "Lỗi tải tệp"
+        },
+        "placeholder": {
+            "passwordOld": "Nhập mật khẩu cũ",
+            "passwordNew": "Nhập mật khẩu mới",
+            "confirmPassword": "Xác nhận lại mật khẩu",
+            "fullName": "Nhập họ và tên",
+            "birthDay": "Chọn ngày tháng năm sinh",
+            "phone": "Nhập số điện thoại",
+            "email": "Nhập địa chỉ email"
+        },
+        "toastr": {
+            "titleSuccess": "Thành công",
+            "textImageChangeSuccess": "Thay đổi ảnh thành công",
+            "textRsPwSuccess": "Thay đổi mật khẩu thành công",
+            "textChangeInfo": "Thay đổi thông tin cá nhân thành công"
+        }
+    },
+    "errorInterceptor": {
+        "er404": "Không tìm thấy đường dẫn!",
+        "er405": "Không được phép truy cập!",
+        "er501": "Không được thực thi!",
+        "er504": "Lỗi phản hồi từ phía máy chủ!",
+        "er408": "Trang web bạn yêu cầu không thể tải xuống trình duyệt web hiện tại!",
+        "er401": "Phiên đang nhập của bạn đã hết hạn, bạn vui lòng đăng nhập lại!",
+        "textNoti": "Thông báo"
+    }
+}

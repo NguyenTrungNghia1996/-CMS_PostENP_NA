@@ -1,0 +1,142 @@
+<app-page-title [breadcrumbItems]="pageTitle" title="Quản lý thể loại tòa soạn"></app-page-title>
+
+<block-ui>
+    <div class="page-categories-editorial-office">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="col-md-8 col-xs-12">
+                        <div class="form-search row">
+                            <div class="col-md-6">
+                                <div class="search-button">
+                                    <div class="input-group">
+                                        <input (keyup.enter)="onGetListCategoryEditorial()" type="search"
+                                            [(ngModel)]="listCategoriesEditorialOffice.keyWord" class="form-control"
+                                            placeholder="Tìm kiếm...">
+                                        <button (click)="onGetListCategoryEditorial()" class="btn input-group-text"
+                                            type="button"> <i class="uil uil-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-xs-12">
+                        <div class="box-action float-end">
+                            <button (click)="onGetFormAddOrEdit(modalCategory, null)" type="button"
+                                class="btn btn-primary width-md">
+                                <i data-feather="plus" class="icon-dual" appFeatherIcon></i>
+                                Thêm mới
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-data table-responsive">
+                    <table class="table table-bordered table-striped mt-3">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px" class="text-center">STT
+                                </th>
+                                <th>Tên thể loại</th>
+                                <th>Mô tả</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of listCategoriesEditorialOffice.result; let i = index">
+                                <td>{{i + listCategoriesEditorialOffice.firstItemOnPage}}</td>
+                                <td>{{item.name}}</td>
+                                <td>{{item.description}}</td>
+                                <td class="text-center">
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                                aria-expanded="false">
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a (click)="onGetFormAddOrEdit(modalCategory,item.id)"
+                                                    href="javascript:void(0);" ngbDropdownItem>
+                                                    <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                                </a>
+                                                <a (click)="onComfirmDeleteCategory(item)" href="javascript:void(0);"
+                                                    ngbDropdownItem>
+                                                    <i class="uil uil-trash me-2"></i>Xóa
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                        <div>
+                            {{listCategoriesEditorialOffice.totalItemCount}} Bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded"
+                            [collectionSize]="listCategoriesEditorialOffice.totalItemCount"
+                            [(page)]="listCategoriesEditorialOffice.pageNumber" [maxSize]="3" [rotate]="true"
+                            [pageSize]="listCategoriesEditorialOffice.pageSize" (pageChange)="onPageChange($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ng-template #modalCategory let-modal>
+        <div class="modal-header">
+            <h4 class="modal-title" idF="modalLabel">{{(idcate ? 'Cập nhật thể loại tòa soạn' :
+                'Thêm mới thể loại tòa soạn' )}}</h4>
+            <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+        </div>
+        <form [formGroup]="formData" (ngSubmit)="onAddOrEdit()">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="nameCate">Tên <span class="text-danger">(*)</span></label>
+                    <input formControlName="name" class="form-control" placeholder="Nhập tên thể loại tòa soạn" />
+                    <div *ngIf="isValidate && f.name.errors" class="invalid-feedback"
+                        [ngClass]="{ 'd-block': isValidate && f.name.errors }">
+                        <div *ngIf="f.name.errors.required || f.name.errors.minlength" class="form-text text-danger">
+                            Tên nhà báo không được để trống!
+                        </div>
+                        <div *ngIf="f.name.errors.minlength" class="form-text text-danger">
+                            Tên nhà báo nhập tối thiểu 2 ký tự!
+                        </div>
+                        <div *ngIf="f.name.errors.maxlength" class="form-text text-danger">
+                            Tên nhà báo nhập tối đa 255 ký tự!
+                        </div>
+                    </div>
+                    <div *ngIf="isValidate && f.name.valid" class="valid-feedback">
+                        Dữ liệu hợp lệ!
+                    </div>
+                </div>
+                <div class="form-group mt-2">
+                    <label for="descriptionCate">Mô tả</label>
+                    <textarea id="descriptionCate" formControlName="description" class="form-control"
+                        placeholder="Nhập mô tả thể loại tòa soạn"> </textarea>
+                    <div *ngIf="isValidate && f.description.errors" class="invalid-feedback"
+                        [ngClass]="{ 'd-block': isValidate && f.description.errors }">
+                        <div *ngIf="f.description.errors.maxlength" class="form-text text-danger">
+                            Mô tả nhập tối đa 255 ký tự!
+                        </div>
+                    </div>
+                    <div *ngIf="isValidate && f.description.valid" class="valid-feedback">
+                        Dữ liệu hợp lệ!
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-success width-md">
+                    <i data-feather="check" appFeatherIcon></i>
+                    {{idcate? 'Cập nhật' :'Thêm mới' }}
+                </button>
+                <button (click)="modal.dismiss('Cross click')" type="button" class="btn btn-danger width-md">
+                    <i data-feather="x-circle" appFeatherIcon></i>
+                    Hủy bỏ
+                </button>
+            </div>
+        </form>
+    </ng-template>
+</block-ui>

@@ -1,0 +1,52 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+app-magazine-revenue {
+    .table thead {
+        background: #eee;
+    }
+
+    .text-right {
+        text-align: right;
+        font-size: 16px !important;
+    }
+
+    .cus-calendar {
+        position: relative;
+
+        .btn-calendar {
+            position: absolute;
+            top: 6px;
+            right: 10px;
+            border: none;
+            background: none;
+        }
+
+        .btn-calendar-clear {
+            position: absolute;
+            top: 6px;
+            right: 30px;
+            border: none;
+            background: none;
+        }
+
+        .cus-date-range {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        button:focus {
+            outline: none;
+        }
+    }
+
+    .btn-calendar :hover {
+        cursor: pointer;
+    }
+
+    .btn-calendar-clear :hover {
+        cursor: pointer;
+    }
+
+}

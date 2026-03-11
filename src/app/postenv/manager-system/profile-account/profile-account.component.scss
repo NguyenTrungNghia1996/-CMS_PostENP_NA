@@ -1,0 +1,33 @@
+app-profile-account {
+    .invalid-feedback {
+        display: block;
+    }
+
+    .valid-feedback {
+        display: block;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    .img-custom {
+        object-fit: cover;
+    }
+
+    .custom-margin {
+        margin-right: 20px;
+    }
+
+    .match-height {
+        >[class*='col'] {
+            display: flex;
+            flex-flow: column;
+
+            >.card {
+                flex: 1 1 auto;
+            }
+        }
+    }
+
+}

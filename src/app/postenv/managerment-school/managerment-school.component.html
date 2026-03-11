@@ -1,0 +1,85 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Quản lý trường học"></app-page-title>
+    <div class="card">
+        <div class="card-body">
+            <div class="body-header">
+                <div class="box-search justify-content-between">
+                    <div class="input-group">
+                        <input type="search" class="form-control" placeholder="Tên trường để tìm kiếm ..."
+                            [(ngModel)]="lstSchool.keyWord" (keyup.enter)="onGetDataSchool()">
+                        <button class="btn input-group-text" type="button" (click)="onGetDataSchool()">
+                            <i class="uil uil-search"></i>
+                        </button>
+                    </div>
+                    <div class="box-action ">
+                        <button (click)="onGetFormAddOrEdit(schoolModal, null)" type="button"
+                            class="btn btn-primary width-md" rippleEffect>
+                            <i data-feather="plus" appFeatherIcon></i>Thêm mới
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-bordered table-stripd mt-3">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px" class="text-center">STT</th>
+                            <th>Tên trường</th>
+                            <th>Cấp</th>
+                            <th>Địa chỉ</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of lstSchool.result; let i = index">
+                            <td class="text-center">
+                                <span>{{i + lstSchool.firstItemOnPage}}</span>
+                            </td>
+                            <td>{{item.name}}</td>
+                            <td>{{item.levelName}}</td>
+                            <td>{{item.wardName}}, {{item.districtName}}, {{item.provinceName}}</td>
+                            <td class="text-center">
+                                <ng-container>
+                                    <div class="align-self-center" ngbDropdown>
+                                        <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                            aria-expanded="false">
+                                            <i class="uil uil-ellipsis-v"></i>
+                                        </a>
+                                        <div class="dropdown-menu-end" ngbDropdownMenu>
+                                            <a href="javascript:void(0);" ngbDropdownItem
+                                                (click)="onGetFormAddOrEdit(schoolModal, item)">
+                                                <i class="uil uil-check me-2"></i>Cập nhật
+                                            </a>
+                                            <a (click)="onDeleteSchool(item)" href="javascript:void(0);"
+                                                ngbDropdownItem>
+                                                <i class="uil uil-times me-2"></i>Xóa
+                                            </a>
+                                            <a href="javascript:void(0);" (click)="onViewDetail(schoolModal,item, true)"
+                                                ngbDropdownItem>
+                                                <i class="uil uil-eye me-2"></i>Chi tiết
+                                            </a>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="d-flex flex-wrap justify-content-center align-items-center justify-content-md-between">
+                    <div>
+                        {{lstSchool.totalRecords}} bản ghi
+                    </div>
+                    <ngb-pagination class="pagination-rounded custom-pagination"
+                        [collectionSize]="lstSchool.totalRecords" [(page)]="lstSchool.page" [maxSize]="3"
+                        (pageChange)="onPaginate($event)" [rotate]="true" [pageSize]="lstSchool.pageSize">
+                    </ngb-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ng-template #schoolModal let-modal>
+        <app-add-or-edit-school [isView]="isView" [dataModel]="dataModel"
+            (callbackDataSchool)="onGetDataSchool()"></app-add-or-edit-school>
+    </ng-template>
+</block-ui>

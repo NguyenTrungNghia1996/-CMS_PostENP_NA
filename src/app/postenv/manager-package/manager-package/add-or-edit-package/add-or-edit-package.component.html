@@ -1,0 +1,267 @@
+<block-ui>
+    <div class="add-package">
+        <app-page-title [breadcrumbItems]="pageTitle" title="{{(idPackage ? 'Cập nhật gói' : 'Thêm mới gói')}}">
+        </app-page-title>
+        <div class="card">
+            <div class="card-body">
+                <form [formGroup]="formDataPackage" (ngSubmit)="onAddOrEdit()" class="form-horizontal needs-validation">
+                    <div class="">
+                        <div class="box-icon-user">
+                            <div class="text-center">
+                                <label>Ảnh gói</label>
+                                <app-required></app-required>
+                            </div>
+                            <a target="_blank" [href]="currentImage">
+                                <img [src]="currentImage" (error)="errorHandler($event)" alt="" title="" />
+                            </a>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <input (change)="onSelect($event)" accept="image/png, image/gif, image/jpeg" id="uploadImage"
+                            #file type="file" style="display: none;" />
+                        <ngx-photo-editor [imageChanedEvent]="imageChangedEvent" (imageCropped)="imageCropped($event)"
+                            [aspectRatio]="6/7" [viewMode]="0" [cropBoxResizable]="false" [darkTheme]="false"
+                            [modalTitle]="' '" [imageSmoothingQuality]="'high'" [mask]="false">
+                        </ngx-photo-editor>
+                        <div style="text-align: center;">
+                            <span class="input-group-btn">
+                                <button (click)="file.click()" class="btn btn-default btn-upImage" type="button">
+                                    <i data-feather="image" class="mr-25"></i>
+                                    <span style="margin-left: 5px; padding-bottom: 5px;" class="align-middle">
+                                        Chọn ảnh
+                                    </span>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 col-xs-12">
+                            <div class="form-group row mb-2">
+                                <label for="packageName" class="col-md-4 col-form-label">
+                                    Tên gói
+                                    <span class="text-danger">(*)</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input formControlName="name" id="packageName" required class="form-control"
+                                        placeholder="Nhập tên gói" maxlength="100"
+                                        [ngClass]="{ 'is-valid': submitted && f.name.valid , 'is-invalid': submitted && f.name.invalid }" />
+                                    <div *ngIf="submitted && f.name.errors" class="invalid-feedback"
+                                        [ngClass]="{ 'd-block': submitted && f.name.errors }">
+                                        <div *ngIf="f.name.errors.required || f.name.errors.minlength"
+                                            class="error-notification">
+                                            Tên gói không được để trống!
+                                        </div>
+                                        <div *ngIf="f.name.errors.maxlength" class="error-notification">
+                                            Tên gói chỉ được phép nhập tối đa 200 ký tự!
+                                        </div>
+                                    </div>
+                                    <div *ngIf="submitted && f.name.valid" class="valid-feedback">
+                                        Dữ liệu hợp lệ!
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row mb-2">
+                                <label for="priceBuy" class="col-md-4 col-form-label">
+                                    Giá gốc
+                                    <span class="text-danger">(*)</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input id="priceBuy" class="form-control" placeholder="Nhập giá gốc" currencyMask
+                                        [options]="{ prefix: '', precision: 0, align: 'left' }" formControlName="price"
+                                        [ngClass]="{ 'is-invalid': submitted && f.price.errors }" />
+                                    <div *ngIf="submitted && f.price.errors" class="invalid-feedback"
+                                        [ngClass]="{ 'd-block': submitted && f.price.errors }">
+                                        <div *ngIf="f.price.errors.required" class="error-notification">
+                                            Giá gốc không được để trống!
+                                        </div>
+                                        <div *ngIf="f.price.errors.min" class="error-notification">
+                                            Giá gốc phải lớn hơn 0!
+                                        </div>
+                                    </div>
+                                    <div *ngIf="submitted && f.price.valid" class="valid-feedback">
+                                        Dữ liệu hợp lệ!
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row mb-2">
+                                <label for="promotionPrice" class="col-md-4 col-form-label">
+                                    Giá khuyến mãi </label>
+                                <div class="col-md-8">
+                                    <input id="promotionPrice" class="form-control" placeholder="Nhập giá khuyến mãi"
+                                        currencyMask [options]="{ prefix: '', precision: 0, align: 'left' }"
+                                        formControlName="promotionPrice"
+                                        [ngClass]="{ 'is-invalid': submitted && f.promotionPrice.errors}" />
+                                </div>
+                            </div>
+                            <div class="form-group row mb-2">
+                                <label for="timePackage" class="col-md-4 col-form-label">Thời hạn
+                                    <span class="text-danger">(*)</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <ng-select id="timePackage" formControlName="duration" placeholder="Chọn thời hạn"
+                                        [items]="listDuration" bindLabel="text" bindValue="value"
+                                        [ngClass]="{ 'is-valid': submitted && f.duration.valid , 'is-invalid': submitted && f.duration.invalid }">
+                                    </ng-select>
+                                    <div *ngIf="submitted && f.duration.errors" class="invalid-feedback"
+                                        [ngClass]="{ 'd-block': submitted && f.duration.errors }">
+                                        <div *ngIf="f.duration.errors.required" class="error-notification">
+                                            Thời hạn không được để trống!
+                                        </div>
+                                    </div>
+                                    <div *ngIf="submitted && f.duration.valid" class="valid-feedback">
+                                        Dữ liệu hợp lệ!
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group mb-2 row">
+                                <label for="content" class="col-form-label col-md-4 col-xs-12">Nội dung</label>
+                                <div class="col-md-8 col-xs-12">
+                                    <textarea id="content" formControlName="content" class="form-control custom-height"
+                                        placeholder="Nhập nội dung"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-xs-12">
+                            <div class="row">
+                                <div class="col-md-4 col-xs-12">
+                                    <div class="form-group d-flex ">
+                                        <div class="form-check mt-auto">
+                                            <input type="checkbox" class="form-check-input" id="customCheck1"
+                                                formControlName="isTrial">
+                                        </div>
+                                        <label style="padding-bottom: 0px;" class="col-form-label"
+                                            for="customCheck1">Cho phép dùng thử</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-xs-12" *ngIf="loggedInUser.isAdmin">
+                                    <div class="form-group row mb-2">
+                                        <div class="d-flex">
+                                            <div class="form-check mt-auto"><input type="checkbox"
+                                                    class="form-check-input" id="customCheck2" formControlName="isHot">
+                                            </div>
+                                            <label class="col-form-label" style="padding-bottom: 0px;"
+                                                for="customCheck2">
+                                                Gói nổi bật
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row mb-2" *ngIf="loggedInUser.isAdmin">
+                                <label for="officeEditorial" class="col-md-4 col-form-label">Tòa soạn </label>
+                                <div class="col-md-8">
+                                    <ng-select id="officeEditorial" formControlName="editorialIds"
+                                        placeholder="Chọn tòa soạn" bindLabel="text" bindValue="value" [multiple]="true"
+                                        [items]="listEditorOffice">
+                                    </ng-select>
+                                </div>
+                            </div>
+                            <div class="form-group row mb-2">
+                                <label class="col-md-4 col-form-label">Loại </label>
+                                <div class="col-md-8">
+                                    <div class="d-flex flex-wrap">
+                                        <div class="check-radio mb-1">
+                                            <input formControlName="type" [value]="1" type="radio" class="custom-radio"
+                                                id="rdo3" />
+                                            <label class="custom-control-label" for="rdo3">Báo pdf</label>
+                                        </div>
+                                        <div class="check-radio mb-1">
+                                            <input formControlName="type" [value]="2" type="radio" class="custom-radio"
+                                                id="rdo1" />
+                                            <label class="custom-control-label" for="rdo1">Tác giả</label>
+                                        </div>
+                                        <div class="check-radio mb-1">
+                                            <input formControlName="type" [value]="3" type="radio" class="custom-radio"
+                                                id="rdo2" />
+                                            <label class="custom-control-label" for="rdo2">Chuyên mục</label>
+                                        </div>
+                                        <div class="check-radio mb-1">
+                                            <input formControlName="type" [value]="4" type="radio" class="custom-radio"
+                                                id="rdo4" />
+                                            <label class="custom-control-label" for="rdo4">Sự kiện</label>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="submitted && f.type.errors" class="invalid-feedback"
+                                        [ngClass]="{ 'd-block': submitted && f.type.errors }">
+                                        <div *ngIf="f.type.errors.required" class="error-notification">
+                                            Bắt buộc chọn loại!
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row mb-2" *ngIf="formDataPackage.value.type === 2">
+                                <label class="col-md-4 col-form-label">Tác giả</label>
+                                <div class="col-md-8">
+                                    <ng-select formControlName="authorIds" placeholder="Chọn tác giả" bindLabel="text"
+                                        bindValue="value" [multiple]="true" [items]="listAuthor">
+                                    </ng-select>
+                                </div>
+                            </div>
+                            <div class="form-group row mb-2" *ngIf="formDataPackage.value.type === 3">
+                                <label class="col-md-4 col-form-label">Chuyên mục</label>
+                                <div class="col-md-8">
+                                    <ng-select formControlName="categoriesIds" placeholder="Chọn chuyên mục"
+                                        bindLabel="text" bindValue="value" [multiple]="true" [items]="listCategory">
+                                    </ng-select>
+                                </div>
+                            </div>
+                            <div class="form-group row mb-2" *ngIf="formDataPackage.value.type === 4">
+                                <label class="col-md-4 col-form-label">Sự kiện</label>
+                                <div class="col-md-8">
+                                    <ng-select formControlName="eventIds" placeholder="Chọn sự kiện" bindLabel="text"
+                                        bindValue="value" [multiple]="true" [items]="listEvents">
+                                    </ng-select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 col-xs-12">
+                                    <div class="form-group d-flex ">
+                                        <div class="form-check mt-auto">
+                                            <input type="checkbox" class="form-check-input" id="hasAccountTrial"
+                                                formControlName="hasAccountTrial">
+                                        </div>
+                                        <label style="padding-bottom: 0px;" class="col-form-label"
+                                            for="hasAccountTrial">Tài khoản cấp thẻ</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row mb-2" *ngIf="formDataPackage.value.hasAccountTrial">
+                                <label class="col-md-4 col-form-label">Cấp thẻ</label>
+                                <div class="col-md-8">
+                                    <ng-select formControlName="accountOfCardId" placeholder="Chọn tài khoản cấp thẻ"
+                                        bindLabel="text" bindValue="value" [items]="listAccountOfCard">
+                                    </ng-select>
+                                </div>
+                            </div>
+                            <div class="form-group row mb-2">
+                                <label for="order" class="col-md-4 col-form-label">
+                                    Thứ tự
+                                </label>
+                                <div class="col-md-8">
+                                    <input formControlName="order" id="order" class="form-control"
+                                        placeholder="Nhập thứ tự" type="number"
+                                        [ngClass]="{ 'is-valid': submitted && f.order.valid && formDataPackage.value.order , 'is-invalid': submitted && f.order.invalid }" />
+                                    <div *ngIf="submitted && f.order.errors" class="invalid-feedback"
+                                        [ngClass]="{ 'd-block': submitted && f.order.errors }">
+                                        <div *ngIf="f.order.errors.pattern" class="error-notification">
+                                            Thứ tự phải là số nguyên > 0!
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="action-page text-center">
+                        <button type="submit" class="btn btn-success width-md">
+                            <i data-feather="check" appFeatherIcon></i>
+                            {{isUpdate ? 'Cập nhật' : 'Thêm mới'}}
+                        </button>
+                        <button type="button" (click)="onBack()" class="btn btn-danger width-md"><i
+                                data-feather="x-circle" appFeatherIcon></i>Hủy bỏ
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</block-ui>

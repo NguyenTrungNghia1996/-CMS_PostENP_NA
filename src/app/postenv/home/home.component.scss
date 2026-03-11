@@ -1,0 +1,20 @@
+.icon-dual {
+    fill: none;
+}
+
+.table-number-kh-use {
+    border: 1px solid #ccc;
+    background: #fff;
+    border-radius: 5px;
+}
+
+.match-height {
+    >[class*='col'] {
+        display: flex;
+        flex-flow: column;
+
+        >.card {
+            flex: 1 1 auto;
+        }
+    }
+}

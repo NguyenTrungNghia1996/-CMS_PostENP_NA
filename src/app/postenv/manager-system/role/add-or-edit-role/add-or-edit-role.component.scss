@@ -1,0 +1,79 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+app-add-or-edit-role {
+    table {
+        width: 100%;
+    }
+
+    table thead {
+        background: #eee;
+    }
+
+    .childre-permission {
+        padding-left: 35px;
+        padding-bottom: 10px;
+
+        svg {
+            width: 20px !important;
+        }
+
+        .form-check {
+            margin-right: 15px;
+        }
+    }
+
+    .select-menu {
+        .custom-padding {
+            padding-left: 20px;
+        }
+    }
+
+    .menu-select {
+        padding: 10px;
+
+        svg {
+            width: 20px !important;
+            height: 20px !important;
+        }
+
+        .icon-arrow {
+            padding: 0 2px;
+            background: #eee;
+            margin-left: 10px;
+            border-radius: 6px;
+        }
+    }
+
+    .acction-page {
+        .acction-add {
+            margin-right: 10px;
+        }
+    }
+
+    .cursor-pointer {
+        cursor: pointer !important;
+    }
+
+    @media only screen and (max-width: 1366px) {
+        .col-form-label {
+            white-space: nowrap !important;
+        }
+    }
+
+    .header-title {
+        font-size: 18px !important;
+        text-transform: none !important;
+    }
+
+
+    .flex-form-role {
+        display: flex;
+        gap: 15px;
+        width: 100%;
+        align-items: flex-end;
+
+        .form-group {
+            width: 25%;
+        }
+    }
+}

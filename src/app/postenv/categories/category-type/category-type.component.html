@@ -1,0 +1,171 @@
+<app-page-title [breadcrumbItems]="pageTitle" title="Quản lý chuyên mục"></app-page-title>
+<block-ui>
+    <div class="card">
+        <div class="card-body">
+            <div class="body-header">
+                <div class="box-search">
+                    <div class="input-group">
+                        <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                            [(ngModel)]="pageModel.keyWord" (keyup.enter)="getListCategoryType()">
+                        <button class="btn input-group-text" type="button" (click)="getListCategoryType()">
+                            <i class="uil uil-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="box-action">
+                    <button type="button" class="btn btn-primary width-md" rippleEffect
+                        (click)="getFormCategoryType(modalCategoryType)">
+                        <i data-feather='plus' appFeatherIcon></i>Thêm mới
+                    </button>
+                </div>
+            </div>
+            <div class="data-table-link mt-2">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <ngx-datatable class="bootstrap core-bootstrap" [rows]="pageModel.result"
+                                [columnMode]="ColumnMode.flex" [headerHeight]="50" [footerHeight]="0" rowHeight="auto"
+                                [scrollbarH]="true" [selectionType]="SelectionType.checkbox"
+                                [treeFromRelation]="'parentId'" [treeToRelation]="'id'"
+                                (treeAction)="onTreeAction($event)" [messages]="{emptyMessage: 'Không có dữ liệu.'}">
+                                <ngx-datatable-column [width]="100" name="Tên" [sortable]="false" [isTreeColumn]="true"
+                                    [flexGrow]="2">
+                                    <ng-template let-row="row" ngx-datatable-cell-template>
+                                        <div style="display: flex; align-items: center; gap: 10px">
+                                            <img *ngIf="row.image" [src]="baseUrl + row.image" width="30">
+                                            {{row.name}}
+                                        </div>
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column style="justify-content: center;" name="Mô tả" [sortable]="false"
+                                    [flexGrow]="1">
+                                    <ng-template let-row="row" ngx-datatable-cell-template>
+                                        {{row.description}}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column class="text-center" name="Số bài viết theo chuyên mục"
+                                    [sortable]="false" [flexGrow]="2">
+                                    <ng-template class="text-center" let-row="row" ngx-datatable-cell-template>
+                                        {{row.countNewspaper}}
+                                    </ng-template>
+                                </ngx-datatable-column>
+                                <ngx-datatable-column name="" [sortable]="false" [flexGrow]="0.5">
+                                    <ng-template let-row="row" ngx-datatable-cell-template>
+                                        <ng-container>
+                                            <div class="align-self-center" ngbDropdown>
+                                                <a ngbDropdownToggle class="arrow-none text-muted"
+                                                    href="javascript:void(0)" aria-expanded="false">
+                                                    <i class="uil uil-ellipsis-v"></i>
+                                                </a>
+                                                <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                    <a href="javascript:void(0);" ngbDropdownItem
+                                                        (click)="getDetailCategoryType(modalCategoryType, row.id)">
+                                                        <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                                    </a>
+                                                    <a href="javascript:void(0);" ngbDropdownItem
+                                                        (click)="onConfirmDeleteById(row.id)">
+                                                        <i class="uil uil-trash me-2"></i>Xóa
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+                                    </ng-template>
+                                </ngx-datatable-column>
+                            </ngx-datatable>
+                            <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                                <div>
+                                    {{pageModel.totalRecords}} bản ghi
+                                </div>
+                                <ngb-pagination class="pagination-rounded" [collectionSize]="pageModel.totalRecords"
+                                    [(page)]="pageModel.page" [maxSize]="3" [rotate]="true"
+                                    [pageSize]="pageModel.pageSize" (pageChange)="onPageChange($event)">
+                                </ngb-pagination>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+
+<ng-template #modalCategoryType let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" idF="modalLabel">
+            {{(isUpdate ? 'Cập nhật' : 'Thêm mới')}} chuyên mục
+        </h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+        <form [formGroup]="modalFormCategoryType" (ngSubmit)="onSubmit()" class="form-horizontal needs-validation">
+            <div class="row">
+                <div class="col-6">
+                    <div class="mb-1">
+                        <label class="form-label" for="image">Icon <span class="text-danger">(*)</span></label>
+                        <input type="file" id="image" accept="image/*" (change)="onPdfProgress($event)"
+                            class="form-control" placeholder="Icon" />
+                    </div>
+                </div>
+                <div class="col-6" style="display: flex; align-items: flex-end;">
+                    <div class="preview-icon" *ngIf="f_value.image">
+                        <img [src]="baseUrl + f_value.image" width="30" />
+                        <button type="button" (click)="deleteImage()">Xóa</button>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="mb-1">
+                        <label class="form-label" for="name">Tên chuyên mục <span class="text-danger">(*)</span></label>
+                        <input id="name" formControlName="name" required class="form-control"
+                            placeholder="Nhập tên chuyên mục" maxlength="100"
+                            [ngClass]="{ 'is-valid': submitted && f.name.valid , 'is-invalid': submitted && f.name.invalid }" />
+                        <div *ngIf="submitted && f.name.valid" class="valid-feedback">
+                            Dữ liệu hợp lệ!
+                        </div>
+                        <div *ngIf="submitted && f.name.invalid" class="invalid-feedback">
+                            Tên chuyên mục không được để trống!
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    <div class="mb-1">
+                        <label class="form-label" for="order">Thứ tự</label>
+                        <input id="order" formControlName="order" class="form-control" placeholder="Nhập thứ tự"
+                            type="number" maxlength="100"
+                            [ngClass]="{ 'is-valid': submitted && f.order.valid && modalFormCategoryType.value.order , 'is-invalid': submitted && f.order.invalid }" />
+                        <div *ngIf="submitted && f.order.valid" class="valid-feedback">
+                            Dữ liệu hợp lệ!
+                        </div>
+                        <div *ngIf="submitted && f.order.invalid" class="invalid-feedback">
+                            Thứ tự không hợp lệ!
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    <div class="mb-1">
+                        <label class="form-label" for="ParentId">Cấp cha</label>
+                        <ng-select placeholder="Chọn cấp cha" formControlName="parentId" [items]="lstParent"
+                            bindLabel="name" bindValue="id"></ng-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="mb-1">
+                        <label class="form-label" for="description">Mô tả</label>
+                        <textarea id="description" formControlName="description"
+                            class="form-control custom-height-textarea" placeholder="Nhập mô tả"
+                            maxlength="100"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-success width-md" rippleEffect>
+                    <i data-feather='check' appFeatherIcon></i>
+                    {{(isUpdate ? "Cập nhật" : "Thêm mới")}}
+                </button>
+                <button type="button " class="btn btn-danger width-md" (click)="modal.dismiss('Cross click')">
+                    <i data-feather='x-circle' appFeatherIcon></i>
+                    Hủy bỏ
+                </button>
+            </div>
+        </form>
+    </div>
+</ng-template>

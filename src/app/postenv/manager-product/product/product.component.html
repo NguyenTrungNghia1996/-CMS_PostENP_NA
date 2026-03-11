@@ -1,0 +1,103 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Quản lý danh mục sản phẩm"></app-page-title>
+    <div class="page-manager-account">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="box-search">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                   [(ngModel)]="pageModel.keyWord" (keyup.enter)="listProduct()">
+                            <button class="btn input-group-text" type="button" (click)="listProduct()">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="box-action">
+                        <button type="button" class="btn btn-primary width-md" rippleEffect
+                                [routerLink]="'/manager-product/product/add'">
+                            <i data-feather="plus" appFeatherIcon></i>Thêm mới
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table id="advancd-table" class="table table-bordered table-stripd mt-3">
+                        <thead>
+                        <tr>
+                            <th style="width: 40px" class="text-center">STT</th>
+                            <th style="width: 50px">Ảnh</th>
+                            <th>Mã sản phẩm</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Danh mục</th>
+                            <th>Nhãn hàng</th>
+                            <th style="width: 97px">Mệnh giá</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr *ngFor="let item of pageModel.result; let i = index">
+                            <td class="text-center"><span>{{i + pageModel.firstItemOnPage}}</span></td>
+                            <td class="image-table"><img width="40" *ngIf="item.image" [src]="baseUrl + item.image"/>
+                            </td>
+                            <td> {{item.productCode}} </td>
+                            <td> {{item.name}} </td>
+                            <td> {{item.categories.join(', ')}} </td>
+                            <td> {{item.brands.join(', ')}} </td>
+                            <td style="width: 150px"> {{item.price | number}} VNĐ</td>
+                            <td class="btn-action-table">
+                                <ng-container>
+                                    <div class="align-self-center" ngbDropdown>
+                                        <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                           aria-expanded="false">
+                                            <i class="uil uil-ellipsis-v"></i>
+                                        </a>
+                                        <div class="dropdown-menu-end" ngbDropdownMenu>
+                                            <a routerLink="/manager-product/product/update/{{item.id}}"
+                                               ngbDropdownItem>
+                                                <i class="uil uil-edit-alt me-2"></i>
+                                                Cập nhật
+                                            </a>
+                                            <a href="javascript:void(0);" ngbDropdownItem
+                                               (click)="onDeleteBookConfirm(item)">
+                                                <i class="uil uil-trash me-2"></i>
+                                                Xóa
+                                            </a>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div class="d-flex flex-wrap justify-content-center align-items-center justify-content-md-between">
+                        <div>
+                            {{pageModel.totalItemCount}} bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded custom-pagination"
+                                        [collectionSize]="pageModel.totalItemCount" [(page)]="pageModel.pageNumber"
+                                        [maxSize]="3"
+                                        [rotate]="true" [pageSize]="pageModel.pageSize" (pageChange)="paginate($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+<ng-template #addOrEditModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">Thêm mới sản phẩm</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body" id="modal-add-edit">
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-success width-md" rippleEffect>
+            <i data-feather="check" appFeatherIcon></i> Lưu
+        </button>
+        <button type="button" class="btn btn-danger width-md" (click)="modal.dismiss('Cross click') "
+                routerLink="/manager-product/product">
+            <i data-feather="x-circle" appFeatherIcon></i> Hủy bỏ
+        </button>
+    </div>
+</ng-template>

@@ -1,0 +1,80 @@
+@import "~quill/dist/quill.core.css";
+@import "~quill/dist/quill.bubble.css";
+@import "~quill/dist/quill.snow.css";
+
+app-monthly-revenue {
+    .page-title-right {
+        width: 70%;
+        display: flex;
+        justify-content: flex-end;
+
+        .cus-calendar {
+            position: relative;
+            min-width: 250px !important;
+            margin-right: 20px !important;
+
+            .btn-calendar {
+                position: absolute;
+                top: 6px;
+                right: 10px;
+                border: none;
+                background: none;
+            }
+
+            .btn-calendar-clear {
+                position: absolute;
+                top: 6px;
+                right: 30px;
+                border: none;
+                background: none;
+            }
+
+            .cus-date-range {
+                position: absolute;
+                top: 0;
+                left: 0;
+                z-index: -1;
+            }
+
+            button:focus {
+                outline: none;
+            }
+        }
+    }
+
+    .btn-calendar :hover {
+        cursor: pointer;
+    }
+
+    .btn-calendar-clear :hover {
+        cursor: pointer;
+    }
+
+    .match-height {
+        > [class*="col"] {
+            display: flex;
+            flex-flow: column;
+
+            > .card {
+                flex: 1 1 auto;
+            }
+        }
+    }
+
+    .pagination {
+        justify-content: end !important;
+    }
+
+    .tbl-doanh-thu {
+        border: 1px solid #ccc;
+        background: #fff;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        .tbl-doanh-thu-header {
+            text-transform: uppercase;
+            padding: 10px;
+            font-weight: 600;
+            border-bottom: 1px solid #ccc;
+        }
+    }
+}

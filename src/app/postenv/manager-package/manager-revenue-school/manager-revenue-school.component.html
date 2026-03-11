@@ -1,0 +1,364 @@
+<app-page-title [breadcrumbItems]="pageTitle" title="Quản lý doanh thu gói trường học"></app-page-title>
+
+<block-ui>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="body-header">
+                        <div style="width: 100%;">
+                            <div class="box-search">
+                                <input style="max-width: 400px; margin-right: 10px;" (keyup.enter)="getListRevenue()"
+                                    type="search" [(ngModel)]="pagingModel.keyWord" class="form-control mb-1"
+                                    placeholder="Nhập mã code, họ tên, sđt hoặc email..." (blur)="getListRevenue()">
+                                <div class="input-group" *ngIf="isAdmin">
+                                    <ng-select [multiple]="false" bindLabel="text"
+                                        [(ngModel)]="pagingModel.editorialOfficeId" id="editorialOfficeNameId"
+                                        bindValue="value" placeholder="Chọn toà soạn" [items]="listEditorOffice"
+                                        (change)="getListRevenue()">
+                                    </ng-select>
+                                </div>
+                                <button type="button" class="btn btn-primary" (click)="getListRevenue()"
+                                    style="margin-bottom: 8px; padding: 6px 10px;">Tìm kiếm</button>
+                            </div>
+                            <div class="box-search">
+                                <div class="cus-calendar">
+                                    <input placeholder="Chọn ngày" readonly type="text" class="form-control"
+                                        [(ngModel)]="date" />
+                                    <div *ngIf="date.length > 0" class="btn-calendar-clear" type="button"
+                                        (click)="onGetAll()">
+                                        <i class="uil uil-times"></i>
+                                    </div>
+                                    <div class="btn-calendar" (click)="DateRange.click()">
+                                        <i class="uil uil-calendar-alt"></i>
+                                    </div>
+                                    <input #DateRange class="form-control cus-date-range" type="text" daterangepicker
+                                        [options]="options" (selected)="selectedDate($event)" />
+                                </div>
+                                <label class="radio-inline">
+                                    <input (change)="getListRevenue()" [(ngModel)]="pagingModel.type" type="radio"
+                                        name="type" id="type_all" [value]="0"> Tất cả
+                                </label>
+                                <label class="radio-inline">
+                                    <input (change)="getListRevenue()" [(ngModel)]="pagingModel.type" type="radio"
+                                        name="type" id="type_onepay" [value]="1"> Cổng thanh toán
+                                </label>
+                                <label class="radio-inline">
+                                    <input (change)="getListRevenue()" [(ngModel)]="pagingModel.type" type="radio"
+                                        name="type" id="type_chuyen_khoan" [value]="2"> Chuyển khoản
+                                </label>
+                                <label class="radio-inline">
+                                    <input (change)="getListRevenue()" [(ngModel)]="pagingModel.type" type="radio"
+                                        name="type" id="type_ma_code" [value]="3"> Mã code
+                                </label>
+                            </div>
+                        </div>
+                        <div class="box-action">
+                            <button *ngIf="isAdmin" (click)="openDialogUpload(revenueModal);" type="button"
+                                class="btn btn-primary width-md" rippleEffect>
+                                <i data-feather="upload-cloud" appFeatherIcon></i>Kiểm tra dữ liệu Onepay
+                            </button>
+                            <button (click)="onGetExportFile()" type="button" class="btn btn-primary width-md"
+                                rippleEffect>
+                                <i data-feather="download-cloud" appFeatherIcon></i>Xuất file
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="advancd-table" class="table table-bordered table-striped mt-3">
+                            <thead>
+                                <tr>
+                                    <td [attr.colspan]="isAdmin ? 9 : 5" class="text-right">
+                                        <b>Tổng số tiền</b>
+                                    </td>
+                                    <td class="text-right" colspan="2">
+                                        <span>
+                                            <b>{{totalMoney | number}}</b>
+                                        </span>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <th>Cơ quan phát hành</th>
+                                    <th>Gói</th>
+                                    <th>Hình thức</th>
+                                    <th>Thời gian</th>
+                                    <th style="width: 120px;">Mã</th>
+                                    <th *ngIf="isAdmin">Họ tên</th>
+                                    <th *ngIf="isAdmin">Email</th>
+                                    <th *ngIf="isAdmin">SĐT</th>
+                                    <th style="width: 120px;">Trạng thái</th>
+                                    <th style="width: 80px;">Số lượng</th>
+                                    <th style="width: 140px;">Giá gói</th>
+                                    <th style="width: 60px;"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let item of pagingModel.result; let i = index">
+                                    <td>{{item.editorialName}}</td>
+                                    <td>{{item.name}}</td>
+                                    <td>
+                                        <span *ngIf="item.isOnepay == 'CODE'">
+                                            Mã code
+                                        </span>
+                                        <span *ngIf="item.isOnepay == 'ENP'" title="{{item.merchTxnRef}}">
+                                            Chuyển khoản
+                                        </span>
+                                        <a href="javascript:void(0);" *ngIf="item.isOnepay == 'ONEPAY'"
+                                            (click)="onViewQueryDR(QueryDRInfo, item.id)">
+                                            <span>
+                                                Cổng thanh toán
+                                            </span>
+                                        </a>
+                                    </td>
+                                    <td>{{item.dateCreate | date:'dd/MM/yy HH:mm'}}</td>
+                                    <td>
+                                        <span class="ellip-clamp" title="{{item.merchTxnRef}}">
+                                            {{item.merchTxnRef}}
+                                        </span>
+                                    </td>
+                                    <td *ngIf="isAdmin">
+                                        <a href="javascript:void(0);"
+                                            (click)="onViewDetailCustomer(customerDetail, item.userId)">{{item.fullName}}<br /><span>{{item.office}}</span>
+                                        </a>
+                                    </td>
+                                    <td *ngIf="isAdmin">{{item.email}}</td>
+                                    <td *ngIf="isAdmin">{{item.phone}}</td>
+                                    <td [ngSwitch]="item.paymentStatus">
+                                        <span *ngSwitchCase="'0'" class="bg-warning badge">
+                                            Chờ xác nhận
+                                        </span>
+                                        <span *ngSwitchCase="'1'" class="bg-info badge">
+                                            Chưa thanh toán
+                                        </span>
+                                        <span *ngSwitchCase="'2'" class="bg-success badge">
+                                            Đã thanh toán
+                                        </span>
+                                        <span *ngSwitchCase="'3'" class="bg-danger badge">
+                                            Hết hạn
+                                        </span>
+                                        <span *ngSwitchCase="'4'" class="bg-danger badge">
+                                            Thất bại
+                                        </span>
+                                        <span *ngSwitchCase="'5'" class="bg-secondary badge">
+                                            Pending
+                                        </span>
+                                    </td>
+                                    <td>{{item.total}}</td>
+                                    <td class="text-right">{{item.price | number}}</td>
+                                    <td class="text-center col-action">
+                                        <a *ngIf="isAdmin && item.paymentStatus === 0 && item.isOnepay == 'ENP'"
+                                            href="javascript:void(0);" [title]="'Duyệt thanh toán'"
+                                            (click)="confirmPayment(item)">
+                                            <i class="uil uil-check me-2"></i>
+                                        </a>
+                                        <button *ngIf="item.paymentStatus === 2 && item.isOnepay == 'ONEPAY'"
+                                            type="button" (click)="onViewQueryDR(QueryDRInfo, item.id)">
+                                            <i class="uil uil-search"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div
+                            class="d-flex flex-wrap justify-content-center align-items-center justify-content-md-between">
+                            <div>
+                                {{pagingModel.totalRecords}} bản ghi
+                            </div>
+                            <ngb-pagination class="pagination-rounded custom-pagination"
+                                [collectionSize]="pagingModel.totalRecords" [(page)]="pagingModel.page" [maxSize]="3"
+                                [rotate]="true" [pageSize]="pagingModel.pageSize" (pageChange)="paginate($event)">
+                            </ngb-pagination>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+
+<ng-template #QueryDRInfo let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Thông tin giao dịch</h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')">
+        </button>
+    </div>
+    <div class="modal-body">
+        <table class="table table-bordered">
+            <tbody>
+                <tr>
+                    <td colspan="2">Giao dịch {{queryDRInfo.vpc_DRExists == 'Y' ? 'có' : 'không'}} tồn tại</td>
+                </tr>
+                <tr>
+                    <td>Mã giao dịch</td>
+                    <td>
+                        {{queryDRInfo.vpc_MerchTxnRef}}
+                    </td>
+                </tr>
+                <tr>
+                    <td>Trạng thái</td>
+                    <td>
+                        <div [ngSwitch]="queryDRInfo.vpc_TxnResponseCode">
+                            <div [ngSwitch]="queryDRInfo.vpc_TxnResponseCode">
+                                <div *ngSwitchCase="0"> Thanh toán thành công</div>
+                                <div *ngSwitchCase="100"> Giao dịch đang tiến hành hoặc chưa thanh toán</div>
+                                <div *ngSwitchCase="300"> Pending</div>
+                                <div *ngSwitchDefault> Thanh toán không thành công</div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Số tiền</td>
+                    <td>{{queryDRInfo.vpc_Amount / 100 | number}}</td>
+                </tr>
+                <tr>
+                    <td colspan="2">{{queryDRInfo.vpc_Message}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-danger width-md" (click)="modal.close('Close click')">
+            <i data-feather="x-circle" appFeatherIcon></i> Đóng
+        </button>
+    </div>
+</ng-template>
+
+<ng-template #customerDetail let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Thông tin bạn đọc</h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')">
+        </button>
+    </div>
+    <div class="modal-body" id="customer-detail">
+        <app-view-detail-customer [idCustomer]="idCustomer"></app-view-detail-customer>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-danger width-md" (click)="modal.close('Close click')">
+            <i data-feather="x-circle" appFeatherIcon></i> Đóng
+        </button>
+    </div>
+</ng-template>
+
+<ng-template #revenueModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Thông tin đối soát</h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')">
+        </button>
+    </div>
+    <form [formGroup]="formDataImport" (ngSubmit)="onUploadFileRevenue()">
+        <div class="modal-body">
+            <div class="form-row row">
+                <div class="form-group col-md-4">
+                    <input type="file" (change)="onSelect($event)"
+                        accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                        #fileUpload>
+                </div>
+                <div class="form-group col-md-2">
+                    <label for="startDataLocation">Dòng bắt đầu dữ liệu</label>
+                    <input type="number" formControlName="startDataLocation" class="form-control" id="startDataLocation"
+                        placeholder="Dòng bắt đầu dữ liệu">
+                </div>
+                <div class="form-group col-md-2">
+                    <label for="endDataLocation">Dòng kết thúc dữ liệu</label>
+                    <input type="number" formControlName="endDataLocation" class="form-control" id="endDataLocation"
+                        placeholder="Dòng kêt thúc dữ liệu">
+                </div>
+                <div class="form-group col-md-2">
+                    <label for="startDataLocation">Thời gian</label>
+                    <div class="cus-calendar">
+                        <input placeholder="Chọn ngày" readonly type="text" class="form-control"
+                            [(ngModel)]="fromToDate" formControlName="fromToDate" />
+                        <div *ngIf="fromToDate.length > 0" class="btn-calendar-clear" type="button"
+                            (click)="onRemoveFromToDate()">
+                            <i class="uil uil-times"></i>
+                        </div>
+                        <div class="btn-calendar" (click)="DateRange.click()">
+                            <i class="uil uil-calendar-alt"></i>
+                        </div>
+                        <input #DateRange class="form-control cus-date-range" type="text" daterangepicker
+                            formControlName="fromToDateRange" [options]="options"
+                            (selected)="selectedCompareDate($event)" />
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="dataUpload.length > 0">
+                <button (click)="exportFileUpload()" type="button" class="btn btn-primary width-md" rippleEffect>
+                    <i data-feather="download-cloud" appFeatherIcon></i>Xuất file
+                </button>
+            </div>
+            <table class="table table-bordered mt-3">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Merchant ID</th>
+                        <th>Mã giao dịch</th>
+                        <th>Mã đơn hàng</th>
+                        <th>Mã thanh toán</th>
+                        <th>Thời gian giao dịch</th>
+                        <th>Ngân hàng</th>
+                        <th>Loại giao dịch</th>
+                        <th>Loại dịch vụ</th>
+                        <th>Giá trị GD</th>
+                        <th>Phí TTT</th>
+                        <th>Phí XLGD</th>
+                        <th>Tổng phí</th>
+                        <th>Tổng tiền tạm ứng</th>
+                        <th></th>
+                    </tr>
+                    <tr>
+                        <th>No</th>
+                        <th>Merchant ID</th>
+                        <th>Transaction ID</th>
+                        <th>Order Reference</th>
+                        <th>Merchant Trans. Ref.</th>
+                        <th>Transaction date</th>
+                        <th>Bank ID</th>
+                        <th>Transaction Type</th>
+                        <th>Pay channel</th>
+                        <th>Transaction Amount</th>
+                        <th>Percent fee</th>
+                        <th>Fix fee</th>
+                        <th>Total fee</th>
+                        <th>Total advance amount</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let item of dataUpload">
+                        <tr [ngClass]="item.status == 1 ? 'row-success' : 'row-warning'">
+                            <td class="text-center">{{item.no}}</td>
+                            <td>{{item.merchantID}}</td>
+                            <td>{{item.transactionID}}</td>
+                            <td>{{item.orderReference}}</td>
+                            <td>{{item.merchantTransRef}}</td>
+                            <td>{{item.transactionDate | date : 'hh:mm dd/MM/yyyy'}}</td>
+                            <td>{{item.bankID}}</td>
+                            <td>{{item.transactionType}}</td>
+                            <td>{{item.payChannel}}</td>
+                            <td class="text-end">{{item.transactionAmount | number}}</td>
+                            <td class="text-end">{{item.percentFee}}</td>
+                            <td class="text-end">{{item.fixFee | number}}</td>
+                            <td class="text-end">{{item.totalFee | number}}</td>
+                            <td class="text-end">{{item.totalAdvanceAmount | number}}</td>
+                            <td>
+                                {{item.status == 1 ? 'Chính xác' : (item.status == 2 ? "Không có trong file" : "Không có
+                                trong hệ thống")}}
+                            </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </table>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-success width-md" rippleEffect>
+                <i data-feather='check' appFeatherIcon></i>
+                Kiểm tra dữ liệu
+            </button>
+            <button type="button" class="btn btn-danger width-md" (click)="modal.close('Close click')">
+                <i data-feather="x-circle" appFeatherIcon></i> Đóng
+            </button>
+        </div>
+    </form>
+</ng-template>

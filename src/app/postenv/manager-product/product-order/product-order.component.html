@@ -1,0 +1,153 @@
+<app-page-title [breadcrumbItems]="pageTitle" title="Quản lý đơn hàng"></app-page-title>
+<block-ui>
+    <div class="row">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="box-search">
+                        <div class="input-group">
+                            <input type="search" class="form-control"
+                                   placeholder="Nhập mã đơn hàng hoặc tên KH để tìm kiếm ..."
+                                   [(ngModel)]="pagingModel.keyWord" (keyup.enter)="getListOrder()">
+                            <button class="btn input-group-text" type="button" (click)="getListOrder()">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>
+                        <div class="cus-calendar">
+                            <input placeholder="Chọn ngày" readonly type="text" class="form-control"
+                                   [(ngModel)]="date" />
+                            <div *ngIf="date.length > 0" class="btn-calendar-clear" type="button" (click)="onGetAll()">
+                                <i class="uil uil-times"></i>
+                            </div>
+                            <div class="btn-calendar" (click)="DateRange.click()">
+                                <i class="uil uil-calendar-alt"></i>
+                            </div>
+                            <input #DateRange class="form-control cus-date-range" type="text" daterangepicker
+                                   [options]="options" (selected)="selectedDate($event)" />
+                        </div>
+                        <div class="input-group">
+                            <ng-select placeholder="Chọn trạng thái" [(ngModel)]="pagingModel.status"
+                                       (change)="getListOrder()">
+                                <ng-option [value]="1">Chờ duyệt</ng-option>
+                                <ng-option [value]="2">Duyệt đơn hàng</ng-option>
+                                <ng-option [value]="3">Hủy đơn hàng</ng-option>
+                                <ng-option [value]="99">Xác nhận thành công</ng-option>
+                            </ng-select>
+                        </div>
+                    </div>
+                    <div class="box-action">
+                        <button (click)="onGetExportFile()" type="button" class="btn btn-primary width-md" rippleEffect>
+                            <i data-feather="download-cloud" appFeatherIcon></i>
+                            Export file
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table id="advancd-table" class="table table-bordered table-stripd mt-3">
+                        <thead>
+                        <tr>
+                            <th style="width: 80px" class="text-center">STT</th>
+                            <th>Đơn hàng</th>
+                            <th>Người đặt</th>
+                            <th>Tổng tiền</th>
+                            <th>Ngày đặt</th>
+                            <th>Loại thanh toán</th>
+                            <th>Trạng thái</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr *ngFor="let item of pagingModel.result; let i = index">
+                            <td class="text-center">
+                                <span>{{i + pagingModel.firstItemOnPage}}</span>
+                            </td>
+                            <td>{{item.code}}</td>
+                            <td>{{item.fullName}}</td>
+                            <td>{{item.total | number}}</td>
+                            <td>{{item.dateCreate | date : 'dd/MM/YYYY - HH:mm'}}</td>
+                            <td>
+                                <p *ngIf="item.paymentType == 1">Chuyển khoản ngân hàng</p>
+                                <p *ngIf="item.paymentType == 2">Thanh toán OnePay</p>
+                                <p *ngIf="item.paymentType == 3">COD</p>
+                            </td>
+                            <td>
+                                <span class="badge bg-warning" *ngIf="item.status === 1">Chờ duyệt</span>
+                                <span class="badge bg-info" *ngIf="item.status === 2">Duyệt đơn hàng</span>
+                                <span class="badge bg-danger" *ngIf="item.status === 3">Hủy đơn hàng</span>
+                                <span class="badge bg-success" *ngIf="item.status === 99">Xác nhận thành công</span>
+                            </td>
+                            <td class="text-center">
+                                <ng-container>
+                                    <div class="align-self-center" ngbDropdown>
+                                        <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                           aria-expanded="false">
+                                            <i class="uil uil-ellipsis-v"></i>
+                                        </a>
+                                        <div class="dropdown-menu-end" ngbDropdownMenu>
+                                            <a href="javascript:void(0);" ngbDropdownItem *ngIf="item.status == 1"
+                                               (click)="confirm(item)">
+                                                <i class="uil uil-check me-2"></i>Duyệt đơn hàng
+                                            </a>
+                                            <a href="javascript:void(0);" ngbDropdownItem *ngIf="item.status == 1"
+                                               (click)="rejectOrder(item)">
+                                                <i class="uil uil-times me-2"></i>Từ chối đơn hàng
+                                            </a>
+                                            <a href="javascript:void(0);" ngbDropdownItem *ngIf="item.status == 2"
+                                               (click)="submitOrder(item)">
+                                                <i class="uil uil-favorite me-2"></i>Xác nhận thành công
+                                            </a>
+                                            <a href="javascript:void(0);" ngbDropdownItem
+                                               (click)="onOpenDialog(FormModal, item.id)">
+                                                <i class="uil uil-invoice me-2"></i>Chi tiết đơn hàng
+                                            </a>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div class="d-flex flex-wrap justify-content-center align-items-center justify-content-md-between">
+                        <div>
+                            {{pagingModel.totalRecords}} bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded custom-pagination"
+                                        [collectionSize]="pagingModel.totalRecords" [(page)]="pagingModel.page" [maxSize]="3"
+                                        (pageChange)="paginate($event)" [rotate]="true" [pageSize]="pagingModel.pageSize">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+<ng-template #FormModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">Chi tiết đơn hàng #{{orderById.code}}</h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+        <div id="get_item_cart">
+            <ul style="padding: 0;margin: 0;max-height: 350px;overflow: auto">
+                <ng-container *ngFor="let item of bookDetail">
+                    <li class="cart-top">
+                        <div class="cart-top-image">
+                            <img src="{{baseUrl + item.image}}" (error)="errorHandler($event)" alt="{{item.name}}">
+                        </div>
+                        <div class="cart-top-info">
+                            <p>{{item.name}}</p>
+                            <span class="cart-top-qty">x {{item.total}} </span>
+                            <span class="cart-top-price red" *ngIf="item.promotionPrice">{{item.promotionPrice |
+                                number}}
+                                <u>đ</u> </span>
+                            <span class="cart-top-price red" *ngIf="!item.promotionPrice">{{item.price | number}}
+                                <u>đ</u> </span>
+                        </div>
+                    </li>
+                </ng-container>
+            </ul>
+            <p class="border-top cart-top-total d-flex justify-content-between">Tổng cộng : <span
+                    class="red">{{totalPrice | number}}<u>đ</u></span></p>
+        </div>
+    </div>
+</ng-template>

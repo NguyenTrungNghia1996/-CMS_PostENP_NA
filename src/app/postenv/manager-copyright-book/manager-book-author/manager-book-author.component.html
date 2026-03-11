@@ -1,0 +1,233 @@
+<app-page-title [breadcrumbItems]="pageTitle" title="Quản lý tác giả"></app-page-title>
+<block-ui>
+    <div class="card">
+        <div class="card-body">
+            <div class="body-header">
+                <div class="box-search">
+                    <div class="input-group">
+                        <input type="search" class="form-control" placeholder="Nhập tên tác giả"
+                            [(ngModel)]="authorList.keyWord" (keyup.enter)="onGetAuthorList()">
+                        <button class="btn input-group-text" type="button" (click)="onGetAuthorList()">
+                            <i class="uil uil-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="box-action">
+                    <button type="button" class="btn btn-primary width-md"
+                        (click)="onGetFormAddOrEditAuthor(AuthorModal, 0)">
+                        <i data-feather="plus" class="icon-dual" appFeatherIcon></i>
+                        Thêm mới
+                    </button>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-striped mb-0 table-bordered mt-3">
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;" class="text-center">STT</th>
+                            <th>Ảnh</th>
+                            <th>Tên tác giả</th>
+                            <th>Số điện thoại</th>
+                            <th>Email</th>
+                            <th>Địa chỉ</th>
+                            <th style="width: 100px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let author of authorList.result; let i = index">
+                            <td class="text-center">{{i + authorList.firstItemOnPage}}</td>
+                            <td class="img-table">
+                                <img *ngIf="author.image" [src]="baseUrl + author.image"
+                                    (error)="errorHandler($event)" />
+                            </td>
+                            <td>{{author.fullName}}</td>
+                            <td>{{author.phone}}</td>
+                            <td>{{author.email}}</td>
+                            <td>{{author.address}}</td>
+                            <td class="btn-action-table">
+                                <ng-container>
+                                    <div class="align-self-center" ngbDropdown>
+                                        <a ngbDropdownToggle class="arrow-none text-muted" aria-expanded="false">
+                                            <i class="uil uil-ellipsis-v"></i>
+                                        </a>
+                                        <div class="dropdown-menu-end" ngbDropdownMenu>
+                                            <a ngbDropdownItem
+                                                (click)="onGetFormAddOrEditAuthor(AuthorModal, author.id)">
+                                                <i class="uil uil-edit-alt me-2"></i>
+                                                Cập nhật
+                                            </a>
+                                            <a ngbDropdownItem (click)="onDeleteAuthor(author)">
+                                                <i class="uil uil-trash me-2"></i>
+                                                Xóa
+                                            </a>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                    <div>
+                        {{authorList.totalItemCount}} bản ghi
+                    </div>
+                    <ngb-pagination class="pagination-rounded custom-pagination"
+                        [collectionSize]="authorList.totalItemCount" [(page)]="authorList.pageNumber" [maxSize]="3"
+                        [rotate]="true" [pageSize]="authorList.pageSize" (pageChange)="onPageChange($event)">
+                    </ngb-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+
+<ng-template #AuthorModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">
+            {{(isUpdate ? "Cập nhật" : "Thêm mới")}} tác giả
+        </h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+        <form [formGroup]="formDataAuthor" (ngSubmit)="onAddOrEdit()" class="form-horizontal needs-validation">
+            <div class="row author-info-fields">
+                <div class="col-lg-4 col-md-12">
+                    <div class="author-ava">
+                        <div class="author-ava-title">
+                            <label>Ảnh tác giả</label>
+                        </div>
+                        <div class="author-img-content mt-2">
+                            <a target="_blank" [href]="currentImage">
+                                <img class="content-img" [src]="currentImage" (error)="errorHandler($event)" />
+                            </a>
+                        </div>
+                    </div>
+                    <div class="author-img-select">
+                        <input (change)="onSelect($event)" accept="image/png, image/gif, image/jpeg" id="uploadImage"
+                            #file type="file" />
+                        <ngx-photo-editor [imageChanedEvent]="imageChangedEvent" (imageCropped)="imageCropped($event)"
+                            [aspectRatio]="8/11" [viewMode]="0" [cropBoxResizable]="false" [darkTheme]="false"
+                            [modalTitle]="' '" [imageSmoothingQuality]="'high'">
+                        </ngx-photo-editor>
+                        <div style="text-align: center;">
+                            <span class="input-group-btn">
+                                <button (click)="file.click()" class="btn btn-default btn-upImage" type="button">
+                                    <i data-feather="image" class="mr-25"></i>
+                                    <span style="margin-left: 5px; padding-bottom: 5px;" class="align-middle">
+                                        Chọn ảnh
+                                    </span>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8 col-md-12">
+                    <div class="form-group">
+                        <label for="nameAuthor">Tên tác giả<span class="text-danger">(*)</span></label>
+                        <input
+                            [ngClass]="{ 'is-valid': isShowValidate && f.fullName.valid , 'is-invalid': isShowValidate && f.fullName.invalid }"
+                            formControlName="fullName" type="text" id="nameAuthor" class="form-control"
+                            placeholder="Nhập tên tác giả">
+                        <div *ngIf="isShowValidate && f.fullName.errors" class="invalid-feedback"
+                            [ngClass]="{ 'd-block': isShowValidate && f.fullName.errors }">
+                            <div *ngIf="f.fullName.errors.required || f.fullName.errors.minlength"
+                                class="error-notification">
+                                Tên tác giả không được để trống!
+                            </div>
+                            <div *ngIf="f.fullName.errors.minlength" class="error-notification">
+                                Tên tác giả phải nhập tối thiểu 2 ký tự!
+                            </div>
+                            <div *ngIf="f.fullName.errors.maxlength">
+                                Tên tác giả chỉ được phép nhập tối đa 200 ký tự!
+                            </div>
+                        </div>
+                    </div>
+                    <div class=" form-group position-relative mt-2" id="datepicker1">
+                        <label for="birthDay-account">Ngày tháng năm sinh
+                        </label>
+                        <input readonly id="birthDay-account" [maxDate]="ojbDateMax" [minDate]="minDate"
+                            placeholder="Chọn ngày tháng năm sinh" formControlName="birthday" type="text"
+                            class="form-control" name="datepicker1" ngbDatepicker #datepicker1="ngbDatepicker"
+                            [footerTemplate]="footerTemplate" (click)="datepicker1.toggle()" [autoClose]="'inside'">
+                        <a class="input-button" title="Chọn ngày" (click)="datepicker1.toggle()">
+                            <img src="/assets/images/calendarIcon.png" />
+                        </a>
+                        <ng-template #footerTemplate>
+                            <hr class="my-0">
+                            <div class="ngb-footer-button d-flex justify-content-end">
+                                <button class="btn btn-primary btn-sm me-1" (click)="datepicker1.close()">Chấp nhận
+                                </button>
+                                <button class="btn btn-danger btn-sm " (click)="datepicker1.close()">Hủy bỏ
+                                </button>
+                            </div>
+                        </ng-template>
+                    </div>
+                    <div class="form-group mt-2">
+                        <label for="phoneAuthor">Số điện thoại</label>
+                        <input
+                            [ngClass]="{ 'is-valid': isShowValidate && f.phone.valid && formDataAuthor.value.phone , 'is-invalid': isShowValidate && f.phone.invalid }"
+                            formControlName="phone" type="text" id="phoneAuthor" class="form-control"
+                            placeholder="Nhập số điện thoại">
+                        <div *ngIf="isShowValidate && f.phone.errors" class="invalid-feedback"
+                            [ngClass]="{ 'd-block': isShowValidate && f.phone.errors }">
+                            <div *ngIf="f.phone.errors.maxlength">
+                                Số điện thoại chỉ được phép nhập tối đa 10 số!
+                            </div>
+                            <div *ngIf="f.phone.errors.minlength">
+                                Số điện thoại phải nhập tối thiểu 10 số!
+                            </div>
+                            <div *ngIf="f.phone.errors.pattern">
+                                Số điện thoại không đúng định dạng </div>
+                        </div>
+                    </div>
+                    <div class="form-group mt-2">
+                        <label for="emailAuthor">Email</label>
+                        <input
+                            [ngClass]="{ 'is-valid': isShowValidate && f.email.valid && formDataAuthor.value.email , 'is-invalid': isShowValidate && f.email.invalid }"
+                            formControlName="email" type="text" id="emailAuthor" class="form-control "
+                            placeholder="Nhập email">
+                        <div *ngIf="isShowValidate && f.email.errors" class="invalid-feedback"
+                            [ngClass]="{ 'd-block': isShowValidate && f.email.errors }">
+                            <div *ngIf="f.email.errors.pattern" class="error-notification">
+                                Email không đúng định dạng!
+                            </div>
+                            <div *ngIf="f.email.errors.maxLength" class="error-notification">
+                                Email chỉ được phép nhập tối đa 200 ký tự!
+                            </div>
+                            <div *ngIf="f.email.errors.minlength">
+                                Email phải nhập tối thiểu 10 ký tự!
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group mt-2">
+                        <label for="addressAuthor">Địa chỉ</label>
+                        <input
+                            [ngClass]="{ 'is-valid': isShowValidate && f.address.valid && formDataAuthor.value.address , 'is-invalid': isShowValidate && f.address.invalid }"
+                            formControlName="address" type="text" id="addressAuthor" class="form-control"
+                            placeholder="Nhập địa chỉ">
+                        <div *ngIf="isShowValidate && f.address.errors" class="invalid-feedback"
+                            [ngClass]="{ 'd-block': isShowValidate && f.address.errors }">
+                            <div *ngIf="f.address.errors.minlength">
+                                Địa chỉ phải nhập tối thiếu 2 ký tự!
+                            </div>
+                            <div *ngIf="f.address.errors.maxlength">
+                                Địa chỉ không được phép nhập quá 400 ký tự!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-success width-md" rippleEffect>
+                    <i data-feather='check' appFeatherIcon></i>
+                    {{(isUpdate ? "Cập nhật" : "Thêm mới")}}
+                </button>
+                <button type="button" class="btn btn-danger width-md" (click)="modal.dismiss('Cross click')">
+                    <i data-feather='x-circle' appFeatherIcon></i>
+                    Hủy bỏ
+                </button>
+            </div>
+        </form>
+    </div>
+</ng-template>

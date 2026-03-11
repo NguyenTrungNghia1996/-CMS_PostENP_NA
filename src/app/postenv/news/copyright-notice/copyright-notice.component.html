@@ -1,0 +1,104 @@
+<app-page-title [breadcrumbItems]="pageTitle" title="Quản lý nội dung gói"></app-page-title>
+<block-ui>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="body-header">
+                        <div class="box-search">
+                            <div class="input-group">
+                                <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                    [(ngModel)]="pagingModel.keyWord" (keyup.enter)="onGetData()">
+                                <button class="btn input-group-text" type="button" (click)="onGetData()">
+                                    <i class="uil uil-search"></i>
+                                </button>
+                            </div>
+                            <ng-select [(ngModel)]="pagingModel.editorialOfficeId" (change)="onGetData()" *ngIf="isMain"
+                                placeholder="Chọn tòa soạn" bindLabel="text" bindValue="value" [multiple]="false"
+                                [items]="listEditorOffice">
+                            </ng-select>
+                        </div>
+                        <div class="box-action">
+                            <a routerLink="/news/copyright-notice/add-or-edit" class="btn btn-primary width-md">
+                                <i data-feather="plus" class="icon-dual" appFeatherIcon></i>
+                                Thêm mới
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped mt-3">
+                            <thead>
+                                <tr>
+                                    <th style="width: 50px;" class="text-center">
+                                        STT</th>
+                                    <th>Ảnh</th>
+                                    <th>Tiêu đề</th>
+                                    <th>Giá tiền</th>
+                                    <th>Giá khuyến mãi</th>
+                                    <th>Loại</th>
+                                    <th>Số mới</th>
+                                    <th style="width: 80px;"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let item of pagingModel.result; let i = index">
+                                    <td class="text-center">{{item.order}}</td>
+                                    <td style="width: 80px">
+                                        <img (error)="errorHandler($event)" [src]="baseUrl + item.image" alt="" title="" width="100%"
+                                            style="border-radius: 5px;">
+                                    </td>
+                                    <td style="max-width: 200px">{{item.title}}</td>
+                                    <td style="max-width: 400px">{{item.price | number}}</td>
+                                    <td style="max-width: 400px">{{item.promotionPrice | number}}</td>
+                                    <td style="max-width: 400px">
+                                        <ng-container [ngSwitch]="item.type">
+                                            <span *ngSwitchCase="'2'">Tác giả</span>
+                                            <span *ngSwitchCase="'3'">Chuyên mục</span>
+                                            <span *ngSwitchCase="'1'">Báo pdf</span>
+                                            <span *ngSwitchCase="'4'">Sự kiện</span>
+                                        </ng-container>
+                                    </td>
+                                    <td>
+                                        <input type="checkbox" [value]="true" [checked]="item.isNew" (change)="changeIsNew($event, item)">
+                                    </td>
+                                    <td class="btn-action-table">
+                                        <ng-container>
+                                            <div class="align-self-center" ngbDropdown>
+                                                <a ngbDropdownToggle class="arrow-none text-muted"
+                                                    href="javascript:void(0)" aria-expanded="false">
+                                                    <i class="uil uil-ellipsis-v"></i>
+                                                </a>
+                                                <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                    <a href="javascript:void(0);" ngbDropdownItem
+                                                        routerLink="/news/copyright-notice/add-or-edit/{{item.id}}">
+                                                        <i class="uil uil-edit-alt me-2"></i>
+                                                        Cập nhật
+                                                    </a>
+                                                    <a href="javascript:void(0);" ngbDropdownItem
+                                                        (click)="onDeleteCoppyrightNotStrictEqual(item)">
+                                                        <i class="uil uil-trash me-2"></i>Xóa </a>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div
+                            class="d-flex flex-wrap justify-content-center align-items-center justify-content-md-between">
+                            <div>
+                                {{pagingModel.totalRecords}} bản ghi
+                            </div>
+                            <ngb-pagination class="pagination-rounded custom-pagination"
+                                [collectionSize]="pagingModel.totalRecords" [(page)]="pagingModel.page" [maxSize]="3"
+                                [rotate]="true" [pageSize]="pagingModel.pageSize" (pageChange)="paginate($event)">
+                            </ngb-pagination>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>

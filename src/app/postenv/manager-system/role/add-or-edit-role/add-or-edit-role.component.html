@@ -1,0 +1,173 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="{{isUpdate? 'Cập nhật' : 'Thêm mới'}} nhóm quyền">
+    </app-page-title>
+    <div class="page-add-or-edit-role">
+        <div class="card">
+            <div class="card-body">
+                <div class="input-name-role">
+                    <div class="flex-form-role">
+                        <div class="form-group">
+                            <label class="col-form-label" for="nameRole">
+                                Mã vai trò(<span class="text-danger">*</span>)
+                            </label>
+                            <input [(ngModel)]="modelRole.name" type="text" id="nameRole" class="form-control"
+                                placeholder="Nhập mã (viết liền không dấu)..." maxlength="200">
+                        </div>
+                        <div class="form-group">
+                            <label class="col-form-label" for="descriptionId">Tên vai trò</label>
+                            <input [(ngModel)]="modelRole.description" type="text" id="descriptionId"
+                                class="form-control" placeholder="Nhập tên vai trò...">
+                        </div>
+                        <div class="form-group" style="width: 48%;">
+                            <div style="display: flex; align-items: flex-end; justify-content: flex-end; gap: 10px">
+                                <button (click)="isUpdate? onUpdateRole() : onAddRole()" type="button"
+                                    class="btn btn-success width-md acction-add" rippleEffect>
+                                    <i data-feather="check" appFeatherIcon></i>
+                                    {{isUpdate ? 'Cập nhật' : 'Thêm mới'}}
+                                </button>
+                                <button (click)="onBack()" type="button" class="btn btn-danger width-md" rippleEffect>
+                                    <i data-feather="x-circle" appFeatherIcon></i>
+                                    Hủy bỏ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-form-role">
+                        <div class="form-group">
+                            <label class="col-form-label">Thành phố/Tỉnh</label>
+                            <ng-select [(ngModel)]="modelRole.provinceId" (change)="onGetDataDistrict($event)"
+                                bindLabel="text" bindValue="value" placeholder="Chọn tỉnh Thành phố/Tỉnh"
+                                [items]="lstProvice"></ng-select>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-form-label">Quận/Huyện</label>
+                            <ng-select [(ngModel)]="modelRole.districtId" (change)="onGetDataWard($event)"
+                                bindLabel="text" bindValue="value" placeholder="Chọn tỉnh Quận/Huyện"
+                                [items]="lstDistrict"></ng-select>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-form-label">Phường/Xã</label>
+                            <ng-select [(ngModel)]="modelRole.wardId" bindLabel="text" bindValue="value"
+                                placeholder="Chọn tỉnh Phường/Xã" [items]="lstWard"></ng-select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-menu-users">
+                <ul ngbNav #nav1="ngbNav" [activeId]="1" class="nav-tabs">
+                    <li [ngbNavItem]="1" (click)="onTabChange(1)">
+                        <a ngbNavLink>
+                            <span class="d-block d-sm-none"><i class="uil-home-alt"></i></span>
+                            <span class="d-none d-sm-block">Menu</span>
+                        </a>
+                        <ng-template ngbNavContent>
+                            <ng-container *ngTemplateOutlet="Tab1"></ng-container>
+                        </ng-template>
+                    </li>
+                    <li [ngbNavItem]="2" (click)="onTabChange(2)">
+                        <a ngbNavLink>
+                            <span class="d-block d-sm-none"><i class="uil-user"></i></span>
+                            <span class="d-none d-sm-block"> Người dùng</span>
+                        </a>
+                        <ng-template ngbNavContent>
+                            <ng-container *ngTemplateOutlet="Tab2"></ng-container>
+                        </ng-template>
+                    </li>
+                </ul>
+
+                <div [ngbNavOutlet]="nav1" class=" p-3 text-muted"></div>
+            </div>
+
+        </div>
+    </div>
+</block-ui>
+<ng-template #Tab1>
+    <div class="tab-menus">
+        <div class="fw-bold fs-4">
+            Menu và các chức năng của menu
+        </div>
+        <div class="select-menu">
+            <ng-container *ngFor="let menu of listMenu">
+                <div class="d-flex menu-select">
+                    <div class="form-check cursor-pointer">
+                        <input (change)="onTakeIdMenu($event, 1, menu)" [checked]="fnCheckMenu(menu.id)" type="checkbox"
+                            class="form-check-input cursor-pointer" [value]="menu.id" [id]="menu.id + 'menu'">
+                        <label class="form-check-label cursor-pointer" [for]="menu.id + 'menu'">{{menu.label}}</label>
+                    </div>
+                    <span (click)="onSelectMenu(menu)" *ngIf="idSelect === menu.id && menu.permissions.length > 0"
+                        class="cursor-pointer icon-arrow">
+                        <i data-feather="chevron-down" appFeatherIcon></i>
+                    </span>
+                    <span (click)="onSelectMenu(menu)" *ngIf="idSelect !== menu.id && menu.permissions.length > 0"
+                        class="cursor-pointer icon-arrow">
+                        <i data-feather="chevron-right" appFeatherIcon></i>
+                    </span>
+                </div>
+                <div class="childre-permission d-flex" *ngIf="idSelect === menu.id && menu.permissions.length > 0">
+                    <ng-container *ngFor="let permis of menu.permissions">
+                        <div class="form-check cursor-pointer">
+                            <input (change)="onTakeIdMenu($event, 2, permis)" [id]="permis.id + 'permis'"
+                                [checked]="fnCheckPermision(permis.id)" type="checkbox"
+                                class="form-check-input cursor-pointer" [value]="permis.id" [id]="permis.id">
+                            <label class="form-check-label cursor-pointer" [for]="permis.id">{{permis.name}}</label>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #Tab2>
+    <div class="tab-users">
+        <div class="select-users">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="mb-3 row">
+                        <label class="col-lg-4 col-form-label" for="nameRole">Tài khoản người dùng</label>
+                        <div class="col-lg-8">
+                            <ng-select [loading]="loading" (scroll)="onGelistUsers($event)"
+                                (change)="onGetUserInTable($event)" [items]="listUser.result"
+                                placeholder="Chọn tài khoản người dùng" (scrollToEnd)="onGelistUsers(null)"
+                                (search)="onGelistUsers($event)" bindLabel="fullNameUserName">
+                            </ng-select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-striped mb-0 table-bordered mt-3">
+                <thead>
+                    <tr>
+                        <th>Tên tài khoản</th>
+                        <th>Tên người dùng</th>
+                        <th class="text-center" style="width: 100px">
+                            Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let user of listItemUser | slice: (page-1) * pageSize : page * pageSize">
+                        <td>{{user.username}}</td>
+                        <td>{{user.fullName}}</td>
+                        <td class="text-center">
+                            <a href="javascript:void(0);" ngbDropdownItem (click)="onDeleteItemTable(user)">
+                                <i class="uil uil-trash me-2"></i>
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="pagination-manager-user mt-2 d-flex justify-content-between">
+                <div>
+                    Tổng số {{listItemUser.length}}
+                    tài khoản người dùng
+                </div>
+                <ngb-pagination class="pagination-rounded" [collectionSize]="listItemUser.length" [(page)]="page"
+                    [maxSize]="3" [rotate]="true" [pageSize]="pageSize">
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+
+</ng-template>

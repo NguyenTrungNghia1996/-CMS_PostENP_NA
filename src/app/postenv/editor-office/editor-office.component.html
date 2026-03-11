@@ -1,0 +1,94 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Quản lý tòa soạn">
+    </app-page-title>
+    <div class="page-editor-office">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="box-search">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                [(ngModel)]="listEditorOffice.keyWord" (keyup.enter)="onGetListEditorOffice()">
+                            <button class="btn input-group-text" type="button"
+                                (click)="onGetListEditorOffice()">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="box-action">
+                        <button type="button" routerLink="/editor-office/add" class="btn btn-primary width-md"
+                                    rippleEffect>
+                                    <i data-feather="plus" appFeatherIcon></i>Thêm mới</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped mb-0 table-bordered mt-3">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px;" class="text-center">STT
+                                </th>
+                                <th>Ảnh</th>
+                                <th style="width: 20%">Tên tòa soạn</th>
+                                <th>Số điện thoại</th>
+                                <th>Địa chỉ</th>
+                                <th style="width: 150px">Email</th>
+                                <th style="width: 80px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let editor of listEditorOffice.result; let i =index">
+                                <td class="text-center">{{i + listEditorOffice.firstItemOnPage}}</td>
+                                <td class="imgae-table">
+                                    <img (error)="errorHandler($event)" *ngIf="editor.image" [src]="baseUrl + editor.image" />
+                                </td>
+                                <td>{{editor.name}}</td>
+                                <td>{{editor.phone}}</td>
+                                <td>{{editor.address}}</td>
+                                <td>{{editor.email}}</td>
+                                <td class="btn-action-table">
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                                aria-expanded="false">
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a routerLink="/editor-office/update/{{editor.id}}" ngbDropdownItem>
+                                                    <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                                </a>
+                                                <a href="javascript:void(0);" ngbDropdownItem
+                                                    (click)="onDeleteEditorOfficeConfirm(editor)">
+                                                    <i class="uil uil-trash me-2"></i>Xóa </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                        <div>
+                            {{listEditorOffice.totalItemCount}} bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded" [collectionSize]="listEditorOffice.totalItemCount"
+                            [(page)]="listEditorOffice.pageNumber" [maxSize]="3" [rotate]="true"
+                            [pageSize]="listEditorOffice.pageSize" (pageChange)="onPageChange($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+<ng-template #addOrEditEditorOffice let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">{{(isUpdate? 'Cập nhật tòa soạn':
+            'Thêm mới tòa soạn') }} </h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')">
+        </button>
+    </div>
+    <div class="modal-body">
+        <app-add-or-edit-editor-office (onGetlist)="onGetListEditorOffice()" [idEditorOffice]="idEditorOffice">
+        </app-add-or-edit-editor-office>
+    </div>
+</ng-template>

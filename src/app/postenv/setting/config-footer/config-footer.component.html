@@ -1,0 +1,136 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Cấu hình chân trang"></app-page-title>
+    <div class="page-manager-account">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="box-search">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                   [(ngModel)]="listConfigFooter.keyWord" (keyup.enter)="getListConfigFooter()">
+                            <button class="btn input-group-text" type="button"
+                                    (click)="getListConfigFooter()">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="box-action">
+                        <button type="button" (click)="openModalWithSize(addOrEditModal,'md')"
+                                class="btn btn-primary width-md" rippleEffect>
+                            <i data-feather="plus" appFeatherIcon></i>Thêm mới
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped mb-0 table-bordered mt-3">
+                        <thead>
+                        <tr>
+                            <th style="width: 40px;" class="text-center">STT</th>
+                            <th>Danh mục</th>
+                            <th>Tiêu đề</th>
+                            <th>Liên kết</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr *ngFor="let item of listConfigFooter.result; let i = index">
+                            <td class="text-center">{{i + listConfigFooter.firstItemOnPage}}</td>
+                            <td>
+                                <span *ngIf="item.type === 1">Về Post ENP</span>
+                                <span *ngIf="item.type === 2">Hỗ trợ khách hàng</span>
+                            </td>
+                            <td>
+                                <span class="title-notification">{{item.name}}</span>
+                            </td>
+                            <td>
+                                <span>{{item.link}}</span>
+                            </td>
+                            <td class="text-center" style="width: 100px">
+                                <ng-container>
+                                    <div class="align-self-center" ngbDropdown>
+                                        <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                           aria-expanded="false">
+                                            <i class="uil uil-ellipsis-v"></i>
+                                        </a>
+                                        <div class="dropdown-menu-end" ngbDropdownMenu>
+                                            <a href="javascript:void(0);" ngbDropdownItem
+                                               (click)="getDetailNotification(addOrEditModal, item.id)">
+                                                <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                            </a>
+                                            <a href="javascript:void(0);" ngbDropdownItem
+                                               (click)="onConfirmDeleteById(item.id)">
+                                                <i class="uil uil-trash me-2"></i>Xóa
+                                            </a>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                        <div>
+                            {{listConfigFooter.totalRecords}} bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded" [collectionSize]="listConfigFooter.totalRecords"
+                                        [(page)]="listConfigFooter.page" [maxSize]="3" [rotate]="true"
+                                        [pageSize]="listConfigFooter.pageSize" (pageChange)="onPageChange($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+<ng-template #addOrEditModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">{{(idSuccess ? 'Cập nhật thông báo' :
+            'Thêm mới thông báo')}}</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body" id="modal-config">
+        <form class="form-horizontal needs-validation" [formGroup]="modalConfigFooter">
+            <div class="form-group d-flex flex-wrap">
+                <div class="check-radio mb-2">
+                    <input formControlName="type" [value]="1" type="radio" class="custom-radio" id="rdo3"/>
+                    <label class="custom-control-label" for="rdo3">Về Post ENP</label>
+                </div>
+                <div class="check-radio mb-2">
+                    <input formControlName="type" [value]="2" type="radio" class="custom-radio" id="rdo2"/>
+                    <label class="custom-control-label" for="rdo2">Hỗ trợ khách hàng</label>
+                </div>
+            </div>
+            <div class="mb-2">
+                <label class="form-label" for="title">Tiêu đề</label>
+                <app-required></app-required>
+                <input formControlName="name" required class="form-control" placeholder="Nhập tiêu đề"
+                       id="title" maxlength="100"
+                       [ngClass]="{'is-invalid': submitted && f.name.invalid }"/>
+                <div *ngIf="submitted && f.name.invalid" class="invalid-feedback">
+                    Tiêu đề không được để trống!
+                </div>
+            </div>
+            <div class="mb-2">
+                <label class="form-label" for="title">Liên kết</label>
+                <input formControlName="link" class="form-control" placeholder="Nhập liên kết"
+                       id="link" maxlength="100"/>
+            </div>
+            <div class="mb-2">
+                <label class="form-label" for="title">Thứ tự</label>
+                <input formControlName="order" class="form-control" placeholder="Nhập thứ tự" type="number"
+                       id="order" maxlength="100"/>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-success width-md" rippleEffect
+                (click)="onSubmit()">
+            <i data-feather="check" appFeatherIcon></i>{{(idSuccess ? 'Cập nhật' :
+            "Thêm mới") }}
+
+        </button>
+        <button type="button" class="btn btn-danger width-md" (click)="modal.dismiss('Cross click') "><i
+                data-feather="x-circle" appFeatherIcon></i> Hủy bỏ
+        </button>
+    </div>
+</ng-template>

@@ -1,0 +1,29 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+$width-action: 200px;
+
+app-manager-publisher {
+    .input-group {
+        max-width: 500px !important;
+        
+        input, button {
+            border: 1px solid #ced4da;
+            background-color: #fff;
+        }
+        button > i {
+            color: #4b4b5a;
+        }
+    }
+    
+    .table thead {
+        background: #eee;
+    }
+    
+    .image-table {
+        width: 100px;
+        img {
+            max-width: 100px;
+        }
+    }
+}
+

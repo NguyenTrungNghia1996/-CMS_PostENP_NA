@@ -1,0 +1,44 @@
+app-add-or-edit-editor-office {
+
+    .acction-page {
+        .custom-button {
+            margin-right: 20px;
+        }
+    }
+
+    // .image-editor-office {
+    //     label {
+    //         text-align: center !important;
+    //     }
+    //     img {
+    //         width: 100%;
+    //     }
+    // }
+    .dropzone {
+        // height: 150px !important;
+        overflow: hidden;
+    }
+
+    ngx-dropzone {
+        padding: 5px !important;
+        height: auto !important;
+
+        ngx-dropzone-preview {
+            height: 200px !important;
+            max-width: 100% !important;
+            width: 100% !important;
+        }
+    }
+
+    .cus-preview {
+        top: 8px;
+        left: 50%;
+        transform: translate(-50%, 0%);
+        position: absolute;
+        z-index: 10;
+        max-width: 60%;
+        max-height: 80%;
+        border-radius: 6px;
+    }
+
+}

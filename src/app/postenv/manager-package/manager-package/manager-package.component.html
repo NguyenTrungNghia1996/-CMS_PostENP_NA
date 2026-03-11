@@ -1,0 +1,451 @@
+<app-page-title [breadcrumbItems]="pageTitle" title="Quản lý gói"></app-page-title>
+<block-ui>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="body-header">
+                        <div class="box-search">
+                            <div class="input-group">
+                                <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                    [(ngModel)]="pagingModel.keyWord" (keyup.enter)="getListPackage()">
+                                <button class="btn input-group-text" type="button" (click)="getListPackage()">
+                                    <i class="uil uil-search"></i>
+                                </button>
+                            </div>
+                            <ng-select *ngIf="roleUser" [(ngModel)]="pagingModel.editorialOfficeId"
+                                (change)="getListPackage()" placeholder="Chọn tòa soạn" bindLabel="text"
+                                bindValue="value" [multiple]="false" [items]="listEditorOffice">
+                            </ng-select>
+                            <div class="radio-filter d-flex justify-content-evenly align-items-center sort-type">
+                                <span [ngClass]="pagingModel.type == 0 ? 'active-type' : ''"
+                                    (click)="getListByType(0)">Tất cả</span>
+                                <span [ngClass]="pagingModel.type == 1 ? 'active-type' : ''"
+                                    (click)="getListByType(1)">Báo PDF</span>
+                                <span [ngClass]="pagingModel.type == 2 ? 'active-type' : ''"
+                                    (click)="getListByType(2)">Tác giả</span>
+                                <span [ngClass]="pagingModel.type == 3 ? 'active-type' : ''"
+                                    (click)="getListByType(3)">Chuyên mục</span>
+                                <span [ngClass]="pagingModel.type == 4 ? 'active-type' : ''"
+                                    (click)="getListByType(4)">Sự kiện</span>
+                            </div>
+                        </div>
+                        <div class="box-action">
+                            <button type="button" class="btn btn-primary width-md"
+                                (click)="onRedirectAddOrEditPackage(null)">
+                                <i data-feather="plus" class="icon-dual" appFeatherIcon></i>
+                                Thêm mới
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="advancd-table" class="table table-bordered table-striped mt-3">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px" class="text-center">STT
+                                    </th>
+                                    <th>Ảnh</th>
+                                    <th>Tên gói</th>
+                                    <th>Giá gốc</th>
+                                    <th>Tòa soạn / Cơ quan báo chí</th>
+                                    <th>Loại</th>
+                                    <th>Thời hạn</th>
+                                    <th>Trạng thái phê duyệt</th>
+                                    <th>Trạng thái kích hoạt</th>
+                                    <th>Trạng thái</th>
+                                    <th>Dùng thử</th>
+                                    <th>Nổi bật</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let item of pagingModel.result; let i = index">
+                                    <td class="text-center">
+                                        <span>{{i + pagingModel.firstItemOnPage}}</span>
+                                    </td>
+                                    <td class="image-table" style="max-width: 50px">
+                                        <span>
+                                            <img (error)="errorHandler($event)" width="100%"
+                                                [src]="baseUrl + item.image" />
+                                        </span>
+                                    </td>
+                                    <td style="max-width: 100px">{{item.name}}</td>
+
+                                    <td style="max-width: 60px">{{item.price | number}}</td>
+                                    <!-- <td>{{item.content}}</td> -->
+                                    <td style="max-width: 300px">{{item.editorials}}</td>
+                                    <td style="max-width: 100px" [ngSwitch]="item.type">
+                                        <div *ngSwitchCase="'2'">Tác giả
+                                        </div>
+                                        <div *ngSwitchCase="'3'">Chuyên mục
+                                        </div>
+                                        <div *ngSwitchCase="'1'">Báo pdf
+                                        </div>
+                                        <div *ngSwitchCase="'4'">Sự kiện
+                                        </div>
+                                        <div *ngSwitchDefault></div>
+                                    </td>
+                                    <td style="max-width: 50px">
+                                        {{item.strDuration}}
+                                    </td>
+                                    <td *ngIf="!roleUser" [ngSwitch]="item.status">
+                                        <span *ngSwitchCase="'0'" class="bg-warning badge">
+                                            Chưa gửi
+                                        </span>
+                                        <span *ngSwitchCase="'1'" class="bg-info badge">
+                                            Đã gửi
+                                        </span>
+                                        <span *ngSwitchCase="'2'" class="bg-success badge">
+                                            Đã duyệt
+                                        </span>
+                                        <span *ngSwitchCase="'3'" class="bg-danger badge">
+                                            Từ chối
+                                        </span>
+                                    </td>
+                                    <td *ngIf="roleUser" [ngSwitch]="item.status">
+                                        <span *ngSwitchCase="'1'" class="bg-warning badge">
+                                            Chờ duyệt
+                                        </span>
+                                        <span *ngSwitchCase="'2'" class="bg-success badge">
+                                            Đã duyệt
+                                        </span>
+                                        <span *ngSwitchCase="'3'" class="bg-danger badge">
+                                            Từ chối
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div *ngIf="item.status === 2">
+                                            <span *ngIf=" item.active===false" class="bg-danger badge">
+                                                Ngừng xuất bản
+                                            </span>
+                                            <span *ngIf="item.active === true" class="bg-success badge">
+                                                Đang xuất bản
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {{item.isShow ? 'Hiển thị' : 'Ẩn'}}
+                                    </td>
+                                    <td style="max-width: 30px">
+                                        <input type="checkbox" class="form-check-input"
+                                            (change)="onChangeTrial(item.id, $event)" [checked]="item.isTrial" />
+                                    </td>
+                                    <td style="max-width: 30px">
+                                        <input type="checkbox" class="form-check-input" [checked]="item.isHot"
+                                            disabled />
+                                    </td>
+                                    <td class="text-center">
+                                        <ng-container>
+                                            <div class="align-self-center" ngbDropdown>
+                                                <a ngbDropdownToggle class="arrow-none text-muted"
+                                                    href="javascript:void(0)" aria-expanded="false">
+                                                    <i class="uil uil-ellipsis-v"></i>
+                                                </a>
+                                                <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                    <a href="javascript:void(0);" ngbDropdownItem
+                                                        (click)="onRedirectAddOrEditPackage(item.id)">
+                                                        <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                                    </a>
+                                                    <a *ngIf="item.status === 0" href="javascript:void(0);"
+                                                        ngbDropdownItem (click)="onConfirmDeleteById(item.id)">
+                                                        <i class="uil uil-trash me-2"></i>Xóa
+                                                    </a>
+                                                    <a *ngIf="item.isCreated && item.status === 0"
+                                                        href="javascript:void(0);" ngbDropdownItem
+                                                        (click)="onSendPackage(item.id)">
+                                                        <i class="uil uil-message me-2"></i>Gửi gói
+                                                    </a>
+                                                    <a *ngIf="!item.active && item.status === 2"
+                                                        href="javascript:void(0);" ngbDropdownItem
+                                                        (click)="onActivePackage(item.id)">
+                                                        <i class="uil uil-check-circle me-2"></i>Xuất bản
+                                                    </a>
+                                                    <a *ngIf="item.active && item.status === 2"
+                                                        href="javascript:void(0);" ngbDropdownItem
+                                                        (click)="onStopActivePackage(item.id)">
+                                                        <i class="uil uil-times-circle me-2"></i>Ngừng xuất bản
+                                                    </a>
+                                                    <div *ngIf="item.isAction">
+                                                        <a *ngIf="item.status === 1" href="javascript:void(0);"
+                                                            ngbDropdownItem (click)="onAcceptPackage(item.id)">
+                                                            <i class="uil uil-check me-2"></i>Duyệt gói
+                                                        </a>
+                                                        <a *ngIf="item.status === 1" href="javascript:void(0);"
+                                                            ngbDropdownItem (click)="onRefusePackage(item.id)">
+                                                            <i class="uil uil-times me-2"></i>Từ chối gói
+                                                        </a>
+                                                    </div>
+                                                    <a *ngIf="item.active && item.status === 2"
+                                                        href="javascript:void(0);" ngbDropdownItem
+                                                        (click)="openRevenuePackage(detailPackage, item.id)">
+                                                        <i class="uil uil-chart-line me-2"></i>Doanh thu
+                                                    </a>
+                                                    <a href="javascript:void(0);" ngbDropdownItem
+                                                        *ngIf="item.active && item.status === 2"
+                                                        (click)="openModalGenerateKey(generateKey, item.id)">
+                                                        <i class="uil uil-key-skeleton me-2"></i>Tạo mã code
+                                                    </a>
+                                                    <a *ngIf="item.isHaveKey && item.active && item.status === 2"
+                                                        href="javascript:void(0);" ngbDropdownItem
+                                                        (click)="openModalPackageKey(packageKey, item.id)">
+                                                        <i class="uil uil-keyhole-circle me-2"></i>Danh sách mã code
+                                                    </a>
+                                                    <a href="javascript:void(0);" ngbDropdownItem
+                                                        (click)="onSetShow(item.id)">
+                                                        <i class="uil uil-keyhole-circle me-2"></i> {{item.isShow ? 'Ẩn'
+                                                        : 'Hiển thị'}}
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div
+                            class="d-flex flex-wrap justify-content-center align-items-center justify-content-md-between">
+                            <div>
+                                {{pagingModel.totalRecords}} bản ghi
+                            </div>
+                            <ngb-pagination class="pagination-rounded custom-pagination"
+                                [collectionSize]="pagingModel.totalRecords" [(page)]="pagingModel.page" [maxSize]="3"
+                                [rotate]="true" [pageSize]="pagingModel.pageSize" (pageChange)="paginate($event)">
+                            </ngb-pagination>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+<ng-template #detailPackage let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">Doanh thu gói</h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')">
+        </button>
+    </div>
+    <div class="modal-body" id="modal-detail-package">
+        <div class="body-history">
+            <div class="">
+                <div class="form-group">
+                    <div class="cus-filter-dialog">
+                        <input placeholder="Chọn ngày" readonly type="text" class="form-control" [(ngModel)]="date" />
+                        <div *ngIf="date.length > 0" class="btn-calendar-clear" type="button" (click)="onGetAll()">
+                            <i class="uil uil-times"></i>
+                        </div>
+                        <input #DateRange class="form-control cus-date-range" type="text" daterangepicker
+                            [options]="options" (selected)="selectedDate($event)" />
+                        <div class="btn-calendar" (click)="DateRange.click()">
+                            <i class="uil uil-calendar-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-border table-hover-animation table-striped table-scroll table-box-shadow">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;" class="text-center">STT</th>
+                            <th>Thời gian mua</th>
+                            <th>Tòa soạn / Cơ quan báo chí</th>
+                            <th style="width: 80px;">Số lượng</th>
+                            <th style="width: 140px;">Giá gói</th>
+                            <th>Số tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of revenuePackage.result; let i = index">
+                            <td class="text-center">{{i + revenuePackage.firstItemOnPage}}</td>
+                            <td>{{item.dateCreate}}</td>
+                            <td>{{item.editorialName}}</td>
+                            <td>{{item.total}}</td>
+                            <td class="text-right">{{item.price | number}}</td>
+                            <td class="text-right">{{item.price * item.total | number}}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="5" class="text-right">
+                                <b>Tổng số tiền đã thanh toán</b>
+                            </td>
+                            <td class="text-right">
+                                <span>
+                                    <b>{{totalMoney | number}}</b>
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="d-flex flex-wrap justify-content-center align-items-center justify-content-md-between">
+                    <div>
+                        {{revenuePackage.totalRecords}} bản ghi
+                    </div>
+                    <ngb-pagination class="pagination-rounded custom-pagination"
+                        [collectionSize]="revenuePackage.totalRecords" [(page)]="revenuePackage.page" [maxSize]="3"
+                        [rotate]="true" [pageSize]="revenuePackage.pageSize" (pageChange)="onPageChangeRevenue($event)">
+                    </ngb-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-danger width-md" (click)="modal.close('Close click')"><i
+                data-feather="x-circle" appFeatherIcon></i> Đóng
+        </button>
+    </div>
+</ng-template>
+
+<ng-template #generateKey let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Tạo mã code</h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')">
+        </button>
+    </div>
+    <div class="modal-body" id="modal-add-key">
+        <div class="body-history">
+            <form class="g-3" [formGroup]="modalFormGenerateKey" (ngSubmit)="onGenerateKey()">
+                <div class="mb-3">
+                    <label for="keyamount" class="form-label">Số lượng mã code muốn tạo <span
+                            class="text-danger">(*)</span></label>
+                    <input formControlName="amount" class="form-control" id="keyamount" placeholder="Số lượng mã code"
+                        [ngClass]="{ 'is-valid': submitted && fKey.amount.valid , 'is-invalid': submitted && fKey.amount.invalid }">
+                    <div *ngIf="submitted && fKey.amount.errors" class="invalid-feedback"
+                        [ngClass]="{ 'd-block': submitted && fKey.amount.errors }">
+                        <div *ngIf="fKey.amount.errors.required" class="error-notification">
+                            Số lượng không được để trống!
+                        </div>
+                        <div *ngIf="fKey.amount.errors.min" class="error-notification">
+                            Số lượng mã code phải lớn hơn 0!
+                        </div>
+                        <div *ngIf="fKey.amount.errors.max" class="error-notification">
+                            Số lượng mã code không được phép lớn hơn 1000!
+                        </div>
+                        <div *ngIf="fKey.amount.errors.pattern" class="error-notification">
+                            Số lượng phải là kiểu số nguyên!
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="keyTime" class="form-label">Thời hạn <span class="text-danger">(*)</span></label>
+                    <ng-select id="keyTime" formControlName="timePackage" placeholder="Chọn thời hạn"
+                        [items]="listDuration" bindLabel="text" bindValue="value"
+                        [ngClass]="{ 'is-valid': submitted && fKey.timePackage.valid , 'is-invalid': submitted && fKey.timePackage.invalid }">
+                    </ng-select>
+                    <div *ngIf="submitted && fKey.timePackage.errors" class="invalid-feedback"
+                        [ngClass]="{ 'd-block': submitted && fKey.timePackage.errors }">
+                        <div *ngIf="fKey.timePackage.errors.required" class="error-notification">
+                            Thời hạn không được để trống!
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="exampleRadios" id="typeFree" [value]="false"
+                            formControlName="type">
+                        <label class="form-check-label" for="typeFree">Miễn phí</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="exampleRadios" id="typeBuy" [value]="true"
+                            formControlName="type">
+                        <label class="form-check-label" for="typeBuy">Tính phí theo giá gói</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success width-md">
+                        <i data-feather="check" appFeatherIcon></i> Tạo
+                    </button>
+                    <button type="button" class="btn btn-danger width-md" (click)="modal.close('Close click')"><i
+                            data-feather="x-circle" appFeatherIcon></i> Đóng
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</ng-template>
+<ng-template #packageKey let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Danh sách mã code</h4>
+        <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')">
+        </button>
+    </div>
+    <div class="modal-body" id="modal-list-key">
+        <div class="body-history">
+            <div class="row">
+                <div class="col-md-6 col-12">
+                    <div class="box-search-key">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                [(ngModel)]="listPackageKey.keyWord" (keyup.enter)="onGetPackageKey()">
+                            <button class="btn input-group-text" type="button" (click)="onGetPackageKey()">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12">
+                    <div class="form-group">
+                        <div class="cus-calendar">
+                            <input placeholder="Chọn ngày" readonly type="text" class="form-control"
+                                [(ngModel)]="dateKey" />
+                            <div *ngIf="dateKey.length > 0" class="btn-calendar-clear" type="button"
+                                (click)="onGetAllListKey()">
+                                <i class="uil uil-times"></i>
+                            </div>
+                            <div class="btn-calendar" (click)="DateRange.click()">
+                                <i class="uil uil-calendar-alt"></i>
+                            </div>
+                            <input #DateRange class="form-control cus-date-range" type="text" daterangepicker
+                                [options]="options" (selected)="selectedDateListKey($event)" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-2">
+                <table class="table table-border table-hover-animation table-striped table-scroll table-box-shadow">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;" class="text-center">STT</th>
+                            <th>Code</th>
+                            <th>Thời hạn</th>
+                            <th>Giá</th>
+                            <th>Trạng thái</th>
+                            <th>Ngày tạo mã</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of listPackageKey.result; let i = index">
+                            <td class="text-center">{{listPackageKey.firstItemOnPage + i}}</td>
+                            <td>{{item.key}}</td>
+                            <td>{{item.timePackage}}</td>
+                            <td>{{item.price | number}}</td>
+                            <td>
+                                <span [class]="item.isUsed ? 'bg-success badge' : 'bg-secondary badge'">
+                                    {{item.isUsed ? "Đã sử dụng" : "Chưa sử dụng"}}
+                                </span>
+                            </td>
+                            <td>
+                                <span>{{item.dateCreate | date : 'dd/MM/YYYY hh:mm:ss'}}</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex flex-wrap justify-content-center align-items-center justify-content-md-between">
+                <div>
+                    {{listPackageKey.totalItemCount}} bản ghi
+                </div>
+                <ngb-pagination class="pagination-rounded custom-pagination"
+                    [collectionSize]="listPackageKey.totalItemCount" [(page)]="listPackageKey.pageNumber" [maxSize]="3"
+                    [rotate]="true" [pageSize]="listPackageKey.pageSize" (pageChange)="pagingListKey($event)">
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary" (click)="onExport(idPackageKey);" rippleEffect
+            (click)="modal.dismiss('Cross click')">
+            <i data-feather="printer" appFeatherIcon></i>In danh sách
+        </button>
+        <button type="button" class="btn btn-danger width-md" (click)="modal.close('Close click')"><i
+                data-feather="x-circle" appFeatherIcon></i> Đóng
+        </button>
+    </div>
+</ng-template>

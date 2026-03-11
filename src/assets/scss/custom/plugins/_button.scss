@@ -1,0 +1,33 @@
+button {
+    svg {
+        width: 20px !important;
+        height: 20px !important;
+        margin-right: 10px;
+    }
+}
+
+.action-button {
+    svg {
+        width: 20px !important;
+        height: 20px !important;
+        margin-right: 10px;
+    }
+}
+
+
+.search-button {
+    input::placeholder {
+        color: $gray-500 !important;
+    }
+
+    .form-control {
+        color: $dark;
+        background-color: $gray-200;
+        border-color: $gray-200;
+    }
+
+    .btn {
+        background-color: $gray-200;
+        color: $gray-400;
+    }
+}

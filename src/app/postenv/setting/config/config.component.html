@@ -1,0 +1,53 @@
+<div class="container pt-4" style="max-width: 1140px">
+    <block-ui></block-ui>
+    <div class="content-body">
+        <section id="settings-page">
+            <div class="row nav-vertical d-flex">
+                <div class="col-md-3 mb-2 mb-md-0">
+                    <ul ngbNav #navVertical="ngbNav" class="nav nav-pills flex-column nav-left flex-column">
+                        <li class="nav-item" *ngFor="let setting of listSettings;" (click)="getDetail(setting.id)"
+                            ngbNavItem>
+                            <a ngbNavLink class="nav-link d-flex py-75"
+                               [class.active]="setting.id === currentSetting.id" data-toggle="pill"
+                               aria-expanded="true">
+                                <span class="font-weight-bold">{{setting.title}}</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-9">
+                    <div class="card">
+                        <div class="card-body">
+                            <form (ngSubmit)="onSubmit()">
+                                <div class="row" *ngFor="let config of currentSetting.value | keyvalue">
+                                    <div class="col-12 my-50">
+                                        <h4>{{config.key}}</h4>
+                                    </div>
+                                    <div class="col-12 col-md-6"
+                                         *ngFor="let childCfg of $any(config).value; let i = index">
+                                        <div class="form-group mb-3">
+                                            <label for="text-{{childCfg.text}}-{{i}}">{{childCfg.text}}</label>
+                                            <input *ngIf="childCfg.type=='text'" type="text"
+                                                   name="text-{{childCfg.text}}-{{i}}" class="form-control"
+                                                   id="text-{{childCfg.text}}-{{i}}" [(ngModel)]="childCfg.value"/>
+                                            <ng-select *ngIf="childCfg.type=='dateinmonth'" [items]="dateInMonth"
+                                                       placeholder="Chọn ngày" appendTo="body"
+                                                       id="text-{{childCfg.text}}-{{i}}"
+                                                       name="text-{{childCfg.text}}-{{i}}"
+                                                       [(ngModel)]="childCfg.value">
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-2" style="float: right">
+                                    <button type="submit" class="btn btn-success">Lưu</button>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

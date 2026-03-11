@@ -1,0 +1,228 @@
+<block-ui>
+    <div class="create-book">
+        <app-page-title [breadcrumbItems]="pageTitle" title="{{(bookId ? 'Cập nhật sách' : 'Thêm mới sách')}}">
+        </app-page-title>
+        <div class="card">
+            <div class="card-body">
+                <form class="form-horizontal needs-validation" [formGroup]="formData" (ngSubmit)="onAddOrEdit()">
+                    <div class="row">
+                        <div class="col-md-3 col-sm-12">
+                            <div style="max-width: 200px; margin: auto;">
+                                <div class="book-img">
+                                    <div class="book-img-content">
+                                        <img class="content-img" alt="" title=""
+                                             [src]="formData.value.fileData ? formData.value.fileData.base64 : (baseUrl + formData.value.image)"/>
+                                    </div>
+                                </div>
+                                <div class="book-img-select">
+                                    <input accept="image/png, image/gif, image/jpeg"
+                                           id="uploadImage" #file type="file" (change)="onSelect($event)"/>
+                                    <ngx-photo-editor [imageChanedEvent]="imageChangedEvent" [aspectRatio]="10/14"
+                                                      [viewMode]="0"
+                                                      [cropBoxResizable]="false" [darkTheme]="false" [modalTitle]="' '"
+                                                      [imageSmoothingQuality]="'high'"
+                                                      (imageCropped)="imageCropped($event)">
+                                    </ngx-photo-editor>
+                                    <div style="text-align: center;">
+                                        <span class="input-group-btn">
+                                            <button (click)="file.click()" class="btn btn-default btn-upImage"
+                                                    type="button">
+                                                <i data-feather="image" class="mr-25"></i>
+                                                <span style="margin-left: 5px; padding-bottom: 5px;"
+                                                      class="align-middle">
+                                                    Chọn ảnh
+                                                </span>
+                                            </button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-9 col-sm-12">
+                            <div class="row">
+                                <div class="col-lg-6 col-md-12">
+                                    <div class="form-group row mb-2">
+                                        <label for="bookName" class="col-lg-4 col-form-label">Tên sản phẩm
+                                            <app-required></app-required>
+                                        </label>
+                                        <div class="col-lg-8">
+                                            <input formControlName="name" id="bookName" class="form-control"
+                                                   placeholder="Nhập tên sản phẩm" maxlength="255"
+                                                   [ngClass]="{ 'is-valid': submitted && f.name.valid , 'is-invalid': submitted && f.name.invalid }"/>
+                                            <div *ngIf="submitted && f.name.errors" class="invalid-feedback"
+                                                 [ngClass]="{ 'd-block': submitted && f.name.errors }">
+                                                <div *ngIf="f.name.errors.required || f.name.errors.minlength"
+                                                     class="error-notification">
+                                                    Tên sách không được để trống!
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-2">
+                                        <label for="price" class="col-lg-4 col-form-label">Giá gốc
+                                            <app-required></app-required>
+                                        </label>
+                                        <div class="col-lg-8">
+                                            <input id="price" currencyMask placeholder="Nhập giá bán gốc của sản phẩm"
+                                                   [ngClass]="{ 'is-valid': submitted && f.price.valid , 'is-invalid': submitted && f.price.invalid }"
+                                                   [options]="{ prefix: '', precision: 0, align: 'left' }"
+                                                   formControlName="price" class="form-control"/>
+                                            <div *ngIf="submitted && f.price.errors" class="invalid-feedback"
+                                                 [ngClass]="{ 'd-block': submitted && f.price.errors }">
+                                                <div *ngIf="f.price.errors.required || f.price.errors.minlength"
+                                                     class="error-notification">
+                                                    Giá gốc không được để trống!
+                                                </div>
+                                                <div *ngIf="f.price.errors.min" class="error-notification">
+                                                    Giá gốc phải lớn hơn 0!
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-2">
+                                        <label for="promotionPrice" class="col-lg-4 col-form-label">Giá khuyến
+                                            mãi</label>
+                                        <div class="col-lg-8">
+                                            <input id="promotionPrice" class="form-control" currencyMask
+                                                   placeholder="Nhập giá bán khuyến mãi của sản phẩm"
+                                                   [options]="{ prefix: '', precision: 0, align: 'left' }"
+                                                   formControlName="promotionPrice"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-2">
+                                        <label for="amount" class="col-lg-4 col-form-label">Số lượng
+                                            <app-required></app-required>
+                                        </label>
+                                        <div class="col-lg-8">
+                                            <input id="amount" class="form-control" currencyMask
+                                                   [options]="{ prefix: '', precision: 0, align: 'left' }"
+                                                   formControlName="amount"/>
+                                        </div>
+                                        <div *ngIf="submitted && f.amount.errors" class="invalid-feedback"
+                                             [ngClass]="{ 'd-block': submitted && f.amount.errors }">
+                                            <div *ngIf="f.amount.errors.required" class="error-notification">
+                                                Số lượng không được để trống!
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-2">
+                                        <label class="col-lg-4 col-form-label">Loại sản phẩm</label>
+                                        <div class="col-lg-8">
+                                            <div class="d-flex">
+                                                <div class="form-check mt-auto">
+                                                    <input type="checkbox" class="form-check-input" id="isHot"
+                                                           formControlName="isHot">
+                                                </div>
+                                                <label class="col-form-label"
+                                                       style="padding-bottom: 0; margin-right: 12px;" for="isHot">
+                                                    Sản phẩm nổi bật
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-12">
+                                    <div class="form-group row mb-2">
+                                        <label for="productCode" class="col-lg-4 col-form-label">Mã sản phẩm
+                                            <app-required></app-required>
+                                        </label>
+                                        <div class="col-lg-8">
+                                            <input formControlName="productCode" id="productCode" class="form-control"
+                                                   placeholder="Nhập mã sản phẩm" maxlength="255"
+                                                   [ngClass]="{ 'is-valid': submitted && f.productCode.valid , 'is-invalid': submitted && f.productCode.invalid }"/>
+                                            <div *ngIf="submitted && f.productCode.errors" class="invalid-feedback"
+                                                 [ngClass]="{ 'd-block': submitted && f.productCode.errors }">
+                                                <div *ngIf="f.productCode.errors.required"
+                                                     class="error-notification">
+                                                    Tên sách không được để trống!
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-2">
+                                        <label for="category" class="col-md-4 col-form-label">Danh mục</label>
+                                        <div class="col-md-8">
+                                            <ng-select id="category" formControlName="categoryIds"
+                                                       placeholder="Chọn danh mục" bindLabel="text" bindValue="value"
+                                                       [multiple]="true" [items]="listCategory">
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-2">
+                                        <label for="brand" class="col-md-4 col-form-label">Nhãn hàng</label>
+                                        <div class="col-md-8">
+                                            <ng-select id="brand" formControlName="brandIds"
+                                                       placeholder="Chọn nhãn hàng" bindLabel="text" bindValue="value"
+                                                       [multiple]="true" [items]="listBrand">
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-2">
+                                        <label for="madeIn" class="col-lg-4 col-form-label">Xuất xứ</label>
+                                        <div class="col-lg-8">
+                                            <input formControlName="madeIn" id="madeIn" class="form-control"
+                                                   placeholder="Nhập xuất xứ của sản phẩm" maxlength="255"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-2">
+                                        <label for="order" class="col-lg-4 col-form-label">Thứ tự</label>
+                                        <div class="col-lg-8">
+                                            <input id="order" class="form-control" currencyMask
+                                                   placeholder="Nhập thứ tự của sản phẩm"
+                                                   [options]="{ prefix: '', precision: 0, align: 'left' }"
+                                                   formControlName="order"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row my-2">
+                                <label for="description" class="col-lg-2 col-form-label">
+                                    Mô tả
+                                </label>
+                                <div class="col-lg-10">
+                                    <textarea id="description" formControlName="description"
+                                              class="form-control custom-height" placeholder="Nhập mô tả sản phẩm ..."
+                                              rows="6">
+                                    </textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="col-form-label">
+                            Ảnh sản phẩm
+                        </label>
+                        <input class="hidden" #multiplefile type="file" (change)="onFileChange($event)"
+                               accept="image/png, image/gif, image/jpeg" multiple>
+                        <div class="preview-images">
+                            <div *ngFor="let url of formData.value.paths; let i = index">
+                                <img [src]="baseUrl + url">
+                                <button type="button" (click)="onRemoveImg(i, 1)"><i class="uil uil-trash"></i></button>
+                            </div>
+                            <div *ngFor="let url of images; let i = index">
+                                <img [src]="url">
+                                <button type="button" (click)="onRemoveImg(i, 2)"><i class="uil uil-trash"></i></button>
+                            </div>
+                            <div class="active">
+                                <div (click)="multiplefile.click()">
+                                    <img src="/assets/images/default/add-image.png">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="action-page d-flex flex-row-reverse">
+                        <button type="button" class="btn btn-danger width-md" routerLink="/manager-product/product">
+                            <i data-feather="x-circle" appFeatherIcon></i>
+                            Hủy bỏ
+                        </button>
+                        <button type="submit" class="btn btn-success width-md">
+                            <i data-feather="check" appFeatherIcon></i>
+                            {{bookId ? 'Cập nhật' : 'Thêm mới'}}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</block-ui>

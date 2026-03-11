@@ -1,0 +1,99 @@
+<block-ui>
+    <div class="page-top page-title-box justify-content-end">
+        <!-- <h4 class="page-title">Báo cáo gói đăng ký</h4> -->
+        <div class="page-title-right">
+            <div class="cus-calendar mr-2">
+                <input placeholder="Chọn ngày" readonly type="text"
+                    class="form-control" [(ngModel)]="date" />
+                <div *ngIf="date.length > 0" class="btn-calendar-clear" (click)="onGetAll()">
+                    <i data-feather="x" class="icon-dual" appFeatherIcon></i>
+                </div>
+                <div (click)="DateRange.click()" class="btn-calendar">
+                    <i data-feather="calendar" class="icon-dual" appFeatherIcon></i>
+                </div>
+                <input #DateRange class="form-control cus-date-range" type="text" daterangepicker [options]="options"
+                    (selected)="selectedDate($event)" />
+            </div>
+            <div class="export-file">
+                <button (click)="omExportFile()" type="button" class="btn btn-primary width-md" rippleEffect>
+                    <i data-feather="download-cloud" appFeatherIcon></i>Export file</button>
+            </div>
+        </div>
+    </div>
+    <div class="chart-info">
+        <div class="row match-height">
+            <div class="col-md-6 col-xs-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="header-title mt-0 mb-3">Số lượng gói được phê duyệt
+                        </h4>
+                        <div id="apex-pie-1" dir="ltr">
+                            <div style="height: 350px; position: relative;" *ngIf="!isLoadingChart">
+                                <app-ui-preloader [display]="!isLoadingChart"></app-ui-preloader>
+                            </div>
+                            <apx-chart [colors]="pieChart.colors!" class="apex-charts" [chart]="pieChart.chart!"
+                                [labels]="pieChart.labels!" [series]="pieChart.series!" [legend]="pieChart.legend!"
+                                [responsive]="pieChart.responsive!" *ngIf="pieChart && isLoadingChart">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xs-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="header-title mt-0 mb-3">Số lượng người dùng đang đăng ký gói
+                        </h4>
+                        <div id="apex-radialbar-2" dir="ltr">
+                            <div style="height: 350px; position: relative;" *ngIf="!chartsInitialized">
+                                <app-ui-preloader [display]="!chartsInitialized"></app-ui-preloader>
+                            </div>
+                            <apx-chart class="apex-charts" [chart]="multiRadialChart.chart!"
+                                [labels]="multiRadialChart.labels!" [plotOptions]="multiRadialChart.plotOptions!"
+                                [colors]="multiRadialChart.colors!" [series]="multiRadialChart.series!"
+                                *ngIf="multiRadialChart && chartsInitialized">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="border: 1px solid #ccc; background: #fff; border-radius: 5px; margin-bottom: 15px;">
+            <div style="text-transform: uppercase; padding: 10px; font-weight: 600; border-bottom: 1px solid #ccc;">
+                Số lượng người dùng đăng ký theo tháng</div>
+                <table class="table table-bordered" style="margin-bottom: 0;">
+                    <thead>
+                        <tr>
+                            <th>Gói</th>
+                            <ng-container *ngFor="let month of theMonths">
+                                <th>{{month}}/{{year}}</th>
+                            </ng-container>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let items of listUserUsingPacke.data">
+                            <tr>
+                                <td>{{items.name}} </td>
+                                <ng-container *ngFor="let items2 of items.data">
+                                    <td>{{items2.total}}</td>
+                                </ng-container>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </table>
+                <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                    <div class="p-2">
+                        {{listUserUsingPacke.totalItemCount}} bản ghi
+                    </div>
+                    <ngb-pagination class="pagination-rounded"
+                        [collectionSize]="listUserUsingPacke.totalItemCount"
+                        [(page)]="listUserUsingPacke.pageNumber" [maxSize]="3" [rotate]="true"
+                        [pageSize]="listUserUsingPacke.pageSize" (pageChange)="onPageChange($event)">
+                    </ngb-pagination>
+                </div>
+        </div>
+    </div>
+    <div class="data-table">
+
+    </div>
+</block-ui>

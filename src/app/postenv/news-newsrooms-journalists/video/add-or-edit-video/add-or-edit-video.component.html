@@ -1,0 +1,94 @@
+<block-ui>
+    <div class="page-add-or-edit-video">
+        <app-page-title [breadcrumbItems]="pageTitle"
+            title="{{formDataVideo.value.id? 'Cập nhật video' : 'Thêm mới video'}}">
+        </app-page-title>
+        <div class="card">
+            <div class="card-body">
+                <form [formGroup]="formDataVideo" (ngSubmit)="onAddOrEditVideo()">
+                    <div class="entry-sample">
+                        <div class="row">
+                            <div class="col-md-4 col-xs-12">
+                                <div class="form-group">
+                                    <img (error)="onHanlderErrorImage($event)"
+                                        src="{{formDataVideo.value.thumbnail }}" />
+                                    <input formControlName="resetImage" id="fileInput" #fileImage type='file'
+                                        (change)="onSelectImagVideo($event)">
+                                    <div class="choice-image text-center mt-2">
+                                        <button type="button" *ngIf="!isShowImage" (click)="fileImage.click()"
+                                            class="btn btn-primary">
+                                            Chọn ảnh
+                                        </button>
+                                        <button type="button" (click)="onRemoveImage()" *ngIf="isShowImage"
+                                            class="btn btn-danger">Xóa
+                                            ảnh</button>
+                                    </div>
+                                </div>
+                                <div class="form-group mb-2">
+                                    <label>Tiêu đề <span class="text-danger">(*)</span></label>
+                                    <input formControlName="title" placeholder="Nhập tiêu đề" class="form-control" />
+                                    <div *ngIf="isValidate && f.title.errors" class="invalid-feedback"
+                                        [ngClass]="{ 'd-block': isValidate && f.title.errors }">
+                                        <div *ngIf="f.title.errors.required" class="error-notification">
+                                            Tên tòa soạn không được để trống!
+                                        </div>
+                                        <div *ngIf="f.title.errors.maxLength">
+                                            Tên tòa soạn chỉ được phép nhập tối đa 255 ký tự!
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group mb-2">
+                                    <label>Danh mục</label>
+                                    <ng-select formControlName="categoryIds" [multiple]="true"
+                                        [items]="lstCategoryVideo" bindLabel="name" bindValue="id"
+                                        placeholder="Chọn danh mục"></ng-select>
+                                </div>
+                                <div class="form-group mb-2">
+                                    <label>Nhà báo </label>
+                                    <ng-select [multiple]="true" formControlName="journalistIds"
+                                        [items]="lstPublisherVideo" bindLabel="text" bindValue="value"
+                                        placeholder="Chọn nhà báo"></ng-select>
+                                </div>
+                            </div>
+                            <div class="col-md-8 col-xs-12">
+                                <div class="form-group">
+                                    <video [src]="formDataVideo.value.path" id="my-video"
+                                        class="video-js vjs-theme-city" controls controlsList="nodownload"
+                                        preload="auto" autoplay width="100%" height="450"
+                                        poster="{{ srcImageDefaultVideo }}" data-setup="{}">
+                                    </video>
+                                    <input formControlName="resetVideo" id="fileInput" #fileVideo type='file'
+                                        (change)="onSelectFileVideo($event)">
+                                    <div class="choice-image text-center mt-2">
+                                        <button type="button" *ngIf="!isShowVideo" (click)="fileVideo.click()"
+                                            class="btn btn-primary">
+                                            Chọn video
+                                        </button>
+                                        <button type="button" (click)="onRemoveVideo()" *ngIf="isShowVideo"
+                                            class="btn btn-danger">Xóa
+                                            video</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-xs-12">
+                                <div class="form-group mb-2">
+                                    <label>Nội dung </label>
+                                    <quill-editor formControlName="content" placeholder="Nhập dữ liệu"
+                                        [styles]="{height:'300px'}"></quill-editor>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="action-form">
+                            <button type="submit" class="btn btn-success button-save">{{formDataVideo.value.id? 'Cập
+                                nhật' : 'Thêm
+                                mới'}}</button>
+                            <button (click)="onBackManagerVideo()" type="button" class="btn btn-danger">Hủy bỏ</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</block-ui>

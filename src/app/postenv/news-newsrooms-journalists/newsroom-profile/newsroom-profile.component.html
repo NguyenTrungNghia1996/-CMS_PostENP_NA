@@ -1,0 +1,86 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Quản lý tòa soạn"></app-page-title>
+    <div class="page-profile-editorial">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="col-md-8 col-xs-12">
+                        <div class="form-search row">
+                            <div class="col-md-6">
+                                <div class="search-button">
+                                    <div class="input-group">
+                                        <input type="search" (keyup.enter)="onGetListNews()" class="form-control"
+                                        [(ngModel)]="listEditorialOffice.keyWord" placeholder="Tìm kiếm...">
+                                        <button (click)="onGetListNews()" class="btn input-group-text"
+                                            type="button"> <i class="uil uil-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-xs-12">
+                        <div class="box-action float-end">
+                            <button (click)="onAddOrEdit(null)" type="button" class="btn btn-primary width-md">
+                                <i data-feather="plus" class="icon-dual" appFeatherIcon></i>
+                                Thêm mới
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-data table-responsive">
+                    <table class="table table-bordered table-striped mt-3">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px" class="text-center">STT</th>
+                                <th style="width: 60px">Ảnh</th>
+                                <th>Tên tòa soạn</th>
+                                <th>Cơ quan phát hành</th>
+                                <th style="width: 100px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of listEditorialOffice.result; let i = index">
+                                <td>{{i + listEditorialOffice.firstItemOnPage}}</td>
+                                <td>
+                                    <img width="60" (error)="errorHandler($event)" src="{{baseApi + item.image}}" />
+                                </td>
+                                <td>{{item.name}}</td>
+                                <td>{{item.agencyRelease}}</td>
+                                <td class="text-center">
+                                    <ng-container>
+                                        <div class="align-self-center" ngbDropdown>
+                                            <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                                aria-expanded="false">
+                                                <i class="uil uil-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu-end" ngbDropdownMenu>
+                                                <a (click)="onAddOrEdit(item.id)" href="javascript:void(0);"
+                                                    ngbDropdownItem>
+                                                    <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                                </a>
+                                                <a (click)="onDeleteEditorialOffice(item)" href="javascript:void(0);"
+                                                    ngbDropdownItem>
+                                                    <i class="uil uil-trash me-2"></i>Xóa
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                        <div>
+                            {{listEditorialOffice.totalItemCount}} Bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded" [collectionSize]="listEditorialOffice.totalItemCount"
+                            [(page)]="listEditorialOffice.pageNumber" [maxSize]="3" [rotate]="true"
+                            [pageSize]="listEditorialOffice.pageSize" (pageChange)="onPageChange($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>

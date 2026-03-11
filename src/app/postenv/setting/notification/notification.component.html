@@ -1,0 +1,168 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Quản lý thông báo"></app-page-title>
+    <div class="page-manager-account">
+        <div class="card">
+            <div class="card-body">
+                <div class="body-header">
+                    <div class="box-search">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Tìm kiếm..."
+                                   [(ngModel)]="listNotificationPage.keyWord" (keyup.enter)="getListNotification()">
+                            <button class="btn input-group-text" type="button" (click)="getListNotification()">
+                                <i class="uil uil-search"></i>
+                            </button>
+                        </div>      
+                    </div>
+                    <div class="box-action">
+                        <button type="button" (click)="openModalWithSize(addOrEditModal,'lg')"
+                                class="btn btn-primary width-md" rippleEffect>
+                            <i data-feather="plus" appFeatherIcon></i>Thêm mới
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped mb-0 table-bordered mt-3">
+                        <thead>
+                        <tr>
+                            <th style="width: 40px;" class="text-center">STT</th>
+                            <th>Ảnh</th>
+                            <th>Tiêu đề</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr *ngFor="let item of listNotificationPage.result; let i = index">
+                            <td class="text-center">{{i + listNotificationPage.firstItemOnPage}}</td>
+                            <td class="image-table">
+                                <img (error)="errorHandler($event)" width="40" [src]="baseUrl + item.image"/>
+                            </td>
+                            <td>
+                                <span class="title-notification">{{item.title}}</span>
+                            </td>
+                            <td class="text-center" style="width: 100px">
+                                <ng-container>
+                                    <div class="align-self-center" ngbDropdown>
+                                        <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                           aria-expanded="false">
+                                            <i class="uil uil-ellipsis-v"></i>
+                                        </a>
+                                        <div class="dropdown-menu-end" ngbDropdownMenu>
+                                            <a href="javascript:void(0);" ngbDropdownItem
+                                               (click)="getDetailNotification(addOrEditModal, item.id)">
+                                                <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                            </a>
+                                            <a href="javascript:void(0);" ngbDropdownItem
+                                               (click)="onConfirmDeleteById(item.id)">
+                                                <i class="uil uil-trash me-2"></i>Xóa
+                                            </a>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                        <div>
+                            {{listNotificationPage.totalRecords}} bản ghi
+                        </div>
+                        <ngb-pagination class="pagination-rounded" [collectionSize]="listNotificationPage.totalRecords"
+                                        [(page)]="listNotificationPage.page" [maxSize]="3" [rotate]="true"
+                                        [pageSize]="listNotificationPage.pageSize" (pageChange)="onPageChange($event)">
+                        </ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</block-ui>
+<ng-template #addOrEditModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modalLabel">{{(modelNotification.id ? 'Cập nhật thông báo' :
+            'Thêm mới thông báo')}}</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body" id="modal-notification">
+        <form class="form-horizontal needs-validation" [formGroup]="modalFormNotification">
+            <div class="row">
+                <div class="col-md-6 col-sm-6 col-xs-12 offset-md-3 offset-sm-3">
+                    <div class="mb-3">
+                        <ngx-dropzone (change)="onSelect($event)" [multiple]="false"
+                                      accept="image/jpeg,image/jpg,image/png,image/gif" class="dropzone">
+                            <ngx-dropzone-label>
+                                <i class="h1 text-muted dripicons-cloud-upload"></i>
+                                <h3>Ảnh thông báo</h3>
+                                <span class="text-muted font-13">
+                                    (Kéo thả ảnh hoặc click vào đây để chọn ảnh)
+                                </span>
+                            </ngx-dropzone-label>
+                            <ngx-dropzone-preview [removable]="true" (removed)="onRemove(modelNotification.fileData)"
+                                                  (click)="onClick($event)" [style.background-image]="getPreviewUrl()"
+                                                  [style.background-size]="'cover'" *ngIf="modelNotification.fileData">
+                            </ngx-dropzone-preview>
+                        </ngx-dropzone>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group d-flex flex-wrap">
+                <label class="form-label me-2">Gửi đến:</label>
+                <div class="check-radio mb-2">
+                    <input formControlName="sendTo" [value]="1" type="radio" class="custom-radio" id="rdo3"
+                           [(ngModel)]="modelNotification.sendTo"/>
+                    <label class="custom-control-label" for="rdo3">Khách hàng</label>
+                </div>
+                <div class="check-radio mb-2">
+                    <input formControlName="sendTo" [value]="2" type="radio" class="custom-radio" id="rdo2"
+                           [(ngModel)]="modelNotification.sendTo"/>
+                    <label class="custom-control-label" for="rdo2">Tất cả tòa soạn</label>
+                </div>
+                <div class="check-radio mb-2">
+                    <input formControlName="sendTo" [value]="3" type="radio" class="custom-radio" id="rdo1"
+                           [(ngModel)]="modelNotification.sendTo"/>
+                    <label class="custom-control-label" for="rdo1">Từng toàn soạn</label>
+                </div>
+            </div>
+            <div class="form-group mb-2" *ngIf="modelNotification.sendTo === 3">
+                <label class="form-label">Tòa soạn</label>
+                <ng-select formControlName="editorialId" [multiple]="true" bindLabel="text" id="editorialOfficeNameId"
+                           bindValue="value" placeholder="Chọn tòa soạn" [items]="listEditorOffice"
+                           [(ngModel)]="modelNotification.editorialId">
+                </ng-select>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="mb-2">
+                        <label class="form-label" for="title">Tiêu đề</label>
+                        <app-required></app-required>
+                        <input formControlName="title" required class="form-control" placeholder="Nhập tiêu đề"
+                               id="title" maxlength="100" [(ngModel)]="modelNotification.title"
+                               [ngClass]="{ 'is-valid': submitted && f.title.valid , 'is-invalid': submitted && f.title.invalid }"/>
+                        <div *ngIf="submitted && f.title.invalid" class="invalid-feedback">
+                            Tiêu đề không được để trống!
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="">
+                        <label class="form-label" for="Content"> Nội dung</label>
+                        <quill-editor id="Content" formControlName="content" #quillEditor placeholder='Nhập nội dung...'
+                                      [styles]="{'min-height':'250px'}" [modules]="quillConfig"
+                                      [(ngModel)]="modelNotification.content">
+                        </quill-editor>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-success width-md" rippleEffect (click)="onSubmit()">
+            <i data-feather="check" appFeatherIcon></i> {{(modelNotification.id ? 'Cập nhật' :
+            "Thêm mới") }}
+        </button>
+        <button type="button" class="btn btn-danger width-md" (click)="modal.dismiss('Cross click') "><i
+                data-feather="x-circle" appFeatherIcon></i> Hủy bỏ
+        </button>
+    </div>
+</ng-template>

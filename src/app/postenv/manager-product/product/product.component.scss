@@ -1,0 +1,220 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+app-product {
+  $width-action: 200px;
+
+  .body-header {
+    display: flex;
+    justify-content: space-between;
+
+    .box-action {
+      width: $width-action;
+      text-align: right;
+    }
+
+    .search-input,
+    .subject-filter,
+    .office-filter,
+    .author-filter {
+      margin-bottom: 6px;
+    }
+
+    .search-input {
+      input,
+      button {
+        border: 1px solid #ced4da;
+        background-color: #fff;
+      }
+
+      button > i {
+        color: #4b4b5a;
+      }
+    }
+  }
+
+  .table thead {
+    background: #eee;
+  }
+
+  .image-table {
+    text-align: center;
+
+    img {
+      max-width: 66px;
+    }
+  }
+
+  .review-data {
+    .centered {
+      height: 120px;
+      width: 120px;
+      border-radius: 15%;
+      border: 1px solid #ccc;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      align-items: center;
+    }
+
+    .member-info {
+      vertical-align: middle;
+
+      img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+      }
+
+      p {
+        margin: 0;
+      }
+    }
+
+    .review-images {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      .image-item {
+        width: 60px;
+        height: 50px;
+        overflow: hidden;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        cursor: pointer;
+
+        &:hover {
+          border: 1px solid #edb867;
+        }
+
+        img {
+          width: 100%;
+          object-fit: cover;
+        }
+      }
+    }
+
+    .delete-review {
+      vertical-align: middle;
+
+      a {
+        padding: 8px 10px 10px 10px;
+        background: #fecaca;
+        border-radius: 30px;
+        cursor: pointer;
+
+        i {
+          color: #b91c1c;
+        }
+      }
+    }
+  }
+
+  .cus-flex {
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 5px;
+
+    &:nth-child(odd) {
+      background: #efefef70;
+    }
+
+    &:hover {
+      background: #efefef;
+    }
+
+    .review-item-member {
+      width: 160px;
+
+      .review-item-member-image {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        p {
+          margin-bottom: 0;
+        }
+
+        img {
+          width: 80px;
+          height: 80px;
+          padding: 5px;
+          border-radius: 50%;
+          background: #fff;
+          box-shadow: 0 0 5px #ccc;
+        }
+      }
+    }
+
+    .review-item-content {
+      width: calc(100% - 210px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+
+      .review-images {
+        margin-top: 10px;
+      }
+
+      h4 {
+        margin: 0;
+      }
+    }
+
+    .review-item-action {
+      width: 50px;
+
+      a {
+        display: inline-block;
+        font-size: 18px;
+        color: #b91c1c;
+        background-color: #fecaca;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        line-height: 36px;
+        cursor: pointer;
+        text-align: center;
+
+        &:hover {
+          background-color: #b91c1c;
+          color: #fff;
+        }
+      }
+    }
+  }
+
+  .cus-page {
+    border-top: 1px solid #ccc;
+    padding: 10px;
+  }
+
+  .cus-image-slider {
+    .ng-image-fullscreen-view {
+      z-index: 9999;
+    }
+  }
+
+  .ng-dropdown-panel, .ng-select.ng-select-opened .ng-select-container {
+    z-index: 900 !important;
+  }
+
+  .btn-action-table {
+    text-align: center;
+    width: 60px;
+
+    .dropdown-menu {
+      padding: 0 !important;
+    }
+
+    a, button {
+      cursor: pointer;
+      margin: 0 !important;
+    }
+  }
+}

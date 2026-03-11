@@ -1,0 +1,152 @@
+<block-ui>
+    <app-page-title [breadcrumbItems]="pageTitle" title="Nhà xuất bản"></app-page-title>
+    <div class="card">
+        <div class="card-body">
+            <div class="body-header-custom">
+                <div class="row">
+                    <div class="col-md-8 col-xs-12">
+                        <div class="form-search row">
+                            <div class="col-md-6">
+                                <div class="search-button">
+                                    <div class="input-group">
+                                        <input (keyup.enter)="onGeListPublishingOffice()"
+                                            [(ngModel)]="listPublishingOffice.keyWord" type="search"
+                                            class="form-control" placeholder="Tìm kiếm...">
+                                        <button (click)="onGeListPublishingOffice()" class="btn input-group-text"
+                                            type="button"> <i class="uil uil-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-xs-12">
+                        <div class="box-action float-end">
+                            <button (click)="onGetFormAddOrEdit(modalPublishing, null)" type="button"
+                                class="btn btn-primary width-md">
+                                <i data-feather="plus" class="icon-dual" appFeatherIcon></i>
+                                Thêm mới
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="table-data table-responsive">
+                <table id="advancd-table" class="table table-bordered table-striped mt-3">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px" class="text-center">STT
+                            </th>
+                            <th style="width: 120px">Ảnh</th>
+                            <th>Tên nhà xuất bản</th>
+                            <th style="width: 100px"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let items of listPublishingOffice.result; let i = index">
+                            <td>{{i + listPublishingOffice.firstItemOnPage}}</td>
+                            <td><img (error)="errorHandler($event)" style="width: 100%"
+                                    src="{{apiBase + items.image}}" /></td>
+                            <td>{{items.name}}</td>
+                            <td class="text-center">
+                                <ng-container>
+                                    <div class="align-self-center" ngbDropdown>
+                                        <a ngbDropdownToggle class="arrow-none text-muted" href="javascript:void(0)"
+                                            aria-expanded="false">
+                                            <i class="uil uil-ellipsis-v"></i>
+                                        </a>
+                                        <div class="dropdown-menu-end" ngbDropdownMenu>
+                                            <a (click)="onGetFormAddOrEdit(modalPublishing, items)"
+                                                href="javascript:void(0);" ngbDropdownItem>
+                                                <i class="uil uil-edit-alt me-2"></i>Cập nhật
+                                            </a>
+                                            <a (click)="onDeletePublishingOffice(items)" href="javascript:void(0);"
+                                                ngbDropdownItem>
+                                                <i class="uil uil-trash me-2"></i>Xóa
+                                            </a>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="pagination-manager-user d-flex justify-content-between mt-2 align-items-center">
+                    <div>
+                        {{listPublishingOffice.totalItemCount}} Bản ghi
+                    </div>
+                    <ngb-pagination class="pagination-rounded" [collectionSize]="listPublishingOffice.totalItemCount"
+                        [(page)]="listPublishingOffice.pageNumber" [maxSize]="3" [rotate]="true"
+                        [pageSize]="listPublishingOffice.pageSize" (pageChange)="onPageChange($event)">
+                    </ngb-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ng-template #modalPublishing let-modal>
+        <div class="modal-header">
+            <h4 class="modal-title" idF="modalLabel">{{(idPublishingOffice ? 'Cập nhật nhà xuất bản' :
+                'Thêm mới nhà xuất bản' )}}</h4>
+            <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+        </div>
+        <form [formGroup]="formDataPublishingOffice" (ngSubmit)="onSubmitAddOrEdit()">
+            <div class="modal-body">
+                <div class="text-center">
+                    <div class="box-image-cropped-pushing-company">
+                        <div class="text-center">
+                            <label>Ảnh nhà xuất bản <span class="text-danger">(*)</span></label>
+                            <span class="text-danger"></span>
+                        </div>
+                        <a target="_blank" [href]="currentImage">
+                            <img [src]="currentImage" (error)="errorHandler($event)" alt="" title="" />
+                        </a>
+                    </div>
+                    <div class="mb-2">
+                        <input (change)="onSelect($event)" accept="image/png, image/gif, image/jpeg" id="uploadImage"
+                            #file type="file" style="display: none;" />
+                        <ngx-photo-editor [imageChanedEvent]="imageChangedEvent" (imageCropped)="imageCropped($event)"
+                            [aspectRatio]="3/2" [viewMode]="0" [cropBoxResizable]="false" [darkTheme]="false"
+                            [modalTitle]="' '" [imageSmoothingQuality]="'high'">
+                        </ngx-photo-editor>
+                        <div class="mt-3" style="text-align: center;">
+                            <span class="input-group-btn">
+                                <button (click)="file.click()" class="btn btn-primary btn-upImage" type="button">
+                                    <i appFeatherIcon data-feather="image" class="mr-25"></i>
+                                    <span style="margin-left: 5px; padding-bottom: 5px;" class="align-middle">Chọn
+                                        ảnh</span>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="name">Tên nhà xuất bản <span class="text-danger">(*)</span></label>
+                    <input id="name" formControlName="name" class="form-control" placeholder="Nhập tên nhà xuất bản" />
+                    <div *ngIf="isValidate && validate.name.errors" class="invalid-feedback"
+                        [ngClass]="{ 'd-block': isValidate && validate.name.errors }">
+                        <div *ngIf="validate.name.errors.required" class="form-text text-danger">
+                            Tên nhà xuất bản không được để trống !
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group mt-2">
+                    <label for="description">Mô tả </label>
+                    <quill-editor placeholder="Nhập mô tả" id="description" formControlName="description" #quillEditor
+                        [styles]="{height:'350px'}" [modules]="quillConfig">
+                    </quill-editor>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-success width-md">
+                    <i data-feather="check" appFeatherIcon></i>
+                    {{idPublishingOffice? 'Cập nhật' :'Thêm mới' }}
+                </button>
+                <button (click)="modal.dismiss('')" type="button" class="btn btn-danger width-md">
+                    <i data-feather="x-circle" appFeatherIcon></i>
+                    Hủy bỏ
+                </button>
+            </div>
+        </form>
+    </ng-template>
+</block-ui>

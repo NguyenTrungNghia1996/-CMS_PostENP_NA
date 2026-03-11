@@ -1,0 +1,12 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+.card-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 10px;
+
+    input {
+        max-width: 300px;
+    }
+}
