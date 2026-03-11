@@ -100,4 +100,4 @@ docker-deploy:
     - sudo docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
   script:
     - echo "Deploying frontend service using Docker Compose as root..."
-    - sudo bash -c "cd /root/docker/cms_postenp && docker compose pull && docker compose up -d"
+    - sudo bash -c "cd /root/docker/postenp && docker compose pull && docker compose up -d"
