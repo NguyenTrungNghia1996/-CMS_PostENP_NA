@@ -48,5 +48,5 @@ package-lock.json
 src/Moha_News_Client/
 src/environments/environment.ts
 yarn.lock
-Dockerfile
+
 .vs/
