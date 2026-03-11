@@ -1,0 +1,7 @@
+services:
+  cms-app:
+    image: registry.nguyenanh-est.com/postenp/cms_postenp:latest # Đảm bảo đường dẫn này khớp với $CI_PROJECT_PATH trên GitLab
+    container_name: cms_postenp_prod
+    restart: unless-stopped
+    ports:
+      - "4200:80"
